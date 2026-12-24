@@ -1,5 +1,6 @@
 /* The area width and its helpers. */
 #include "engine/game/00/game_00.h"
+#include "hooks/online.h"
 
 /* func_801C6FD4 */
 MATCH u32 Area_GetWidth(s32 map_column, s32 map_row) {
@@ -8,6 +9,7 @@ MATCH u32 Area_GetWidth(s32 map_column, s32 map_row) {
     u16 tile;
     u16 offset;
 
+    PORT(if (HOOK_ONLINE_CUSTOM_SOLID(map_column,map_row)) return 0;)
     row = map_row & HALF_MASK;
     if (((u32)(map_column & HALF_MASK) >= g_AreaMapBundle.width) || (row >= g_AreaMapBundle.height)) {
         return 0;

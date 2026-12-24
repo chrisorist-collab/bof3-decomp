@@ -1,6 +1,13 @@
 # BOF3 Decomp – Godot development handoff
 
-**Phase 4 implemented and locally verified on Windows x64.** Godot displays the native framebuffer, passes port-one input, and offers disc selection. Classic continues to handle timing, audio, disc I/O and memory cards. Resume at **Phase 5 — Parity validation**.
+**Milestone 4 is closed locally on Windows x64 with protocol 19.** The [closeout](ONLINE-ACCOUNTS-AND-SAVES.md#closeout-and-follow-up-coverage) records the accepted build, verified results and deferred Garr/Teepo timeout.
+
+**ONLINE Multiplayer Milestone 3 is accepted locally.** [Character selection and setup](ONLINE-CHARACTER-SELECT.md) records the native party selector, naming screen and Config flow before entering McNeil.
+
+**ONLINE Multiplayer Milestone 2 is complete.** The [battle-joining spec](ONLINE-BATTLE-JOIN.md) records the accepted scope and verification. Additional combat, targeting, input, and compatibility checks are deferred to a later stage.
+
+**Phase 6 is complete on Windows x64.** The standalone package and its validation are recorded
+below. See the [Windows quickstart](Windows-Quickstart.txt) to run it.
 
 **Repository:** [chrisorist-collab/bof3-decomp](https://github.com/chrisorist-collab/bof3-decomp)
 
@@ -103,7 +110,9 @@ Export the Godot host for Windows with its extension, authorized runtime depende
 
 ## Resume instruction
 
-Start from the Phase 4 source and read the repository instructions and build and seam documents above. The next milestone is Phase 5. Compare the Godot host with standalone Classic using the same disc, settings and input. Preserve the existing native clock and platform services. Record actual checks and remaining limitations with each milestone.
+Use the [Windows export instructions](README.md#export-for-windows-x64) to rebuild the package.
+Use the Phase 5 Windows results as the runtime comparison baseline. Verify startup with
+user-supplied media after extracting each new package.
 
 ## Phase 1 audit — 2026-12-22
 
@@ -202,4 +211,197 @@ Godot maps keyboard and controller input into Classic's port-one digital pad mas
 
 Verified locally with Godot 4.8 and MSVC x64. The media-free extension check passed. With US disc data, invalid-media rejection, startup cancellation, single ownership, restart, stop and active-node removal passed. The test delivered RGB8 320×240 frames and advanced about 118 native VBlanks across 59 Godot frames with retail timing and a 30 FPS Godot cap. In the graphical playtest, the intro and title rendered inside Godot, keyboard input advanced to Dauna Mine, and Escape returned to disc selection. Selecting the extracted folder restarted playback. Classic created memory cards in the isolated test save directory.
 
-Phase 5 still needs a side-by-side comparison of the 4:3 presentation against Classic's dynamic display aspect, physical gamepad input, audible playback, in-game save/load and extended pacing. Linux lifecycle, retail matching and release export remain unverified.
+## Phase 5 — Initial Windows parity results, 2026-12-23
+
+Compared the existing Phase 4 Godot 4.8 debug build (`9983285735`) with standalone Classic
+`95718672` on Windows x64. Both graphical runs used the same extracted US disc, Classic's
+software renderer, retail title timing and the default audio device. Each had its own copy of
+both memory cards. Originals retained their starting SHA-256 hashes.
+
+| Check | Result |
+| --- | --- |
+| Native pacing | The first 120 seconds produced 7,180 VBlanks in each build at 59.826 Hz. The median and 95th-percentile tick intervals were 16.715 ms and 16.716 ms in both. Classic ran for 240.1 seconds and Godot for 171.8 seconds with no multi-VBlank ticks. The runs covered the intro, title and attract sequence. |
+| Presentation | Both displayed the title and attract sequence. The title logo was visibly wider in Godot relative to the viewport. Classic uses the console's current display ranges to set the aspect, while the Godot scene uses a fixed 4:3 area. |
+| Shutdown | Both graphical processes exited with code 0 after a Windows close request. The 30 FPS Godot lifecycle regression also passed with copied cards and dummy audio. |
+| Memory cards | The Godot runtime loaded the existing save from the card 1 copy and restored the room with the diary. Saving through that diary created a new file in the empty card 2 copy. A fresh Godot process loaded the new file from card 2 and returned to the same room. This check drove the native port-one interface with dummy audio. |
+| Audio buffering | Classic reported a 48 kHz device, a median ring fill of 48.40 ms against a 47.98 ms target, and no underruns or overflows in the first 120 seconds. The Godot trace contains pacing events and omits audio-buffer counters. |
+
+### Phase 5 closeout
+
+The Godot host now forwards Classic's console display aspect with the frame. The bridge uses
+provider tick ABI 3 and Godot bridge API 4. The existing software renderer, scheduler, audio
+device and card backend still run in Classic. Rebuild both runtime DLLs and the extension
+together.
+
+| Check | Final Windows x64 result |
+| --- | --- |
+| Presentation | Compared the title, attract sequence and room with the diary in the two windows. Godot used the Classic ratio of 1.21905 and a centered 585.14 × 480 image in a 640 × 480 viewport at the title and in the room. Classic displayed the same aspect at twice the viewport size. |
+| Native pacing | With the same US disc, software rendering and retail title timing, each build advanced 7,180 VBlanks in the first 120 seconds at 59.826 Hz. The 95th-percentile tick interval was 16.716 ms in both. The stock Classic and Godot runs lasted 224.5 and 169.2 seconds respectively and exited with code 0. |
+| Audio | Windows playback meters registered a signal from each process. Both sessions and the default endpoint were unmuted. At 48 kHz, the first two minutes had a median buffer fill of 53.49 ms in Classic and 51.98 ms in Godot, with a 47.98 ms target in both. Both traces reported zero underruns and overflows across the full runs. |
+| Input and focus | Synthetic controller A and B activated the Cross and Circle mappings. Switching focus to a second native window cleared pending input, ignored further input sent to the unfocused host and allowed input after focus returned. |
+| Memory-card interoperability | A local standalone Classic test build with scripted port-one input loaded the Godot-written card 2 save and wrote a second slot. The normal Godot scene used synthetic controller button events to select and load that Classic-written slot from a fresh copy. Both applications returned to the same room. Both original card hashes still matched after the tests. |
+| Lifecycle | The rebuilt extension passed the media-free smoke check. The Godot lifecycle regression passed invalid media, cancellation, ownership, restart, cooperative stop, node removal and the new aspect check. All five standalone Classic CTests passed. |
+
+No physical controller was available. Hardware connection, sticks and triggers remain unverified.
+Playback was verified at the Windows output endpoint. The runs covered startup, title, the
+attract sequence and the tested save area. Linux lifecycle, retail matching and a full
+playthrough remain unverified. Local traces, test cards and frames are outside the repository.
+
+## Phase 6 — Standalone Windows export, 2026-12-23
+
+Exported `BOF3-Godot-Windows-x64.zip` using the verified official Godot 4.8 stable Windows x64
+release template, godot-cpp 10.0.1, MSVC 19.52.37029.0 and Classic `95718672`. The package contains
+`BOF3.exe` with the Godot project embedded, `bof3_host.release.dll`, both Classic DLLs under
+`bin/`, startup instructions and license notices. The export stage contained only the host
+project and its build inputs. Game media, memory cards, developer test files and local overrides
+are outside the package.
+
+- Extracted the ZIP into a different location and launched the executable with a separate
+  working directory. The release extension smoke test exited 0. An invalid disc folder was
+  rejected with the expected message and exit code 1.
+- A command-line launch with the extracted US disc recorded 291 native VBlanks and exited 0.
+  In the graphical release, the image dialog offered CUE and BIN, and selecting the extracted
+  US disc through the folder dialog rendered the intro. Closing the running window exited 0
+  after 917 traced VBlanks. Both original memory-card hashes matched after the tests.
+- The rebuilt editor host passed the existing lifecycle and aspect checks. The Windows package
+  is unsigned. Live media testing used an extracted disc folder.
+
+## Local ONLINE Milestone 2 stop point - 2026-12-23
+
+See [ONLINE-BATTLE-JOIN.md: Stop-point handoff](ONLINE-BATTLE-JOIN.md#stop-point-handoff---2026-12-23-1909-est). Action, native two-person formation, paired lossless visuals, both connection orders, a shared turn, travel blocking, both participant disconnects and native escape have scoped passing evidence. Transport race/timeout coverage passed separately. Victory was interrupted at owner request; defeat, enabled native menu, full snapshot/independent stats contract, residual race/targeting and offline/export checks remain. Latest work is local only; no merge or push. Resume from the local checkout and recorded tests rather than the older published Phase 3 branch.
+
+### Milestone 2 continuation - 2026-12-23 evening
+
+Protocol v7 and bridge API v6 supersede the older PNG-stream stop point. See the newest section in `godot/ONLINE-BATTLE-JOIN.md` for the local validation, export and outstanding Sol HIGH reasoning handoff. Milestone 2 is not yet fully qualified. No publication.
+
+### End-of-cycle status - 2026-12-23 21:14 EST
+
+Double Dot advanced native Milestone 2 to protocol v7 (bridge API v6) and verified the clean Windows 4.8 export. Native ordinary late joining, private menus/command deadline, victory/escape, both disconnects/server loss, native pending Cancel, independent travel, actual no-open-cell fallback and roof-occluded busy marker passed. The latest acceptance table and precise Sol HIGH handoff are at the end of `godot/ONLINE-BATTLE-JOIN.md`. v7 defeat remains unresolved when the starter falls and guest survives; independent guest profile/inventory ownership and remaining scoped acceptance tests are also open. Do not mark Milestone 2 complete or publish. Latest local package: `godot/build/dot-m2-audit-20261223-204625/windows-x64-v7-final/BOF3.exe`, matching clean game DLL BFF2D5180CE0D099B6FB6BA704E9CDA9C386EB4E2436DB804DB1D391885F2F51. No GitHub publication.
+
+## 2026-12-23 21:59 EST follow-up - protocol v8 guest stance and results
+
+Read the final follow-up in ONLINE-BATTLE-JOIN.md for evidence. The new protocol v8 local build corrects the guest's initial VRAM/CLUT stance setup and changes the terminal close to let both native end overlays run, including local guest confirmation and the original field BGM reload. Victory-third passed on both native clients (matching 3 EXP screen, independent field pose, unchanged test cards), and the Windows export passed smoke/native boot. Local export: godot/build/dot-m2-audit-20261223-204625/windows-x64-v8/BOF3.exe. Restart both clients and server on the same v8 build. Speaker audio not auditioned; no source push. Remaining Sol HIGH items include independent character/experience/inventory ownership, fallen-starter defeat stall and previous remaining acceptance checks.
+Final host-disconnect/guest field recovery and copied save-card checks also passed. The two native EXP result screenshots were byte-identical.
+## 2026-12-23 22:07 EST follow-up - protocol v9 native guest HP/AP gauge
+
+Initial guest gauge task is now correctly activated and initialized. Native full gauges and independent AP spending on both clients verified in v9-hud/gauge-heal. Use the matching protocol v9 server and both clients; local export godot/build/dot-m2-audit-20261223-204625/windows-x64-v9/BOF3.exe. Original saves unchanged. Read ONLINE-BATTLE-JOIN.md for detailed evidence.
+Reverse-role damage/removal acceptance also passed: HP 17/20 and 16/20 produce exactly 46 and 44 green pixels on both native views, then solo retains only the host's 46-pixel bar.
+## 2026-12-23 22:19 EST follow-up - protocol v10 native frame hold
+
+Fixed guest black flashes at the source: skipped native battle updates now suppress the corresponding empty ordering-table submission and framebuffer swap while preserving all loader/audio/input progression. Old v9 delayed trace test reproduced 38 black scans in 1567 delivered images; v10 under delayed traces passed with 0 in 446, real HP and solo return preserved. Exported local Windows build godot/build/dot-m2-audit-20261223-204625/windows-x64-v10/BOF3.exe passed smoke/native disc boot. See ONLINE-BATTLE-JOIN.md for evidence and test-only scanout instrumentation. Restart both clients and server with v10; no source push.
+Normal-timing guest Heal also passed (369 guest images, 0 black, 276 after trace receipt; 0 black). All tests stopped, original cards unchanged.
+
+## 2026-12-23 evening follow-up - protocol v11 guest combat pacing
+
+Removed the global 8x speed trigger from guest replay backlog; fast-forward is now title-loading-only. Real stress validation with 650/400 ms packet delivery delays showed peak 20 queued frames, all 705 high-backlog native pacing ticks at 1x, and no black frames in 1,678 sampled scans. Both clients matched actual HP; reversed-order normal Heal test and isolated-port protocol fixture passed. Local Windows export godot/build/dot-m2-audit-20261223-204625/windows-x64-v11/BOF3.exe passed smoke and native disc boot. All original cards unchanged. Restart server and both clients on v11; no source push. See ONLINE-BATTLE-JOIN.md for exact evidence and outstanding Sol HIGH acceptance.
+
+
+## Milestone 3 local release candidate � 2026-12-24
+
+Protocol 17 (native bridge ABI v9). Read
+[ONLINE-CHARACTER-SELECT.md](ONLINE-CHARACTER-SELECT.md) for the full specification,
+implementation ownership, evidence directories, and final qualification.
+The seven native character setup and solo encounters pass; mixed Teepo/Garr
+victory passes both host directions, even with different message speed settings;
+duplicate Garr/Garr with same and different names passes. Native name-edit,
+reselection, retry, exact field return, offline New Game/Load and native
+ten-second timeout Defend pass. Source and export are local only; no push.
+
+Candidate Windows executable:
+`godot/build/dot-m3-export-v17/windows-x64/BOF3.exe`. Use the matching
+server and both clients, not protocol 13 or 16. Smoke/native boot passed.
+Original memory cards unchanged. Further regression results are appended
+to the Milestone 3 spec as completed.
+
+Final M3 regressions passed: selector Cancel plus empty-name reselect/retry,
+Start search mode, protocol races, native Escape on both clients, delayed
+guest Heal (21-frame peak backlog, 478 high-backlog 1x ticks, 586/0 black),
+and final identical-name Garr/Garr victory (1,505/0 black scans). The
+release folder includes the matching quickstart and component license notices.
+Automated qualification passed; physical keyboard/controller, audible audio
+and longer playtest are not claimed. See the M3 spec for logs and receipts.
+
+
+## Milestone 3 playtest polish � protocol 17
+
+Owner approved visual/battle behavior, reported menu audio, preview loading
+and missing borders. Fixed selector to read the predecoded source PL section
+without replacing START menu bank; native cue 0 and repeat navigation.
+Original textured menu frames used on both panes. Before cross-group change
+1.48/1.56 seconds; final measured 26�51 ms, held repeat five changes/zero
+load snapshots. Native menu SE/header fingerprints remained identical
+through title/selector/name/config. Peco normal solo encounter passed,
+Windows export/smoke/disc boot passed. See ONLINE-CHARACTER-SELECT.md.
+
+**Latest Windows build:** `godot/build/dot-m3-menu-polish/windows-x64/BOF3.exe`.
+Keep previous v17 export for rollback. Audible confirmation is pending;
+original saves unchanged, no publication.
+Final Garr/Teepo mixed native victory regression also passed after polish: both exits 0, 1,235/0 black guest scanouts, and four copied cards unchanged.
+
+**Owner acceptance (2026-12-24 03:30 EST):** All three menu polish fixes confirmed working, following previously accepted visuals and battles. Milestone 3 closed locally. Latest accepted build: `godot/build/dot-m3-menu-polish/windows-x64/BOF3.exe` (protocol 17). No GitHub publication.
+
+## Milestone 4 — Accounts and server saves (2026-12-24)
+
+Local protocol 18, native ABI 10, bridge API 9. Native login and character
+resume, durable server-owned MCR accounts, two-account atomic round/result
+commits and independent progression are implemented. EXP follows native
+mechanics; only battle host receives zenny and drops. Independent HP/AP and
+item use persist through a fresh login and actual next encounter. Native
+mixed/reversed/identical victories, identical level growth, escape and both
+role departures tested. Store corruption/journal recovery and retry verified.
+No offline original card changes; no GitHub push.
+
+Candidate: `godot/build/dot-m4-stage/windows-x64/BOF3.exe`.
+Use matching server/clients. Previous M3 accepted export remains available.
+Local source updated but standard project/bin is still held by old process;
+staged source project and Windows export include the new binaries. See
+`ONLINE-ACCOUNTS-AND-SAVES.md` for exact test evidence and open acceptance
+items. **Not full acceptance:** shared host-first KO defeat replay divergence
+(round 2 frame 511, expected 4d6bef, actual 89bf7a) deferred for Sol HIGH
+architectural review; no bypass. Retry/release path corrected, not a defeat
+pass. Remaining exhaustive physical UI, gear/drop and offline camp-save tests
+are listed in the spec. Keep original offline cards isolated.
+
+Final Windows smoke and live exported-server login/save/movement passed.
+Native offline Load Game from a copied server MCR loaded Garr into Cedar
+Woods without a network session. Normal build output cache paths restored.
+No Sol HIGH calls for Milestone 4.
+
+2026-12-24 11:39 EST: Normal project/bin synchronized after the old Godot editor/runtime closed. All five DLL hashes match tested M4 stage. Source project smoke (PHASE2_GDEXTENSION_OK) and native lifecycle/disc test (PHASE3_LIFECYCLE_OK) exit 0 with isolated saves. Normal editor F5 launch is ready.
+
+2026-12-24 login navigation fix: main.gd now routes all four physical arrow keys to native pad input during AUTH, while printable keys remain text-only. Actual main scene InputEventKey test_online_auth_navigation.gd verified Username -> Password -> Username, typed z without triggering gameplay, moved to Create Account and opened it with Enter. Native captures auth-nav-51c16640; exit 0. Updated source, staged and Windows release; export smoke exit 0. New EXE SHA256: 669A00AB6874933458DB7DFCA18B0DE625CCFE55B4B1F419EE069EE85C012C3E.
+
+2026-12-24 BGM login fix: Game_NewGame previously overwrote Area_SelectEntryMusic result with the cleared saved snd_bgm_id on online resume with nonzero play clock. Online now keeps native area selection; offline load retains original path. Copied TestbattleB Cedar Woods account before fix cue 255 (bgm-before-7dad8df6); after fix same position and profile, previously silent saved card cue 10 (bgm-after-4b3bc1f3), exit 0. Native sequence start path verified by active selection; audible owner check pending. Windows export smoke exit 0; EXE SHA256 669A00AB6874933458DB7DFCA18B0DE625CCFE55B4B1F419EE069EE85C012C3E.
+
+Owner closed clients; music-corrected native DLLs synchronized to standard project/bin and smoke passed. No server restart required.
+
+2026-12-24 login menu redesign: native camp-style horizontal Recent/Log In/Create Account choices with distinct framed submenus and contextual Back. Controller grid displays actively edited field; masked password remains masked. Menu choices behind online window suppressed. Main-scene physical keyboard and synthetic controller tests auth-popup-grid-bb3e24c2 passed; account creation and native returning lookup popup-account-e8338f80 passed; final Cedar Woods returning login popup-login-final-e795252a passed (BGM cue 10, same position). Source DLLs synchronized, normal project and Windows export smoke exit 0. No protocol or data format change. No publication. EXE SHA256 669A00AB6874933458DB7DFCA18B0DE625CCFE55B4B1F419EE069EE85C012C3E.
+
+2026-12-24: Keyboard Cancel (S/Triangle) was being treated only as printable text by auth input. Fixed menu-only S/s handling without restricting credential entry; Escape remains Back when typing, and controller Triangle/Y is unchanged. Main-scene regression auth-cancel-before-902543a5 failed phase 8, auth-cancel-after-db157f5d passed phase 5; captures show S in username, masked password, Recent -> ONLINE -> title, and controller Cancel. Normal project and Windows export smoke passed; native game DLL SHA256 CC52759008875D62B0329F5ACEA1F38FB10A91018280E8CF23057B9A0B7859E6. No protocol change or publication.
+
+2026-12-24: ONLINE title choice now uses the native START.EMI 4-bit title texture letter regions, original title CLUT/shading and transition blend. Reuses disc sheet in memory; no new copyrighted font or asset. Selected/dimmed two-choice and three-choice screenshots reviewed and full login navigation passed (title-style-eaf1162d, title-style-nonblank-7a14d92b). Both nonblank card hashes unchanged. Normal source and Windows export smoke passed; matching game DLL 672F68C4EF99E6543914DA3D8753A1E959A89B03300D125B53DB56F1A8B14A9D. No protocol change or publication.
+
+## Milestone 4 closeout and Milestone 5 specification — 2026-12-24
+
+Protocol 18 failure evidence and the protocol 19 fix are recorded in the [engineering handoff](SOL-HIGH-HANDOFF.md#protocol-19-closeout). The [Milestone 4 closeout](ONLINE-ACCOUNTS-AND-SAVES.md#closeout-and-follow-up-coverage) is the current acceptance record. See the finalized [Area EMI Editor specification](AREA-EMI-EDITOR.md) for Milestone 5. The next implementation phase is the source and loader audit.
+
+## Milestone 5 AREA editor
+
+See [AREA-EDITOR-HANDOFF.md](AREA-EDITOR-HANDOFF.md) for the separate, partial
+Milestone 5 implementation and native audit checkpoint. Standalone source
+preview only; ONLINE custom map activation is not yet qualified. Existing
+normal game/client/server builds were not replaced and no publication occurred.
+
+## Milestone 5 continuation (14:49 EST)
+Protocol 20 private ONLINE terrain editor/playtest candidate staged at godot/build/dot-m5-integrated-v2. See AREA-EDITOR-HANDOFF.md for latest evidence, tested boundaries, intermittent battle replay issue, and remaining native authoring/preview work. No production promotion.
+
+### Milestone 5 continuation — 2026-12-24 15:36 EST
+See AREA-EDITOR-HANDOFF.md, protocol 21 checkpoint. Native actor
+relocation and searched-state behavior, region editing, source media
+reader, paired shared turn and offline isolation tested in
+godot/build/dot-m5-integrated-v3. Not published or promoted.
+### Milestone 5 visual parity — 2026-12-24 15:50 EST
+See AREA-EDITOR-HANDOFF.md v4 checkpoint: matched native render matrix,
+actual source actor visual proof, terrain shared-corner seam correction,
+live native editor view and packaged candidate. No publication.
+2026-12-24 16:34 EST: Milestone 5 v5 adds native Mount Glaus AREA023 terrain/actor override, real Nue Cave <-> Mount Glaus two-client walking transitions, pixel-identical no-op and real slope/solid traversal, native source search flag and private editor target. See AREA-EDITOR-HANDOFF.md v5. Local isolated preview, no GitHub publication.

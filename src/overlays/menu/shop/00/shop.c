@@ -1,5 +1,6 @@
 /* The shop screen steps: buying, selling, price percent and equipping a bought item. */
 #include "shop_00.h"
+#include "hooks/online.h"
 #include "platform/seams.h"
 
 static void Shop_InitMainPanels(void);
@@ -416,6 +417,7 @@ MATCH void Shop_BuyConfirm(void) {
             zenny = &g_SaveData.zenny;
             *zenny -= g_ShopItemPrice * g_ShopItemCount;
             Item_Add(g_ShopItemCategory, g_ShopItemId, g_ShopItemCount, 0);
+            HOOK_ONLINE_FIELD_MUTATION();
             stock = Item_GetIcon(g_ShopItemCategory, g_ShopItemId);
             if (g_ShopHasEquipment != 0 && g_ShopItemCategory != 0 && ((u32)((stock - 0xA) & BYTE_MASK) >= 2)) {
                 *toggle          = 1;
@@ -876,6 +878,7 @@ MATCH void Shop_SellConfirm(void) {
                 g_ItemCategoryIds[g_ShopItemCategory][g_ShopStockIndex]    = 0;
                 g_ItemCategoryCounts[g_ShopItemCategory][g_ShopStockIndex] = 0;
             }
+            HOOK_ONLINE_FIELD_MUTATION();
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         }

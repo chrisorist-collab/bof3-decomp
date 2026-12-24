@@ -1,5 +1,6 @@
 /* The area setup stream: records, branches and block steps. */
 #include "engine/game/00/game_00.h"
+#include "hooks/online.h"
 
 static u8* Area_SkipSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left);
 
@@ -17,7 +18,13 @@ MATCH void Area_RunSetupStream(u8* cursor) {
         index                                                         = (s16)g_ScratchPad.cells.halves[1] + 1;
         g_ScratchPad.cells.halves[1]                                  = index;
     } while (index < 4);
+    #ifdef BOF3_GODOT_ONLINE
+    Online_SetupStreamBegin(cursor);
+#endif
     Area_RunSetupRecords(cursor);
+#ifdef BOF3_GODOT_ONLINE
+    Online_SetupStreamEnd();
+#endif
     if (g_ScratchPad.cells.halves[0] < ENTITY_MAX) {
         do {
             g_Actors[g_ScratchPad.cells.halves[0]].header.flags = 0;

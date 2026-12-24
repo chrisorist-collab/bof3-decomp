@@ -84,7 +84,14 @@ func run() -> void:
 			return
 		if not check(frame_image.get_format() == Image.FORMAT_RGB8, "Unexpected frame format"):
 			return
+		var aspect: float = bridge.call("video_display_aspect")
+		if not check(
+			is_equal_approx(aspect, (4.0 / 3.0) * (256.0 / 280.0)),
+			"Unexpected NTSC display aspect"
+		):
+			return
 		print("PHASE4_VIDEO_OK ", frame_image.get_width(), "x", frame_image.get_height())
+		print("PHASE5_DISPLAY_ASPECT_OK ", aspect)
 		print("VBlanks ", initial, " -> ", current, " across ", frames, " Godot frames")
 		if mode == "stop":
 			bridge.call("request_stop")

@@ -1,5 +1,6 @@
 #include "engine/slus/slus.h"
 #include "hooks/overlay.h"
+#include "hooks/online.h"
 #include "platform/emi.h"
 
 static void EMI_ArchiveStart(void);
@@ -54,6 +55,9 @@ MATCH void EMI_ArchiveLoad(u32 emi_id) {
     u32 new_lba;
     u8  slot;
 
+    #ifdef BOF3_GODOT_ONLINE
+    Online_BattleTrace("archive", emi_id, 0, 0);
+    #endif
     if (HOOK_EMI_ARCHIVE_LOAD(emi_id) != 0) {
         return;
     }
@@ -204,6 +208,7 @@ MATCH void EMI_LoadToRam(void) {
     }
 
     EMI_SectorCopy();
+    HOOK_ONLINE_AREA_COPY_RECEIPT();
     completed_entries  = &g_EmiStream.step;
     *completed_entries = *completed_entries + 1;
 }
@@ -446,7 +451,7 @@ MATCH void EMI_ArchiveEnd(void) {
 /* Returns true only when the EXE-side EMI loader reached ready state 3. */
 /* func_80162D00 */
 MATCH bool EMI_IsReady(void) {
-    return g_EmiStream.state == 3u;
+    return HOOK_ONLINE_BATTLE_EMI_READY(g_EmiStream.state == 3u);
 }
 
 #include "engine/cd/drive/cd_update.c"

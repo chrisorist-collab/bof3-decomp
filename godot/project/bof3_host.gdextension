@@ -9,3 +9,11 @@ windows.debug.x86_64 = "res://bin/bof3_host.debug.dll"
 windows.release.x86_64 = "res://bin/bof3_host.release.dll"
 linux.debug.x86_64 = "res://bin/bof3_host.debug.so"
 linux.release.x86_64 = "res://bin/bof3_host.release.so"
+
+[dependencies]
+
+windows.x86_64 = {
+"res://bin/bof3_runtime.dll": "bin",
+"res://bin/bof3_game_hosted.dll": "bin",
+"res://bin/libcrypto-3-x64.dll": "bin"
+}

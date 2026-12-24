@@ -4,7 +4,12 @@ function(bof3_add_godot_runtime)
   if(NOT WIN32 OR NOT MSVC OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
     message(FATAL_ERROR "The Classic Godot provider requires Windows x64 MSVC")
   endif()
-  set(out "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../project/bin")
+  set(BOF3_GODOT_RUNTIME_BIN "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../project/bin" CACHE PATH "Godot runtime output directory")
+  set(out "${BOF3_GODOT_RUNTIME_BIN}")
+  # The hooks stay dormant in an ordinary Classic process. The hosted
+  # provider activates them through the game module's versioned exchange.
+  target_sources(native_game PRIVATE "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/online_game.c")
+  target_compile_definitions(native_game PRIVATE BOF3_GODOT_ONLINE=1)
   add_library(bof3_runtime SHARED "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/runtime.cpp")
   target_compile_definitions(bof3_runtime PRIVATE BOF3_VERSION="${PROJECT_VERSION}")
   target_link_libraries(bof3_runtime PRIVATE

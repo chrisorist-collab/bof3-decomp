@@ -1,5 +1,6 @@
 /* The victory screen: the experience and zenny split, the item drops and the step to the level-up panel. */
 #include "batl_end_00.h"
+#include "hooks/online.h"
 
 static u8  Battle_CountExpShareMembers(void);
 static s32 Battle_HasMidasStone(void);
@@ -122,7 +123,7 @@ MATCH void Battle_NextLevelUpMember(void) {
     if (*state < g_Battle.party_count) {
         cursor = state;
         do {
-            id        = Battle_GetCharacterSlot(g_Game.members[*cursor].chr.character_id);
+            id        = HOOK_ONLINE_RECORD_SLOT(*cursor, Battle_GetCharacterSlot(g_Game.members[*cursor].chr.character_id));
             cursor[2] = id;
             *cursor += 1;
             if (Battle_GetLevelUpGain(id, 0) != 0) {
@@ -162,10 +163,10 @@ MATCH static void Battle_OpenLevelUpPanel(void) {
             height += 0x10;
         }
     }
-    if (g_LevelGrowth[g_Battle.cursor.gene.column][g_Battle.level].ability != 0) {
+    if (g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT(g_Battle.cursor.gene.column)][g_Battle.level].ability != 0) {
         height += 0x10;
     }
-    if (g_LevelGrowth[g_Battle.cursor.gene.column][g_Battle.level].extra_ability != 0) {
+    if (g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT(g_Battle.cursor.gene.column)][g_Battle.level].extra_ability != 0) {
         height += 0x10;
     }
     UI_PanelOpenTask(1, 4);
@@ -201,13 +202,14 @@ MATCH static void Battle_EndVictoryScreen(void) {
         return;
     }
     for (i = 0; i < g_Battle.party_count; i++) {
-        if (Battle_GetLevelUpGain(Battle_GetCharacterSlot(g_Game.members[i].chr.character_id), 0) != 0) {
-            Char_ApplyLevelUps(Battle_GetCharacterSlot(g_Game.members[i].chr.character_id));
+        if (Battle_GetLevelUpGain(HOOK_ONLINE_RECORD_SLOT(i, Battle_GetCharacterSlot(g_Game.members[i].chr.character_id)), 0) != 0) {
+            Char_ApplyLevelUps(HOOK_ONLINE_RECORD_SLOT(i, Battle_GetCharacterSlot(g_Game.members[i].chr.character_id)));
         }
     }
     if ((u8)Battle_HasMidasStone() != 0) {
         g_Battle.outcome.reward_zenny += (u32)g_Battle.outcome.reward_zenny >> 1;
     }
+    if (!HOOK_ONLINE_REWARD_OWNER()) {g_Battle.outcome.reward_zenny=0;g_Battle.outcome.drop_count=0;}
     g_UIPanelTasks[1].active = 0;
     UI_PanelOpenTask(1, 4);
     g_UIPanelTasks[1].mode  = 5;

@@ -26,12 +26,16 @@ FetchContent_MakeAvailable(godot_cpp)
 add_library(bof3_host SHARED
   bridge/register_types.cpp
   bridge/runtime_node.cpp
+  bridge/account_security.cpp
 )
 target_link_libraries(bof3_host PRIVATE godot::cpp)
+if(WIN32)
+  target_link_libraries(bof3_host PRIVATE Advapi32)
+endif()
 target_compile_features(bof3_host PRIVATE cxx_std_17)
 
 string(REPLACE "template_" "" host_variant "${GODOTCPP_TARGET}")
-set(host_bin "${CMAKE_CURRENT_SOURCE_DIR}/project/bin")
+set(host_bin "${CMAKE_CURRENT_SOURCE_DIR}/project/bin" CACHE PATH "Host DLL output directory")
 set_target_properties(bof3_host PROPERTIES
   CXX_EXTENSIONS OFF
   CXX_VISIBILITY_PRESET hidden
@@ -42,3 +46,16 @@ set_target_properties(bof3_host PROPERTIES
   RUNTIME_OUTPUT_DIRECTORY "$<1:${host_bin}>"
   PDB_OUTPUT_DIRECTORY "$<1:${host_bin}>"
 )
+
+if(WIN32)
+  # An installed OpenSSL 3.2+ Windows library provides Argon2id. Git for
+  # Windows includes one; the path is overridable and no network is required.
+  find_file(BOF3_OPENSSL_CRYPTO_DLL NAMES libcrypto-3-x64.dll
+    HINTS "$ENV{BOF3_OPENSSL_DIR}" "$ENV{ProgramFiles}/Git/mingw64/bin")
+  if(BOF3_OPENSSL_CRYPTO_DLL)
+    add_custom_command(TARGET bof3_host POST_BUILD COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+      "${BOF3_OPENSSL_CRYPTO_DLL}" "${host_bin}/libcrypto-3-x64.dll")
+  else()
+    message(WARNING "OpenSSL Argon2id provider missing; ONLINE account service will fail closed.")
+  endif()
+endif()

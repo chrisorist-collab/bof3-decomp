@@ -1,0 +1,2691 @@
+#include "overlays/menu/start/08/start_08.h"
+#include "hooks/online.h"
+#define g_SaveCardDirectory Online_UnusedSaveDirectoryDeclaration
+#include "overlays/menu/start/09/start_09.h"
+#undef g_SaveCardDirectory
+#include "online_wire.h"
+#include "overlays/battle/battle/03/battle_03.h"
+#include "engine/area/map/map.h"
+#include "engine/game/00/game_00.h"
+#include "engine/party/item/item.h"
+#include "game/gene.h"
+#include "audio/bank.h"
+#include "engine/slus/slus.h"
+
+/* Resident formation offset table used by the native encounter builder. */
+extern const Offset2 g_FormationPartyOffsets[FORMATION_COUNT * PARTY_SLOT_COUNT];
+
+#include <stdio.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+
+/* The scheduler and the provider exchange copies at VBlank boundaries. */
+static Bof3OnlineOutput online;
+static Bof3OnlineInput inbound;
+static Actor remote_actor;
+static int remote_id, remote_character;
+extern const u8 g_CharFootprintFlags[CHAR_ID_SLOT_COUNT];
+/* Module-owned storage is stable and PSX_PACK_ADDR can represent the
+ * registered native image. Never store a pointer into a temporary host vector. */
+#define ONLINE_ASSET_BYTES 0x60000
+__declspec(align(16)) static u8 online_assets[3][4][ONLINE_ASSET_BYTES];
+static size_t online_asset_sizes[3][4];
+static const u8 asset_group[7] = {0,0,0,1,1,2,3};
+static const u8 asset_index[7] = {0,1,2,1,2,2,2};
+extern const u8 g_PartyArchiveMembers[PARTY_ARCHIVE_COUNT][PARTY_SLOT_COUNT];
+extern EMIBank g_EmiBanks[SND_BANK_COUNT];
+extern u32 g_SndBankSPUAddress[SND_LAYOUT_COUNT][SND_BANK_COUNT];
+extern u32 g_SndBankHeaderSize[SND_LAYOUT_COUNT][SND_BANK_COUNT];
+typedef struct OnlineCharacterSound {
+    u8 header[0x1020], se[24], body[0x7920];
+    size_t body_bytes;
+} OnlineCharacterSound;
+static OnlineCharacterSound online_sounds[2][4][3];
+static int guest_sound_section;
+__declspec(dllexport) MOD_HELPER int bof3_online_install_sound_v1(int family, int group, int index,
+        const u8* header, size_t header_bytes, const u8* se, size_t se_bytes,
+        const u8* body, size_t body_bytes) {
+    OnlineCharacterSound* s;
+    if (family < 1 || family > 2 || group < 0 || group > 3 || index < 0 || index > 2 ||
+        !header || !se || !body || header_bytes != 0x1020 || se_bytes != 24 ||
+        !body_bytes || body_bytes > 0x7920) return 0;
+    s = &online_sounds[family - 1][group][index];
+    memcpy(s->header, header, header_bytes);
+    memcpy(s->se, se, se_bytes);
+    memcpy(s->body, body, body_bytes);
+    s->body_bytes = body_bytes;
+    return 1;
+}
+
+/* Use one of the two native character banks not occupied by the host.
+ * The original battle layout reserves exactly 0x7920 bytes for each. */
+static MOD_HELPER int Online_MountGuestSound(int family, int character, int section) {
+    OnlineCharacterSound* s = &online_sounds[family - 1][asset_group[character]][asset_index[character]];
+    int bank = section + 3;
+    EMIBank* b = &g_EmiBanks[bank];
+    s16 result;
+    if (!s->body_bytes || s->body_bytes > g_SndBankSPUAddress[1][bank+1] - g_SndBankSPUAddress[1][bank] ||
+        g_SndBankHeaderSize[1][bank] < sizeof(s->header) || b->spu_address != g_SndBankSPUAddress[1][bank]) return 0;
+    SpuSetTransferMode(SPU_TRANSFER_BY_DMA);
+    SsVabClose(b->vab_id);
+    memcpy(MEM_PTR(u8, b->vab_header), s->header, sizeof(s->header));
+    memcpy(PSX_UNPACK_ADDR(u8, b->se_records), s->se, sizeof(s->se));
+    if (SsVabOpenHeadSticky(MEM_PTR(u8, b->vab_header), b->vab_id, b->spu_address) == -1) return 0;
+    result = SsVabTransBodyPartly(s->body, (u32)s->body_bytes, b->vab_id);
+    if (result != b->vab_id) return 0;
+    while ((s16)SsVabTransCompleted(SS_IMMEDIATE) == 0) {}
+    return 1;
+}
+
+__declspec(dllexport) MOD_HELPER int bof3_online_install_asset_v1(int family, int group, const u8* data, size_t bytes) {
+    int i;
+    u32 offset, palette;
+    if (family < 0 || family >= 3 || group < 0 || group >= 4 ||
+        !data || bytes < 12 || bytes > ONLINE_ASSET_BYTES) return 0;
+    for (i = 0; i < 3; ++i) {
+        memcpy(&offset, data + i * 4, 4);
+        if (offset < 12 || offset > bytes - 8) return 0;
+        memcpy(&palette, data + offset + 4, 4);
+        if (palette > bytes - offset - 4) return 0;
+    }
+    memcpy(online_assets[family][group], data, bytes);
+    online_asset_sizes[family][group] = bytes;
+    return 1;
+}
+
+static MOD_HELPER u8* Online_AssetSection(int family, int character) {
+    int group;
+    u8* base;
+    if (family < 0 || family >= 3 || character < 0 || character >= 7) return 0;
+    group = asset_group[character];
+    if (!online_asset_sizes[family][group]) return 0;
+    base = online_assets[family][group];
+    return base + ((CharacterSprites*)base)->section_offset[asset_index[character]];
+}
+static int enabled;
+#define ONLINE_AREA_BYTES 0x28000
+/* No map file paths or executable data reach this native boundary. */
+static MOD_HELPER int Online_AreaIndex(int id) { return id==0?0:id==9?1:id==23?2:-1; }
+static MOD_HELPER unsigned Online_SetupSize(int id) { return id==0?2180:id==9?328:id==23?304:0; }
+#define ONLINE_MAP_SLOTS 3
+static u8 online_original_area[ONLINE_MAP_SLOTS][ONLINE_AREA_BYTES];
+static u8 online_modified_area[ONLINE_MAP_SLOTS][ONLINE_AREA_BYTES];
+static size_t online_area_size[ONLINE_MAP_SLOTS];
+static int online_area_failed, online_area_current = -1, online_area_applied;
+/* Private editor entry only: derive anchor/facing from the original
+ * unconditional Nue Cave -> Mount Glaus GameLocale, never Cedar defaults. */
+static MOD_HELPER const GameLocale* Online_PrivateMountEntry(void) {
+    const char* private_mode=getenv("BOF3_ONLINE_PLAYTEST");
+    const char* selected=getenv("BOF3_ONLINE_PLAYTEST_AREA");
+    const AreaLoad* bank=((AreaLoad**)g_AreaLoads)[AREA_ID_NUE_CAVE];
+    int i;
+    if(!private_mode||strcmp(private_mode,"1")||!selected||strcmp(selected,"23")||
+       !online_area_size[Online_AreaIndex(AREA_ID_MOUNT_GLAUS)]||!bank||!bank->exits)return NULL;
+    for(i=bank->last_exit;i>=0;--i){
+        const GameLocale* row=&((const GameLocale*)bank->exits)[i];
+        if(row->key==AREA_ID_MOUNT_GLAUS)return row;
+    }
+    return NULL;
+}
+static unsigned online_setup_counts[ONLINE_MAP_SLOTS], online_setup_sizes[ONLINE_MAP_SLOTS];
+__declspec(dllexport) MOD_HELPER int bof3_online_install_area_v1(int id,const u8* original,const u8* modified,size_t size) {
+    int index;
+    if(online.phase!=BOF3_ONLINE_AUTH)return 0;
+    if(id==-1){memset(online_area_size,0,sizeof(online_area_size));memset(online_setup_counts,0,sizeof(online_setup_counts));memset(online_setup_sizes,0,sizeof(online_setup_sizes));online_area_failed=0;online_area_current=-1;online_area_applied=0;return 1;}
+    if(Online_AreaIndex(id)<0||!original||!modified||size<0x30||size>ONLINE_AREA_BYTES)return 0;
+    index=Online_AreaIndex(id);
+    memcpy(online_original_area[index],original,size);
+    memcpy(online_modified_area[index],modified,size);
+    online_area_size[index]=size;
+    return 1;
+}
+
+/* Source-verified setup array bounds in mcneil.c and payload.c. All bytes
+ * must agree with the local disc before any edited record can be selected. */
+#define ONLINE_SETUP_BYTES 2180
+#define ONLINE_SETUP_EDITS 128
+typedef struct OnlineSetupEdit { u32 offset,x2,y2; } OnlineSetupEdit;
+static OnlineSetupEdit online_setup_edits[ONLINE_MAP_SLOTS][ONLINE_SETUP_EDITS];
+static const u8* online_setup_active;
+static unsigned online_setup_active_size;
+__declspec(dllexport) MOD_HELPER int bof3_online_install_setup_v1(int id,const u8* source,size_t bytes,const u32* edits,size_t count) {
+    unsigned i,j,index,n;
+    if(online.phase!=BOF3_ONLINE_AUTH || Online_AreaIndex(id)<0 || count>ONLINE_SETUP_EDITS)return 0;
+    index=Online_AreaIndex(id);
+    online_setup_counts[index]=online_setup_sizes[index]=0;
+    if(!bytes&&!count)return 1;
+    n=Online_SetupSize(id);
+    if(bytes!=n || !source || (count&&!edits) || !g_AreaLoads[id] || !((AreaLoad**)g_AreaLoads)[id]->setup_stream ||
+       memcmp(((AreaLoad**)g_AreaLoads)[id]->setup_stream,source,n))return 0;
+    for(i=0;i<count;i++){
+        u32 offset=edits[3*i],x2=edits[3*i+1],y2=edits[3*i+2];
+        unsigned type;
+        if(offset>=n)return 0;
+        type=source[offset]>>4;
+        if((type!=1&&type!=9)||offset+(type==1?16:13)>n||x2<2||y2<2||
+           x2>2u*(online_original_area[index][0]-2)||y2>2u*(online_original_area[index][1]-2))return 0;
+        for(j=0;j<i;j++)if(online_setup_edits[index][j].offset==offset)return 0;
+        online_setup_edits[index][i]=(OnlineSetupEdit){offset,x2,y2};
+    }
+    online_setup_sizes[index]=n;
+    online_setup_counts[index]=(unsigned)count;
+    return 1;
+}
+MOD_HELPER void Online_SetupStreamBegin(const u8* script) {
+    unsigned id=g_GameAreaId;
+    online_setup_active=NULL;online_setup_active_size=0;
+    if(!Online_InField()||Online_AreaIndex(id)<0||!script||!g_AreaLoads[id]||
+       ((AreaLoad**)g_AreaLoads)[id]->setup_stream!=script)return;
+    online_setup_active=script;
+    online_setup_active_size=Online_SetupSize(id);
+}
+MOD_HELPER void Online_SetupStreamEnd(void) {online_setup_active=NULL;online_setup_active_size=0;}
+MOD_HELPER u8* Online_OverrideSetupRecord(u8* script,u8* scratch) {
+    int index=Online_AreaIndex(g_GameAreaId); unsigned i,offset,type,n,xfield,yfield;
+    uintptr_t p=(uintptr_t)script,b=(uintptr_t)online_setup_active;
+    if(index<0||!b||p<b||p-b>=online_setup_active_size)return script;
+    offset=(unsigned)(p-b);type=script[0]>>4;
+    if(type!=1&&type!=9)return script;
+    n=type==1?16:13;
+    if(offset+n>online_setup_active_size)return script;
+    if(getenv("BOF3_M5_SETUP_AUDIT"))
+        fprintf(stderr,"M5_SETUP_NATIVE area=%u scenario=%u offset=%u type=%u scene=%u x2=%u y2=%u\n",
+          g_GameAreaId,(unsigned)g_ScenarioState.scenario_id,offset,type,(script[1]<<8)|script[2],
+          2u*script[type==1?7:5]+(script[type==1?6:4]!=0),2u*script[type==1?9:7]+(script[type==1?8:6]!=0));
+    if(!online_area_applied||online_setup_sizes[index]!=online_setup_active_size)return script;
+    for(i=0;i<online_setup_counts[index];i++){
+        const OnlineSetupEdit* e=&online_setup_edits[index][i];
+        if(e->offset!=offset)continue;
+        xfield=type==1?7:5;yfield=type==1?9:7;
+        memcpy(scratch,script,n);
+        scratch[xfield]=(u8)(e->x2/2);scratch[xfield-1]=(u8)((e->x2&1)?1:0);
+        scratch[yfield]=(u8)(e->y2/2);scratch[yfield-1]=(u8)((e->y2&1)?1:0);
+        return scratch;
+    }
+    return script;
+}
+MOD_HELPER void Online_SetupRecordDone(const u8* original,const u8* actual,int slot) {
+    if(original==actual||!getenv("BOF3_M5_SETUP_AUDIT")||slot<0||slot>=ACTOR_COUNT)return;
+    const Actor* a=&g_Actors[slot];
+    fprintf(stderr,"M5_SETUP_MOVED area=%u offset=%u slot=%d present=%u x2=%u y2=%u\n",
+      g_GameAreaId,(unsigned)((uintptr_t)original-(uintptr_t)online_setup_active),slot,
+      !!(a->header.flags&ACTOR_FLAG_IN_USE),(unsigned)a->pos.x.fixed>>15,(unsigned)a->pos.y.fixed>>15);
+}
+
+static int setup_stage, setup_character, setup_release, setup_preview_loading;
+static int reset_requested;
+static int32_t spawn_x, spawn_y;
+static int destination;
+static int travel_authorized;
+static int prompt_peer;
+static int prompt_battle;
+static int input_released;
+static u16 field_pad;
+static int field_pad_suppressed;
+static int battle_saved, battle_had_guest;
+static SaveData before_battle, last_complete_battle, pending_battle_save;
+static int save_wait_sequence, save_ack_sequence, last_saved_round, final_save_published, defeat_recovery;
+static u8 guest_item_ids[ITEM_STANDARD_CATEGORY_COUNT][INV_SLOTS_PER_CATEGORY];
+static u8 guest_item_counts[ITEM_STANDARD_CATEGORY_COUNT][INV_SLOTS_PER_CATEGORY];
+static u8 host_item_ids[ITEM_STANDARD_CATEGORY_COUNT][INV_SLOTS_PER_CATEGORY];
+static u8 host_item_counts[ITEM_STANDARD_CATEGORY_COUNT][INV_SLOTS_PER_CATEGORY];
+static int guest_inventory_active, round_applying;
+static void EncodeOnlineSave(SaveData* data,int kind,int round,int shared);
+static void PublishBattleSave(int final);
+
+static int guest_offer, guest_joined, guest_departed;
+static int guest_spawned, battle_revision, battle_template_ready;
+static int battle_pad_overridden, private_auto_attack, private_gene_reload;
+static int resolved_round;
+static Bof3OnlineChoice resolved_choices[2];
+static u32 round_random_events[ONLINE_BATTLE_RANDOM_EVENT_COUNT];
+static u8 round_item_ids[ITEM_STANDARD_CATEGORY_COUNT][INV_SLOTS_PER_CATEGORY];
+static u8 round_item_counts[ITEM_STANDARD_CATEGORY_COUNT][INV_SLOTS_PER_CATEGORY];
+static Equipment round_equipment[2];
+static PadState starter_pad;
+static u16 replica_previous_pad;
+static u16 replica_local_masks[INPUT_SLOT_COUNT];
+static u8 replica_local_message_speed;
+static PartyMember guest_template;
+static Character guest_profile;
+static u32 guest_genes;
+static BattleEffect guest_effect_template;
+static WorldPos solo_battle_anchor;
+static FormationPos guest_formation[2];
+static int guest_admission_rejected;
+static Bof3OnlinePose battle_origin;
+static int enemy_ids[BATTLE_ENEMY_SLOT_COUNT];
+
+typedef struct OnlineEnemyCheckpoint {
+    Stats stats;
+    BattleTurn turn;
+    WorldPos pos;
+    u16 hp, ap, status;
+    u8 active, identified, choice_ai, triggered_events;
+    s8 multipliers[ENEMY_STAT_MULTIPLIER_COUNT];
+    u8 berserk, focus, meditation;
+} OnlineEnemyCheckpoint;
+
+/* The native loader reconstructs sprites, scripts and pointers from local media.
+ * The checkpoint contains only encounter records and live combat values. */
+typedef struct OnlineBattleCheckpoint {
+    s32 revision, area;
+    Bof3OnlinePose origin;
+    AreaEncounterPlacement placement;
+    FormationPos formation[2];
+    EncounterEnemy roster[BATTLE_ENEMY_SLOT_COUNT];
+    s32 camera_x, camera_y, camera_height, encounter_height;
+    u32 round;
+    BattleOutcome outcome;
+    u8 scroll, preemptive, action_lock, host_archive;
+    Character leader, guest;
+    BattleTurn leader_turn;
+    s8 leader_multipliers[BATTLER_STAT_MULTIPLIER_COUNT];
+    u8 leader_charge, leader_status, leader_focus, leader_meditation;
+    OnlineEnemyCheckpoint enemies[BATTLE_ENEMY_SLOT_COUNT];
+    u8 item_ids[ITEM_STANDARD_CATEGORY_COUNT][INV_SLOTS_PER_CATEGORY];
+    u8 item_counts[ITEM_STANDARD_CATEGORY_COUNT][INV_SLOTS_PER_CATEGORY];
+    u32 found_genes, guest_genes;
+    u8 ability_cursors[PARTY_SLOT_COUNT][BATTLE_ABILITY_CURSOR_COLS];
+    u8 item_category, item_page, item_cursor;
+    u8 host_message_speed;
+    u16 host_input_masks[INPUT_SLOT_COUNT];
+} OnlineBattleCheckpoint;
+
+DECOMP_STATIC_ASSERT(OnlineBattleCheckpoint_fits_wire,
+    sizeof(OnlineBattleCheckpoint) <= BOF3_ONLINE_REPLAY_SETUP_WORDS * sizeof(int32_t));
+
+enum {
+    ONLINE_FRAME_EMI_READY = 1,
+    ONLINE_FRAME_DISPATCH = 2,
+    ONLINE_FRAME_VOICE_BUSY = 4,
+    ONLINE_FRAME_ROUND_START = 8,
+    ONLINE_FRAME_ROUND_END = 16,
+    ONLINE_FRAME_RESULT = 32
+};
+
+static OnlineBattleCheckpoint checkpoint;
+static Bof3OnlineBattleFrame recorded_frame;
+static Bof3OnlineBattleFrame replica_frames[BOF3_ONLINE_REPLAY_WINDOW];
+static int replica_pending, replica_running, replica_ready, replica_abort, replica_outcome;
+static int replica_received, recording_frame, replica_frame_active;
+static int hold_battle_presentation;
+static unsigned held_battle_presentations;
+static u32 replica_frame_flags;
+static u32 replica_round_boundary;
+static EncounterEnemy encounter_roster[BATTLE_ENEMY_SLOT_COUNT];
+static AreaEncounterPlacement encounter_placement;
+
+DECOMP_STATIC_ASSERT(OnlineCharacterProfile_fits_wire,
+    sizeof(Character) + sizeof(u32) + 2*sizeof(guest_item_ids) == BOF3_ONLINE_PROFILE_WORDS * sizeof(int32_t));
+
+static MOD_HELPER int ReadGuestProfile(const int32_t* profile) {
+    const u8* ability;
+    int i;
+    memcpy(&guest_profile, profile, sizeof(guest_profile));
+    memcpy(&guest_genes, profile + sizeof(Character) / sizeof(int32_t), sizeof(guest_genes));
+    guest_genes &= (1u << GENE_ID_COUNT) - 1;
+    memcpy(guest_item_ids,profile+42,sizeof(guest_item_ids));
+    memcpy(guest_item_counts,profile+42+sizeof(guest_item_ids)/4,sizeof(guest_item_counts));
+    if (guest_profile.character_id > CHAR_ID_PECO || !Online_AssetSection(1, guest_profile.character_id) ||
+        !Online_AssetSection(2, guest_profile.character_id) ||
+        guest_profile.level == 0 || guest_profile.level > 99 ||
+        guest_profile.hp > guest_profile.stats.max_hp || guest_profile.ap > guest_profile.stats.max_ap ||
+        (guest_profile.master_id >= MASTER_COUNT && guest_profile.master_id != GAME_NONE) ||
+        guest_profile.equip.weapon >= WEAPON_COUNT || guest_profile.equip.shield >= ARMOR_COUNT ||
+        guest_profile.equip.helmet >= ARMOR_COUNT || guest_profile.equip.armor >= ARMOR_COUNT) return 0;
+    for (i = 0; i < CHARACTER_ACCESSORY_COUNT; ++i)
+        if (guest_profile.equip.accessories[i] >= ACCESSORY_COUNT) return 0;
+    ability = (const u8*)&guest_profile.abilities;
+    for (i = 0; i < (int)sizeof(AbilitySet); ++i)
+        if (ability[i] >= ABILITY_COUNT && ability[i] != GAME_NONE) return 0;
+    return 1;
+}
+
+static void StartTravel(int area);
+static int StartBattleReplica(void);
+void Battle_ClearMenuPanels(void);
+
+void Online_LoginWindowFrame(s16 x,s16 y,u8 w,u8 h);
+enum AuthPanel { AUTH_MAIN, AUTH_RECENT, AUTH_LOGIN, AUTH_CREATE };
+static int auth_panel, auth_main, auth_row, auth_grid, auth_cell, auth_pending;
+static int auth_counter, auth_release, resume_pending, resume_spawn, field_committed;
+static unsigned resume_x, resume_y;
+static unsigned char auth_user[33], auth_password[129], auth_message[96];
+static SaveData resume_data;
+static void LoadOnlineFieldArchive(int archive);
+static const char auth_glyphs[]="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!?-+., ";
+static MOD_HELPER void AuthClear(void) {
+    memset(auth_user,0,sizeof(auth_user)); memset(auth_password,0,sizeof(auth_password));
+    memset(auth_message,0,sizeof(auth_message)); memset(online.auth_secret,0,sizeof(online.auth_secret));
+    auth_panel=AUTH_MAIN; auth_main=1; auth_row=1; auth_grid=auth_cell=auth_pending=0; auth_release=1;
+    online.auth_op=0;inbound.auth_key_count=0;
+}
+static MOD_HELPER void AuthText(int x,int y,int color,const char* text) {
+    u8 glyphs[96];int i,n=(int)strlen(text);if(n>34)n=34;if(!n)return;memset(glyphs,0,sizeof(glyphs));
+    for(i=0;i<n;i++){
+        int c=(u8)text[i];
+        switch(c){case ' ':c=0xff;break;case ':':c=0x8f;break;case '-':c=0x3d;break;case '.':c=0x3e;break;case ',':c=0x3c;break;case '?':c=0x5c;break;case '!':c=0x5d;break;case '+':c=0x8b;break;case '*':c=0x3e;break;}
+        glyphs[i]=(u8)c;
+    }
+    UI_TextDraw(x,y,color,n,glyphs);
+}
+static MOD_HELPER int AuthForm(void) {
+    return auth_panel==AUTH_LOGIN || auth_panel==AUTH_CREATE;
+}
+static MOD_HELPER int AuthRows(void) {
+    return auth_panel==AUTH_MAIN?3:auth_panel==AUTH_RECENT?5:4;
+}
+static MOD_HELPER void AuthEdit(int code) {
+    unsigned char* field;
+    int n,limit;
+    if(!AuthForm() || auth_row>1) return;
+    field=auth_row==0?auth_user:auth_password;
+    n=(int)strlen((const char*)field);limit=auth_row==0?32:128;
+    if(code==8) { if(n) field[n-1]=0; }
+    else if(code>=32 && code<=126 && n<limit) { field[n]=(u8)code; field[n+1]=0; }
+}
+static MOD_HELPER void AuthSubmit(int op) {
+    if(auth_pending) return;
+    if(op!=3 && (strlen((char*)auth_user)<3 || strlen((char*)auth_password)<6)) {
+        strcpy((char*)auth_message,"Username 3+, password 6+"); return;
+    }
+    memset(online.auth_secret,0,sizeof(online.auth_secret));
+    memcpy(online.auth_user,auth_user,sizeof(auth_user));
+    if(op!=3) memcpy(online.auth_secret,auth_password,sizeof(auth_password));
+    online.auth_serial=++auth_counter; online.auth_op=op; auth_pending=1;
+    strcpy((char*)auth_message,"Connecting...");
+}
+static MOD_HELPER void AuthSelectRecent(int index) {
+    if(!inbound.recent_name[index][0]) return;
+    memcpy(auth_user,inbound.recent_name[index],33);
+    memset(auth_password,0,sizeof(auth_password));
+    if(inbound.recent_token[index]) AuthSubmit(3);
+    else {auth_panel=AUTH_LOGIN;auth_main=0;auth_row=1;strcpy((char*)auth_message,"Enter your password");}
+}
+static MOD_HELPER void AuthBack(void) {
+    if(auth_grid){auth_grid=0;return;}
+    if(auth_panel!=AUTH_MAIN){
+        auth_panel=AUTH_MAIN;auth_row=auth_main;
+        memset(auth_user,0,sizeof(auth_user));memset(auth_password,0,sizeof(auth_password));
+        memset(auth_message,0,sizeof(auth_message));return;
+    }
+    AuthClear();online.phase=BOF3_ONLINE_MENU;g_TitleChoiceCursor=2;
+}
+static MOD_HELPER void AuthActivate(void) {
+    int index;
+    if(auth_panel==AUTH_MAIN){
+        auth_main=auth_row;
+        auth_panel=auth_row==0?AUTH_RECENT:auth_row==1?AUTH_LOGIN:AUTH_CREATE;
+        auth_row=0;auth_grid=0;
+        memset(auth_user,0,sizeof(auth_user));memset(auth_password,0,sizeof(auth_password));
+        memset(auth_message,0,sizeof(auth_message));
+        if(AuthForm())strcpy((char*)auth_message,"Username 3+, password 6+");
+        return;
+    }
+    if(auth_panel==AUTH_RECENT){
+        if(auth_row<2)AuthSelectRecent(auth_row);
+        else if(auth_row==4)AuthBack();
+        else{
+            index=auth_row-2;
+            if(inbound.recent_name[index][0]){
+                memcpy(online.auth_user,inbound.recent_name[index],33);
+                online.auth_op=4;online.auth_serial=++auth_counter;
+                strcpy((char*)auth_message,"Shortcut forgotten");
+            }
+        }
+        return;
+    }
+    if(auth_row<2){auth_grid=1;auth_cell=0;}
+    else if(auth_row==2)AuthSubmit(auth_panel==AUTH_CREATE?2:1);
+    else AuthBack();
+}
+static MOD_HELPER void AuthMove(int delta) {
+    auth_row=(auth_row+AuthRows()+delta)%AuthRows();
+    if(auth_panel==AUTH_MAIN)auth_main=auth_row;
+}
+static MOD_HELPER void AuthKeyboard(int code) {
+    if(code==9){auth_grid=0;AuthMove(1);}
+    else if(code==27)AuthBack();
+    /* The title keyboard binds Triangle/Cancel to S. Keep S printable
+     * in credentials, but interpret it as Back when navigating menus. */
+    else if((code=='s' || code=='S') && (!AuthForm() || auth_row>=2))AuthBack();
+    else if(code==13){
+        if(auth_grid)auth_grid=0;
+        else if(AuthForm() && auth_row==0)auth_row=1;
+        else if(AuthForm() && auth_row==1)AuthSubmit(auth_panel==AUTH_CREATE?2:1);
+        else AuthActivate();
+    }else AuthEdit(code);
+}
+static MOD_HELPER void AuthWindow(int x,int y,int w,int h) {
+    Online_LoginWindowFrame(x,y,w,h);
+    UI_WindowDraw(x+6,y+6,w*8-12,h*8-12,UI_WINDOW_STYLE_PLAIN,g_SaveData.window_style);
+}
+static MOD_HELPER void AuthDraw(void) {
+    static const int main_x[]={36,112,188};
+    int i,n,x,y;
+    char user_view[23],pass_view[23],recent_view[33],glyph[2]={0,0};
+    const char* title;
+    /* Camp-style horizontal parent choices and separately framed popup below.
+     * Full-width form avoids squeezing names or overlapping the parent menu. */
+    AuthWindow(12,14,37,7);
+    AuthText(24,24,UI_TEXT_NORMAL,"ONLINE");
+    AuthText(main_x[0],48,auth_main==0?UI_TEXT_NORMAL:UI_TEXT_DIM,"Recent");
+    AuthText(main_x[1],48,auth_main==1?UI_TEXT_NORMAL:UI_TEXT_DIM,"Log In");
+    AuthText(main_x[2],48,auth_main==2?UI_TEXT_NORMAL:UI_TEXT_DIM,"Create Account");
+    if(auth_panel==AUTH_MAIN){
+        UI_CursorDraw(main_x[auth_row]-7,48,0);
+        AuthText(24,78,UI_TEXT_NORMAL,"Cancel: Back");
+    }else if(auth_panel==AUTH_RECENT){
+        AuthWindow(18,72,35,14);
+        AuthText(36,81,UI_TEXT_NORMAL,"Recent accounts");
+        for(i=0;i<2;i++){
+            n=(int)strlen((char*)inbound.recent_name[i]);
+            strncpy(recent_view,n?(char*)inbound.recent_name[i]:"- Empty -",32);recent_view[32]=0;
+            AuthText(40,99+i*16,n?UI_TEXT_NORMAL:UI_TEXT_DIM,recent_view);
+        }
+        AuthText(40,131,inbound.recent_name[0][0]?UI_TEXT_NORMAL:UI_TEXT_DIM,"Forget recent 1");
+        AuthText(40,147,inbound.recent_name[1][0]?UI_TEXT_NORMAL:UI_TEXT_DIM,"Forget recent 2");
+        AuthText(40,163,UI_TEXT_NORMAL,"Back");
+        UI_CursorDraw(31,99+auth_row*16,0);
+    }else{
+        AuthWindow(18,72,35,14);
+        title=auth_panel==AUTH_CREATE?"Create Account":"Log In";
+        AuthText(36,81,UI_TEXT_NORMAL,title);
+        n=(int)strlen((char*)auth_user);
+        strncpy(user_view,(char*)auth_user+(n>22?n-22:0),22);user_view[22]=0;
+        n=(int)strlen((char*)auth_password);if(n>22)n=22;memset(pass_view,'*',n);pass_view[n]=0;
+        AuthText(42,100,UI_TEXT_NORMAL,"Username:");
+        AuthText(122,100,UI_TEXT_NORMAL,user_view[0]?user_view:"-");
+        AuthText(42,122,UI_TEXT_NORMAL,"Password:");
+        AuthText(122,122,UI_TEXT_NORMAL,pass_view[0]?pass_view:"-");
+        AuthText(42,148,UI_TEXT_NORMAL,auth_panel==AUTH_CREATE?"Create":"Log In");
+        AuthText(193,148,UI_TEXT_NORMAL,"Back");
+        if(!auth_grid){y=auth_row==0?100:auth_row==1?122:148;UI_CursorDraw(auth_row==3?184:33,y,0);}
+    }
+    if(auth_message[0] && !auth_grid){
+        AuthWindow(12,184,37,6);
+        AuthText(24,194,UI_TEXT_NORMAL,(char*)auth_message);
+        if(strlen((char*)auth_message)>34)AuthText(24,209,UI_TEXT_NORMAL,(char*)auth_message+34);
+    }
+    if(auth_grid){
+        AuthWindow(18,102,35,16);
+        AuthText(36,110,UI_TEXT_NORMAL,auth_row==0?"Username:":"Password:");
+        AuthText(116,110,UI_TEXT_NORMAL,auth_row==0?user_view:pass_view);
+        n=(int)strlen(auth_glyphs);
+        for(i=0;i<n;i++){x=38+(i%12)*20;y=126+(i/12)*13;glyph[0]=auth_glyphs[i];AuthText(x,y,i==auth_cell?UI_TEXT_NORMAL:UI_TEXT_DIM,glyph);}
+        UI_CursorDraw(30+(auth_cell%12)*20,126+(auth_cell/12)*13,0);
+        AuthText(35,209,UI_TEXT_DIM,"Start: Done   Square: Del");
+    }
+}
+static MOD_HELPER int AuthMenu(void) {
+    int i,n,code;
+    u16 pressed=g_PadStates[0].pressed;
+    if(inbound.auth_result) {
+        int result=inbound.auth_result;inbound.auth_result=0;
+        auth_pending=0;online.auth_op=0;
+        memset(auth_password,0,sizeof(auth_password));memset(online.auth_secret,0,sizeof(online.auth_secret));
+        if(result==1) {
+            AuthClear();setup_stage=SETUP_SELECT;setup_character=CHAR_ID_RYU_YOUNG;setup_release=1;
+            online.phase=BOF3_ONLINE_SETUP;UI_ModeSet(UI_MODE_FADE_OUT);g_MenuCampStep++;return 1;
+        }
+        if(result==2) {
+            AuthClear();online.phase=BOF3_ONLINE_CONNECTING;return 1;
+        }
+        strncpy((char*)auth_message,(char*)inbound.auth_error,sizeof(auth_message)-1);
+        auth_message[sizeof(auth_message)-1]=0;
+        if(auth_panel==AUTH_RECENT){auth_panel=AUTH_LOGIN;auth_main=0;}
+        auth_row=1;auth_grid=0;
+    }
+    if(auth_release) {
+        if(!(g_PadStates[0].held & (PADstart|PADRdown|PADRup|PADRleft|PADRright|PADLup|PADLdown|PADLleft|PADLright)))auth_release=0;
+        pressed=0;
+    }
+    if(!auth_pending && !auth_release) {
+        for(i=0;i<inbound.auth_key_count && !auth_pending && online.phase==BOF3_ONLINE_AUTH;i++){
+            code=inbound.auth_keys[i];AuthKeyboard(code);
+        }
+        inbound.auth_key_count=0;
+        if(online.phase!=BOF3_ONLINE_AUTH)return 1;
+        if(!auth_pending){
+            if(auth_grid) {
+                n=(int)strlen(auth_glyphs);
+                if(pressed&PADLleft)auth_cell=(auth_cell+n-1)%n;
+                if(pressed&PADLright)auth_cell=(auth_cell+1)%n;
+                if(pressed&PADLup)auth_cell=(auth_cell+n-12)%n;
+                if(pressed&PADLdown)auth_cell=(auth_cell+12)%n;
+                if(pressed&g_InputMasks[MENU_INPUT_CONFIRM])AuthEdit(auth_glyphs[auth_cell]);
+                if(pressed&PADRleft)AuthEdit(8);
+                if(pressed&(PADstart|g_InputMasks[INPUT_SLOT_CANCEL]))AuthBack();
+            }else{
+                if(pressed & (PADLup|(auth_panel==AUTH_MAIN?PADLleft:0)))AuthMove(-1);
+                if(pressed & (PADLdown|(auth_panel==AUTH_MAIN?PADLright:0)))AuthMove(1);
+                if(AuthForm() && auth_row>=2 && (pressed&(PADLleft|PADLright)))auth_row=auth_row==2?3:2;
+                if(pressed&(PADstart|g_InputMasks[MENU_INPUT_CONFIRM]))AuthActivate();
+                else if(pressed&g_InputMasks[INPUT_SLOT_CANCEL])AuthBack();
+            }
+            if(pressed&(PADLup|PADLdown|PADLleft|PADLright))SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON,0));
+            else if(pressed&(PADstart|g_InputMasks[MENU_INPUT_CONFIRM]))SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON,5));
+        }
+    }
+    if(online.phase==BOF3_ONLINE_AUTH)AuthDraw();
+    return 1;
+}
+
+__declspec(dllexport) MOD_HELPER void bof3_game_online_v10(const Bof3OnlineInput* input, Bof3OnlineOutput* output) {
+    int i;
+    enabled = 1;
+    for(i=0;i<input->auth_key_count && inbound.auth_key_count<32;i++)
+        inbound.auth_keys[inbound.auth_key_count++]=input->auth_keys[i];
+    memcpy(inbound.recent_name,input->recent_name,sizeof(inbound.recent_name));
+    memcpy(inbound.recent_token,input->recent_token,sizeof(inbound.recent_token));
+    if(input->auth_result) {
+        inbound.auth_result=input->auth_result;
+        memcpy(inbound.auth_error,input->auth_error,sizeof(inbound.auth_error));
+        if(input->auth_result==2){memcpy(&resume_data,input->resume_data,sizeof(resume_data));resume_pending=1;}
+    }
+    if(input->save_ack>0){
+        field_committed=1;
+        if(input->save_ack>save_ack_sequence)save_ack_sequence=input->save_ack;
+        if(save_wait_sequence && save_ack_sequence>=save_wait_sequence) {
+            if(getenv("BOF3_M4_SAVE_TRACE"))printf("M4_SAVE_ACK seq=%d waiting=%d\n",input->save_ack,save_wait_sequence);
+            last_complete_battle=pending_battle_save;save_wait_sequence=0;
+            online.save_kind=0;
+        }
+    }
+    inbound.peer_id = input->peer_id;
+    inbound.peer = input->peer;
+    inbound.peer_activity = input->peer_activity;
+    inbound.peer_battle = input->peer_battle;
+    inbound.peer_character = input->peer_character;
+    inbound.debug_open = input->debug_open;
+    if (online.phase == BOF3_ONLINE_READY || online.phase == BOF3_ONLINE_SPAWN_FAILED) {
+        if (input->command == BOF3_ONLINE_TRAVEL && (input->slot == AREA_ID_MCNEIL ||
+            input->slot == AREA_ID_CEDAR_WOODS_BEFORE_NUE ||
+            (input->slot==AREA_ID_MOUNT_GLAUS && Online_PrivateMountEntry()))) {
+            StartTravel(input->slot);
+        } else if (input->command == BOF3_ONLINE_JOIN_CLOSED) {
+            prompt_peer = 0;
+            online.prompt = 0;
+            if (guest_joined && battle_saved) guest_departed = 1;
+            else guest_joined = 0;
+            guest_offer = 0;
+            guest_admission_rejected = 0;
+            online.battle_waiting = 0;
+            replica_pending = 0;
+            if (replica_running) replica_abort = 1;
+            else if (online.activity == BOF3_ONLINE_JOIN_PENDING || online.activity == BOF3_ONLINE_GUEST)
+                online.activity = BOF3_ONLINE_FREE;
+        } else if (input->command == BOF3_ONLINE_JOIN_OFFER) {
+            if (ReadGuestProfile(input->guest_profile)) guest_offer = input->slot;
+            else guest_admission_rejected = 1;
+        } else if (input->command == BOF3_ONLINE_JOIN_COMMIT) {
+            guest_offer = 0;
+            guest_joined = input->slot;
+            if (!battle_saved) online.activity = BOF3_ONLINE_GUEST;
+        } else if (input->command == BOF3_ONLINE_BATTLE_OUTCOME && replica_running) {
+            replica_outcome = input->slot;
+        } else if (input->command == BOF3_ONLINE_REPLAY_START && !replica_running &&
+                   online.activity == BOF3_ONLINE_JOIN_PENDING) {
+            memcpy(&checkpoint, input->replay_setup, sizeof(checkpoint));
+            replica_pending = 1;
+            online.replay_failed = 0;
+        }
+        if (input->resolved_round > 0) {
+            resolved_round = input->resolved_round;
+            memcpy(resolved_choices, input->round_choices, sizeof(resolved_choices));
+        }
+    }
+    if (replica_running && input->replay_count > 0 && input->replay_count <= BOF3_ONLINE_REPLAY_BATCH) {
+        for (i = 0; i < input->replay_count; ++i) {
+            int frame = input->replay_first + i;
+            if (frame != replica_received + 1) continue;
+            if (frame - online.replay_consumed > BOF3_ONLINE_REPLAY_WINDOW) break;
+            replica_frames[(frame - 1) % BOF3_ONLINE_REPLAY_WINDOW] = input->replay_frames[i];
+            replica_received = frame;
+        }
+    }
+    online.replay_backlog = replica_received - online.replay_consumed;
+    if (online.phase == BOF3_ONLINE_READY && g_GameMode != GAME_MODE_FIELD) {
+        online.self.motion = 0;
+        online.activity = replica_running ? BOF3_ONLINE_GUEST :
+            g_GameMode == GAME_MODE_BATTLE ? BOF3_ONLINE_BATTLE : BOF3_ONLINE_BUSY;
+        online.peer_drawn = 0;
+        online.marker_drawn = 0;
+        if (g_GameMode != GAME_MODE_CAMERA_LOOK) remote_id = 0;
+    }
+    if (input->command == BOF3_ONLINE_ACCEPT && online.phase == BOF3_ONLINE_CONNECTING) {
+        inbound.slot = input->slot;
+        inbound.command = BOF3_ONLINE_ACCEPT;
+    } else if (input->command == BOF3_ONLINE_CANCEL) {
+        inbound.command = BOF3_ONLINE_NO_COMMAND;
+        if (online.phase == BOF3_ONLINE_CONNECTING || online.phase == BOF3_ONLINE_SETUP) {
+            reset_requested=1;
+        } else if (Online_InField()) {
+            reset_requested = 1;
+        }
+    }
+    online.battle[50] = prompt_peer;
+    online.battle[51] = prompt_battle;
+    online.battle[52] = battle_saved && g_Battle.phase.mode == BATTLE_MODE_COMMANDS
+        ? g_Battle.phase.step | (g_Battle.phase.sub_step << 8) | (g_Battle.member_index << 16)
+        : 0;
+    if (online.phase == BOF3_ONLINE_SETUP || online.phase == BOF3_ONLINE_CONNECTING) {
+        online.battle[0] = setup_stage;
+        online.battle[1] = setup_character;
+        online.battle[2] = setup_stage == SETUP_SELECT || setup_stage == SETUP_NAME
+            ? (g_GameEntrySubstate == 2 ? g_MenuCampStep : -1) : g_MenuCampStep;
+        online.battle[3] = setup_preview_loading;
+        online.battle[4] = g_MenuPhaseState;
+        online.battle[5] = g_MenuConfigStep;
+    }
+    *output = online;
+}
+
+MOD_HELPER int Online_ResetRequested(void) {
+    return reset_requested;
+}
+
+MOD_HELPER void Online_Frontend(void) {
+    if (Online_InField()) {
+        online.phase = BOF3_ONLINE_RETURNING;
+    }
+    reset_requested = 0;
+    memset(online_area_size,0,sizeof(online_area_size));memset(online_setup_counts,0,sizeof(online_setup_counts));memset(online_setup_sizes,0,sizeof(online_setup_sizes));
+    online_area_failed=0;online_area_current=-1;online_area_applied=0;
+    setup_stage = setup_character = setup_release = setup_preview_loading = 0;
+    remote_id = 0;
+    destination = AREA_ID_MCNEIL;
+    travel_authorized = prompt_peer = input_released = battle_saved = field_pad_suppressed = 0;
+    guest_offer = guest_joined = guest_departed = guest_spawned = 0;
+    battle_pad_overridden = resolved_round = 0;
+    online.command_round = online.command_eligible = online.command_phase = 0;
+    private_auto_attack = 0;
+    replica_pending = replica_running = replica_ready = replica_abort = 0;
+    replica_received = recording_frame = replica_frame_active = 0;
+    hold_battle_presentation = 0;
+    held_battle_presentations = 0;
+    online.replay_epoch = online.replay_recorded = online.replay_consumed = online.replay_failed = 0;
+    battle_template_ready = guest_admission_rejected = 0;
+    online.activity = online.prompt = online.join_request = online.join_cancel = 0;
+    online.marker_drawn = online.battle_open = online.battle_end = online.battle_waiting = 0;
+    online.peer_drawn = 0;
+    inbound.command = BOF3_ONLINE_NO_COMMAND;
+}
+
+/* Native START.EMI title sheet at (896,0), 4-bit, 16 pixels high.
+ * Recompose ONLINE from the original NEW GAME / LOAD GAME letter regions.
+ * I uses the L stem and serif crop; the O's bottom edge excludes A.
+ * No copied texture or replacement font is shipped with the port. */
+static MOD_HELPER void Online_DrawTitleLetters(int y,int shade,int blend) {
+    static const u8 pieces[][5]={
+        /* destination x, source u/v, width, height */
+        {0,16,16,18,14}, {0,16,30,16,2}, /* O */
+        {20,1,0,16,16},                  /* N */
+        {38,1,16,15,16},                 /* L */
+        {55,1,16,7,16},                  /* I */
+        {64,1,0,16,16},                  /* N */
+        {82,19,0,14,16}                  /* E */
+    };
+    int pass,i,halo,gray;
+    SPRT* sprite;
+    for(pass=blend?0:1;pass<2;pass++){
+        halo=pass==0;
+        gray=halo?shade*2:shade;
+        for(i=0;i<(int)(sizeof(pieces)/sizeof(pieces[0]));i++){
+            GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT,halo?TPAGE_ABR_SUB:TPAGE_ABR_ADD,896,0)&HALF_MASK);
+            sprite=GFX_CURSOR(SPRT);
+            SetSprt(sprite);
+            setXY0(sprite,112+pieces[i][0],y+(i==1?14:0));
+            setUV0(sprite,pieces[i][1],pieces[i][2]);
+            setWH(sprite,pieces[i][3],pieces[i][4]);
+            setClut(sprite,halo?0:32,STAGE_PALETTE_Y+(halo?11:3));
+            setRGB0(sprite,gray,gray,gray);
+            SetSemiTrans(sprite,blend);
+            GFX_AddPrim(GFX_LAYER_UI,sizeof(SPRT));
+        }
+    }
+}
+
+MOD_HELPER int Online_DrawMenu(int prompt) {
+    int shade;
+    if(enabled && (online.phase==BOF3_ONLINE_AUTH || online.phase==BOF3_ONLINE_CONNECTING))return 1;
+    if(enabled){
+        if(prompt){
+            shade=g_TitleChoiceTopBrightness;
+            if(shade>0x40)shade=0x40;
+        }else shade=g_TitleChoiceCursor==2?0x80:0x40;
+        Online_DrawTitleLetters(g_TitleHasSaveFile?144:128,shade,prompt&BYTE_MASK);
+    }
+    return 0;
+}
+
+MOD_HELPER int Online_MenuPick(void) {
+    static const u8 choices_with_save[] = {1, 0, 2};
+    static const u8 choices_without_save[] = {1, 2};
+    const u8* choices;
+    int count, index;
+    u16 pressed;
+
+    if (!enabled) return 0;
+    if (online.phase == BOF3_ONLINE_AUTH) return AuthMenu();
+    if (online.phase == BOF3_ONLINE_CONNECTING) {
+        if (inbound.command == BOF3_ONLINE_ACCEPT) {
+            inbound.command = BOF3_ONLINE_NO_COMMAND;
+            online.phase = BOF3_ONLINE_LOADING;
+            UI_ModeSet(UI_MODE_FADE_OUT);
+            g_MenuCampStep++;
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 5));
+        }
+        return 1;
+    }
+    online.phase = BOF3_ONLINE_MENU;
+    if (!(g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM)) return 1;
+
+    if (g_TitleChoiceCursor == GAME_NONE) g_TitleChoiceCursor = 1;
+    choices = g_TitleHasSaveFile ? choices_with_save : choices_without_save;
+    count = g_TitleHasSaveFile ? 3 : 2;
+    for (index = 0; index < count - 1 && choices[index] != g_TitleChoiceCursor; index++) {}
+    pressed = g_PadStates[0].pressed;
+    if (pressed & (PADLup | PADLdown)) {
+        index = (index + ((pressed & PADLdown) ? 1 : count - 1)) % count;
+        g_TitleChoiceCursor = choices[index];
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+    }
+    g_TitleChoiceTopBrightness = g_TitleChoiceCursor == 1 ? 0x80 : 0x40;
+    g_TitleChoiceBottomBrightness = g_TitleChoiceCursor == 0 && g_TitleHasSaveFile ? 0x80 : 0x40;
+    if (!(pressed & (g_InputMasks[MENU_INPUT_CONFIRM] | PADstart))) return 1;
+    if (g_TitleChoiceCursor == 2) {
+        AuthClear();
+        resume_pending=resume_spawn=field_committed=0;online.save_sequence=0;online.save_kind=0;save_wait_sequence=save_ack_sequence=0;
+        online.phase=BOF3_ONLINE_AUTH;
+    } else {
+        online.phase = BOF3_ONLINE_OFFLINE;
+        memset(online_area_size,0,sizeof(online_area_size));memset(online_setup_counts,0,sizeof(online_setup_counts));memset(online_setup_sizes,0,sizeof(online_setup_sizes));
+        online_area_failed=0;online_area_current=-1;online_area_applied=0;
+        UI_ModeSet(UI_MODE_FADE_OUT);
+        g_MenuCampStep++;
+    }
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 5));
+    return 1;
+}
+
+MOD_HELPER int Online_MenuEnd(void) {
+    int order, i;
+    if (online.phase != BOF3_ONLINE_LOADING) return 0;
+    if (WINDOW_EFFECT_BUSY()) return 0;
+
+    Actor_ClearAll();
+    g_Game.flags = 0;
+    g_Game.walk_flags = 0;
+    g_AreaWalkFlags = 0;
+    if(resume_pending){
+        g_SaveData=resume_data;
+        g_ScenarioState=g_SaveData.scene_state;
+        g_SceneFlags=(u32*)g_SaveData.scene_flag_rows[(u8)g_ScenarioState.scenario_id];
+        memcpy(g_ScriptVars,g_SaveData.script_vars,sizeof(g_SaveData.script_vars));
+        memcpy(g_InputMasks,g_SaveData.input_masks,sizeof(g_SaveData.input_masks));
+        destination=g_SaveData.area_id;
+        resume_x=g_SaveData.entry_x;resume_y=g_SaveData.entry_y;resume_spawn=1;
+        setup_character=g_SaveData.party.order[0][0];
+        if(!g_SaveData.characters[g_CharSlot[setup_character]].hp){g_SaveData.characters[g_CharSlot[setup_character]].hp=1;g_SaveData.characters[g_CharSlot[setup_character]].status&=~STATUS_KO;}
+        LoadOnlineFieldArchive(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK);
+        Party_BattlersBuild(PARTY_ORDER_FIELD);
+        g_SaveData.snd_bgm_id=BGM_NONE;
+        setup_stage=SETUP_NONE;resume_pending=0;
+        SYS_ThreadReplace(Game_UpdateMain);return 1;
+    }
+    g_SaveData.snd_bgm_id = BGM_NONE;
+    g_SaveData.area_id = AREA_ID_MCNEIL;
+    g_SaveData.entry_x = TO_COORD(21);
+    g_SaveData.entry_y = TO_COORD(19);
+    g_SaveData.entry_facing = FACING_DOWN_RIGHT;
+    g_PartySize = 0;
+    for (order = 0; order < 2; order++) {
+        for (i = 0; i < PARTY_SLOT_COUNT; i++) g_SaveData.party.order[order][i] = GAME_NONE;
+    }
+    EMI_PartyLoadArchives((u8)setup_character, GAME_NONE, GAME_NONE, EMI_FAMILY_PL);
+    Party_MemberJoin(setup_character);
+    setup_stage = SETUP_NONE;
+    SYS_ThreadReplace(Game_UpdateMain);
+    return 1;
+}
+
+MOD_HELPER int Online_SetupStage(void) { return setup_stage; }
+MOD_HELPER int Online_SetupCharacter(void) {
+    return setup_stage ? setup_character : CHAR_ID_RYU_YOUNG;
+}
+MOD_HELPER void Online_SetupChoose(int character, int stage) {
+    if (character < CHAR_ID_RYU_YOUNG || character > CHAR_ID_PECO) return;
+    setup_character = character;
+    if (stage != setup_stage) setup_release = 1;
+    setup_stage = stage;
+    online.phase = stage ? BOF3_ONLINE_SETUP : BOF3_ONLINE_MENU;
+}
+MOD_HELPER void Online_SetupPreviewLoad(int loading) { setup_preview_loading = loading; }
+/* The local disc PL sections are already decoded before the title. The
+ * title's START.EMI owns its menu sound bank. Selecting a preview changes
+ * only the actor's native sprite and palette, never the loaded PL/PLP
+ * hint, audio bank, or executable overlay. */
+MOD_HELPER int Online_SetupPreviewSprite(int character) {
+    Actor* actor = SELF(Actor);
+    u8* section = Online_AssetSection(0, character);
+    if (!section) return 0;
+    GFX_PaletteFreeFadeTarget(actor);
+    actor->sprite_section = section;
+    actor->script_section = asset_index[character];
+    actor->active_flags = 1;
+    actor->clut_select = 0x78;
+    actor->palette_8bit = PALETTE_TYPE_CELLS_2;
+    actor->sheet_page = 5;
+    actor->sheet_row = 0;
+    actor->rotation = g_CharFootprintFlags[character];
+    actor->voice_flags.raw = (actor->voice_flags.raw & ~0xffu) | (actor->rotation != 0);
+    actor->tint.rgb.r = actor->tint.rgb.g = actor->tint.rgb.b = actor->tint.rgb.flags = 0;
+    GFX_PaletteLoad(GAME_PALETTE_STAGE, 0);
+    if (getenv("BOF3_M3_MENU_AUDIT")) {
+        printf("M3_PREVIEW_CACHED character=%d archive_hint=%d\n", character, g_SaveData.emi_loaded_character_index);
+        fflush(stdout);
+    }
+    return 1;
+}
+
+/* Optional verification of the exact native menu SE bank and cue records.
+ * Hash metadata, not the audible samples; no music/audio reproduction. */
+MOD_HELPER void Online_SetupAuditCue(u16 se_id) {
+    const EMIBank* bank;
+    const u8* records;
+    const u8* header;
+    u32 se_hash = 2166136261u, header_hash = 2166136261u;
+    unsigned i;
+    if (!getenv("BOF3_M3_MENU_AUDIT") || EMI_SE_ID_BANK(se_id) != SND_BANK_COMMON ||
+        (online.phase != BOF3_ONLINE_MENU && online.phase != BOF3_ONLINE_SETUP &&
+         online.phase != BOF3_ONLINE_CONNECTING)) return;
+    bank = &g_EmiBanks[SND_BANK_COMMON];
+    records = PSX_UNPACK_ADDR(u8, bank->se_records);
+    header = MEM_PTR(u8, bank->vab_header);
+    for (i = 0; i < SND_SE_BANK_BYTES; ++i) se_hash = (se_hash ^ records[i]) * 16777619u;
+    for (i = 0; i < g_SndBankHeaderSize[0][SND_BANK_COMMON]; ++i) header_hash = (header_hash ^ header[i]) * 16777619u;
+    printf("M3_MENU_CUE stage=%d id=%d bank=%d vab=%d se=%08x header=%08x\n",
+           setup_stage, EMI_SE_ID_INDEX(se_id), SND_BANK_COMMON, bank->vab_id, se_hash, header_hash);
+    fflush(stdout);
+}
+
+MOD_HELPER void Online_SetupInput(void) {
+    if (!setup_stage || !setup_release) return;
+    if (g_PadStates[0].held & (PADstart | PADRdown | PADRright | PADRleft | PADRup | PADL1 | PADR1)) {
+        g_PadStates[0].pressed = 0;
+    } else {
+        setup_release = 0;
+    }
+}
+MOD_HELPER int Online_ConfigComplete(void) {
+    if (!setup_stage) return 0;
+    if (setup_stage == SETUP_CONFIG) {
+        setup_stage = SETUP_CONNECT;
+        online.phase = BOF3_ONLINE_CONNECTING;
+    }
+    if (setup_stage == SETUP_RETRY) {
+        Online_SetupInput();
+        if (g_PadStates[0].pressed & (PADstart | g_InputMasks[MENU_INPUT_CONFIRM])) {
+            setup_stage = SETUP_CONNECT;
+            online.phase = BOF3_ONLINE_CONNECTING;
+        } else if (g_PadStates[0].pressed & g_InputMasks[INPUT_SLOT_CANCEL]) {
+            Online_SetupPreviewLoad(1);
+            EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, GAME_NONE, GAME_NONE, EMI_FAMILY_PL);
+            Online_SetupPreviewLoad(0);
+            setup_stage = SETUP_NONE;
+            online.phase = BOF3_ONLINE_MENU;
+            g_GameMode = 1;
+            g_GameEntrySubstate = 0;
+            g_MenuCampStep = 0;
+        }
+        return 1;
+    }
+    if (online.phase == BOF3_ONLINE_CONNECTING && inbound.command == BOF3_ONLINE_ACCEPT) {
+        inbound.command = BOF3_ONLINE_NO_COMMAND;
+        online.phase = BOF3_ONLINE_LOADING;
+        UI_ModeSet(UI_MODE_FADE_OUT);
+    }
+    if (online.phase == BOF3_ONLINE_LOADING) Online_MenuEnd();
+    return 1;
+}
+
+MOD_HELPER int Online_InField(void) {
+    return online.phase == BOF3_ONLINE_LOADING || online.phase == BOF3_ONLINE_READY ||
+           online.phase == BOF3_ONLINE_SPAWN_FAILED;
+}
+
+static MOD_HELPER void StartTravel(int area) {
+    int x = area == AREA_ID_MCNEIL ? 21 : 43;
+    int y = area == AREA_ID_MCNEIL ? 19 : 24;
+    u32 entry_x=TO_COORD(x),entry_y=TO_COORD(y);
+    u8 facing=FACING_DOWN_RIGHT;
+    if(area==AREA_ID_MOUNT_GLAUS){
+        const GameLocale* link=Online_PrivateMountEntry();
+        if(!link)return;
+        entry_x=((u32)link->index<<8)&0xFF8000u;
+        entry_y=((u32)link->alt<<8)&0xFF8000u;
+        facing=link->type&0x8F;
+    }
+    destination = area;
+    travel_authorized = 1;field_committed=0;
+    online.phase = BOF3_ONLINE_LOADING;
+    online.activity = BOF3_ONLINE_BUSY;
+    online.peer_drawn = online.marker_drawn = 0;
+    inbound.peer_id = 0;
+    Game_RequestAreaChange((u16)area, entry_x, entry_y, facing);
+    if (g_GameMode == GAME_MODE_AREA_LOAD) g_GameRequest = GAME_REQUEST_AREA_CHANGE;
+}
+
+MOD_HELPER void Online_FieldRequest(void) {
+    if (!Online_InField()) return;
+    if (replica_pending) {
+        replica_pending = 0;
+        if (StartBattleReplica()) return;
+        online.replay_failed = 1;
+    }
+    switch (g_GameRequest) {
+        case GAME_REQUEST_AREA_CHANGE:
+            online.peer_drawn = online.marker_drawn = 0;
+            online.activity = BOF3_ONLINE_BUSY;
+            remote_id = 0;
+            return;
+        case GAME_REQUEST_MENU:
+        case GAME_REQUEST_MESSAGE:
+        case GAME_REQUEST_CAMERA_LOOK:
+        case GAME_REQUEST_SCENE_CAMERA:
+            online.activity = BOF3_ONLINE_BUSY;
+            online.self.motion = 0;
+            return;
+        case GAME_REQUEST_BATTLE:
+            if (online.phase == BOF3_ONLINE_READY && g_PartySize == 1 && BATTLE_IS_RANDOM()) {
+                before_battle = g_SaveData;
+                before_battle.scene_state=g_ScenarioState;memcpy(before_battle.script_vars,g_ScriptVars,sizeof(before_battle.script_vars));memcpy(before_battle.input_masks,g_InputMasks,sizeof(before_battle.input_masks));
+                last_complete_battle=before_battle;last_saved_round=-1;final_save_published=0;defeat_recovery=0;
+                battle_origin = online.self;
+                memcpy(encounter_roster, g_EncounterEnemies, sizeof(encounter_roster));
+                encounter_placement = g_AreaEncounterPlacement;
+                battle_template_ready = guest_admission_rejected = 0;
+                guest_spawned = 0;
+                memset(enemy_ids, -1, sizeof(enemy_ids));
+                battle_saved = 1;
+                battle_had_guest = 0;
+                online.activity = BOF3_ONLINE_BATTLE;
+                online.self.motion = 0;
+                online.battle_open = 0;
+                online.battle_end = 0;
+                online.battle_waiting = 0;
+                online.replay_recorded = 0;
+                online.replay_epoch = 0;
+                memset(online.battle, 0, sizeof(online.battle));
+            }
+            break;
+    }
+}
+
+MOD_HELPER int Online_EncountersBlocked(void) {
+    if (!Online_InField()) return 0;
+    return online.phase != BOF3_ONLINE_READY || !field_committed || save_wait_sequence || online.prompt || inbound.debug_open ||
+           online.activity == BOF3_ONLINE_JOIN_PENDING;
+}
+
+static MOD_HELPER int InMap(int x, int y) {
+    return x > 0 && y > 0 && x + 1 < g_AreaMapBundle.width && y + 1 < g_AreaMapBundle.height;
+}
+
+static MOD_HELPER int OpenCell(int x, int y) {
+    const u8* codes;
+    int type;
+    if (!InMap(x, y)) return 0;
+    /* Before renderer initialization the global cell-code pointer still
+     * belongs to the previous scene. Read the newly loaded bundle directly. */
+    codes = AREA_MAP_BYTES + g_AreaMapBundle.byte_code_offset * 4;
+    type = codes[y * g_AreaMapBundle.width + x] & AREA_CELL_TYPE_MASK;
+    return type == AREA_CELL_OPEN || type == AREA_CELL_WALKABLE_60;
+}
+
+/* Force the chosen source archive, including its executable field-action
+ * overlay. The active guest and host may have selected different files. */
+static MOD_HELPER void LoadOnlineFieldArchive(int archive) {
+    Online_SetupPreviewLoad(1);
+    EMI_ArchiveLoadFamily((u8)archive, EMI_FAMILY_PLP);
+    while (!EMI_IsReady()) SYS_ThreadWait(1);
+    EMI_ArchiveLoadFamily((u8)archive, EMI_FAMILY_PL);
+    while (!EMI_IsReady()) SYS_ThreadWait(1);
+    Online_SetupPreviewLoad(0);
+}
+
+static MOD_HELPER int StartBattleReplica(void) {
+    int i, host_in_archive = 0;
+    if (checkpoint.leader.character_id > CHAR_ID_PECO || checkpoint.guest.character_id > CHAR_ID_PECO ||
+        checkpoint.host_archive >= PARTY_ARCHIVE_COUNT - 1 || checkpoint.host_message_speed > 2 ||
+        checkpoint.guest.character_id != g_Game.members[0].chr.character_id ||
+        memcmp(checkpoint.guest.name, g_Game.members[0].chr.name, CHARACTER_NAME_LENGTH)) return 0;
+    for (i = 0; i < PARTY_SLOT_COUNT; ++i)
+        if (g_PartyArchiveMembers[checkpoint.host_archive][i] == checkpoint.leader.character_id) host_in_archive = 1;
+    if (!host_in_archive) return 0;
+    if (checkpoint.revision <= 0 || checkpoint.area != g_GameAreaId ||
+        checkpoint.scroll >= 4 ||
+        checkpoint.origin.facing >= FACING_COUNT || checkpoint.origin.facing < 0 ||
+        !InMap(FIX_INT(checkpoint.origin.x), FIX_INT(checkpoint.origin.y))) return 0;
+    for (i = 0; i < BATTLE_ENEMY_SLOT_COUNT; ++i) {
+        const EncounterEnemy* enemy = &checkpoint.roster[i];
+        if (enemy->active && !InMap(FIX_INT(enemy->pos.x), FIX_INT(enemy->pos.y))) return 0;
+    }
+    for (i = 0; i < 2; ++i) {
+        if (!InMap(COORD_INT(checkpoint.formation[i].x), COORD_INT(checkpoint.formation[i].y))) return 0;
+    }
+    before_battle = g_SaveData;
+    before_battle.scene_state=g_ScenarioState;memcpy(before_battle.script_vars,g_ScriptVars,sizeof(before_battle.script_vars));memcpy(before_battle.input_masks,g_InputMasks,sizeof(before_battle.input_masks));
+    last_complete_battle=before_battle;last_saved_round=-1;final_save_published=0;defeat_recovery=0;
+    memcpy(guest_item_ids,g_SaveData.inventory_ids,sizeof(guest_item_ids));
+    memcpy(guest_item_counts,g_SaveData.inventory_counts,sizeof(guest_item_counts));
+    battle_origin = online.self;
+    replica_received = replica_ready = replica_abort = replica_outcome = replica_round_boundary = 0;
+    replica_previous_pad = 0;
+    resolved_round = online.command_round = online.command_phase = 0;
+    memset(enemy_ids, -1, sizeof(enemy_ids));
+    online.replay_consumed = online.replay_epoch = 0;
+    online.battle_end = 0;
+    replica_running = battle_saved = battle_had_guest = 1;
+    online.activity = BOF3_ONLINE_GUEST;
+    online.self.motion = 0;
+    if ((g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) != checkpoint.host_archive)
+        LoadOnlineFieldArchive(checkpoint.host_archive);
+    g_SaveData.characters[g_CharSlot[checkpoint.leader.character_id]] = checkpoint.leader;
+    g_SaveData.party.order[PARTY_ORDER_FIELD][0] = checkpoint.leader.character_id;
+    g_SaveData.party.order[PARTY_ORDER_BATTLE][0] = checkpoint.leader.character_id;
+    Party_BattlersBuild(PARTY_ORDER_FIELD);
+    Game_SpawnParty(checkpoint.origin.x, checkpoint.origin.y, (u8)checkpoint.origin.facing);
+    Area_InitMapRenderer();
+    g_AreaEncounterPlacement = checkpoint.placement;
+    memcpy(g_EncounterEnemies, checkpoint.roster, sizeof(checkpoint.roster));
+    g_EncounterAverageHeight = checkpoint.encounter_height;
+    g_Battle.encounter = BATTLE_ENC_RANDOM;
+    g_Battle.scroll_dir = checkpoint.scroll;
+    g_Battle.outcome.options = checkpoint.outcome.options;
+    g_Battle.outcome.surprise = checkpoint.outcome.surprise;
+    g_SaveData.characters[g_Game.members[0].character_index] = checkpoint.leader;
+    g_GameRequest = GAME_REQUEST_BATTLE;
+    return 1;
+}
+
+MOD_HELPER int Online_BattleRestoreField(void) {
+    if (!replica_running || !replica_abort) return 0;
+    if (!EMI_IsReady()) return 1;
+    UI_PanelResetTasks();
+    SND_SeqStopAll();
+    SND_SetBankLayout(0);
+    g_SaveData = last_complete_battle;
+    save_wait_sequence=0;online.save_kind=0;
+    g_AreaDrawMode = GFX_LAYER_FIELD_SCENE;
+    g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
+    LoadOnlineFieldArchive(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK);
+    Game_RequestAreaChange(g_GameAreaId, battle_origin.x, battle_origin.y, (u8)battle_origin.facing);
+    /* The entry request has selected the original field cue. Invalidate the
+     * old selection so SND_BGMStart reloads it after stopping battle audio. */
+    g_SaveData.snd_bgm_id = BGM_NONE;
+    g_GameAreaId = 0xffff;
+    g_GameMode = GAME_MODE_AREA_LOAD;
+    g_GameEntrySubstate = 0;
+    replica_running = replica_ready = replica_abort = battle_saved = guest_spawned = guest_joined = guest_departed = 0;
+    replica_received = online.replay_consumed = online.replay_backlog = online.replay_epoch = 0;
+    online.self = battle_origin;
+    online.activity = BOF3_ONLINE_BUSY;
+    return 1;
+}
+
+static MOD_HELPER int OccupiedCell(int x, int y) {
+    int i;
+    for (i = 0; i < ACTOR_COUNT; i++) {
+        const Actor* actor = &g_Actors[i];
+        if ((actor->header.flags & ACTOR_FLAG_IN_USE) && !(actor->header.flags & ACTOR_FLAG_HIDDEN) &&
+            COORD_INT(actor->pos.x) == x && COORD_INT(actor->pos.y) == y) return 1;
+    }
+    return 0;
+}
+
+/* Search small patches of safe ground around known McNeil scene coordinates.
+ * Both clients use the same deterministic pair so slot assignments never overlap. */
+static MOD_HELPER int FindSpawn(u32* x, u32* y, int after_setup) {
+    static const int mcneil[][2] = {{21, 19}, {32, 22}, {92, 73}};
+    static const int cedar[][2] = {{43, 24}, {29, 28}, {61, 21}};
+    const int (*anchors)[2] = destination == AREA_ID_MCNEIL ? mcneil : cedar;
+    int local[1][2],anchor_count=3;
+    int anchor, radius, col, row, dx, dy;
+    if(destination==AREA_ID_MOUNT_GLAUS){
+        const GameLocale* link=Online_PrivateMountEntry();
+        if(!link){online.phase=BOF3_ONLINE_SPAWN_FAILED;return 0;}
+        local[0][0]=(((u32)link->index<<8)&0xFF8000u)>>16;
+        local[0][1]=(((u32)link->alt<<8)&0xFF8000u)>>16;
+        anchors=local;anchor_count=1;
+    }
+    for (anchor = 0; anchor < anchor_count; anchor++) {
+        for (radius = 0; radius <= 6; radius++) {
+            for (dy = -radius; dy <= radius; dy++) {
+                for (dx = -radius; dx <= radius; dx++) {
+                    if (dx != -radius && dx != radius && dy != -radius && dy != radius) continue;
+                    col = anchors[anchor][0] + dx;
+                    row = anchors[anchor][1] + dy;
+                    /* Each slot keeps its own set of columns across all fallbacks. */
+                    if (!(col & 1)) continue;
+                    if (!OpenCell(col, row) || !OpenCell(col + 1, row) ||
+                        !OpenCell(col, row + 1) || !OpenCell(col + 1, row + 1)) continue;
+                    if (after_setup && (OccupiedCell(col, row) || OccupiedCell(col + 1, row))) continue;
+                    if (after_setup && destination != AREA_ID_MCNEIL &&
+                        !Area_CanWalkBetween(col, row, col + 1, row)) continue;
+                    if(after_setup && destination==AREA_ID_MOUNT_GLAUS &&
+                        (!Area_CheckReach(TO_COORD_HALF(col),TO_COORD_HALF(row),0)||
+                         !Area_CheckReach(TO_COORD_HALF(col+1),TO_COORD_HALF(row),0)))continue;
+                    spawn_x = TO_COORD_HALF(col + inbound.slot);
+                    spawn_y = TO_COORD_HALF(row);
+                    *x = (u32)spawn_x;
+                    *y = (u32)spawn_y;
+                    return 1;
+                }
+            }
+        }
+    }
+    online.phase = BOF3_ONLINE_SPAWN_FAILED;
+    return 0;
+}
+
+MOD_HELPER int Online_SelectSpawn(u32* x, u32* y) {
+    if(Online_InField()&&Online_AreaIndex(g_GameAreaId)>=0&&online_area_size[Online_AreaIndex(g_GameAreaId)]&&
+       (online_area_current!=g_GameAreaId||!online_area_applied))online_area_failed=1;
+    if(online_area_failed){fprintf(stderr,"M5_AREA_ENTRY_REFUSED slot=%u\n",(unsigned)g_GameAreaId);reset_requested=1;return 0;}
+    if (online.phase != BOF3_ONLINE_LOADING) return 1;
+    if(resume_spawn){
+        int radius,dx,dy,cx=FIX_INT(resume_x),cy=FIX_INT(resume_y);
+        for(radius=0;radius<=6;radius++)for(dy=-radius;dy<=radius;dy++)for(dx=-radius;dx<=radius;dx++){
+            if(!OpenCell(cx+dx,cy+dy))continue;
+            if(dx||dy){resume_x=TO_COORD_HALF(cx+dx);resume_y=TO_COORD_HALF(cy+dy);}
+            spawn_x=resume_x;spawn_y=resume_y;*x=resume_x;*y=resume_y;return 1;
+        }
+        online.phase=BOF3_ONLINE_SPAWN_FAILED;resume_spawn=0;return 0;
+    }
+    return FindSpawn(x, y, 0);
+}
+
+/* Retail reach nibbles describe the original map. An authored solid must not
+ * be treated as free by the separate reach/encounter consumers. Restrict only
+ * authored solids still present after native flag/setup patches; no retail
+ * nibble or executable record is rewritten. */
+MOD_HELPER int Online_CustomSolidAt(s32 x,s32 y) {
+    int index=Online_AreaIndex(g_GameAreaId),w=g_AreaMapBundle.width,h=g_AreaMapBundle.height,code,i;
+    if(!Online_InField()||!online_area_applied||online_area_current!=g_GameAreaId||
+       index<0||!online_area_size[index]||
+       x<0||y<0||x>=w||y>=h)return 0;
+    code=g_AreaMapBundle.byte_code_offset*4;
+    i=code+y*w+x;
+    if(i<0||i>=(int)online_area_size[index])return 0;
+    return online_original_area[index][i]==0&&online_modified_area[index][i]==AREA_CELL_SOLID&&
+           (AREA_MAP_BYTES[i]&AREA_CELL_TYPE_MASK)==AREA_CELL_SOLID;
+}
+MOD_HELPER int Online_CustomReachBlocked(s32 x,s32 y,s32 reach) {
+    /* Exactly the native Area_CheckReach footprint origin and diameter.
+     * Only intersecting authored solids reduce the existing retail result. */
+    s32 left,top,right,bottom,col,row;
+    int64_t extent=((int64_t)(reach&BYTE_MASK)+1)*32768;
+    int64_t a=(int64_t)x+32768-extent,b=(int64_t)y+32768-extent;
+    if(!Online_InField()||!online_area_applied)return 0;
+    left=(s32)(a>>16); top=(s32)(b>>16);
+    right=(s32)((a+2*extent-1)>>16); bottom=(s32)((b+2*extent-1)>>16);
+    if(left<0)left=0;if(top<0)top=0;
+    if(right>=g_AreaMapBundle.width)right=g_AreaMapBundle.width-1;
+    if(bottom>=g_AreaMapBundle.height)bottom=g_AreaMapBundle.height-1;
+    for(row=top;row<=bottom;row++)for(col=left;col<=right;col++)
+        if(Online_CustomSolidAt(col,row))return 1;
+    return 0;
+}
+MOD_HELPER int Online_CustomStepBlocked(s32 x0,s32 y0,s32 x1,s32 y1) {
+    if(Online_CustomSolidAt(x0,y0)||Online_CustomSolidAt(x1,y1))return 1;
+    if(x0!=x1&&y0!=y1&&(Online_CustomSolidAt(x0,y1)||Online_CustomSolidAt(x1,y0)))return 1;
+    return 0;
+}
+
+/* Verify the actual native post-setup consumer, not merely the archive copy.
+ * The separate resident width/reach table is reported, not guessed/rebuilt. */
+static MOD_HELPER void Online_AreaGeometryReceipt(void) {
+    int index=Online_AreaIndex(g_GameAreaId), i, w=g_AreaMapBundle.width, h=g_AreaMapBundle.height;
+    int code=g_AreaMapBundle.byte_code_offset*4, printed=0;
+    const u8* a;
+    const u8* b;
+    if(!getenv("BOF3_M5_AREA_AUDIT")||!Online_InField()||
+       index<0||!online_area_size[index]||!online_area_applied)return;
+    a=online_original_area[index]; b=online_modified_area[index];
+    if(w!=a[0]||h!=a[1]||code+w*h>(int)online_area_size[index])return;
+    for(i=0;i<w*h&&printed<32;i++){
+        int x=i%w,y=i/w;
+        if(a[code+i]==b[code+i]&&!memcmp(a+0x30+4*i,b+0x30+4*i,4))continue;
+        printf("M5_NATIVE_CELL area=%u x=%d y=%d code=%u blocked=%u width=%u height=%d corners_match=%d reach=%d step=%d\n",
+               (unsigned)g_GameAreaId,x,y,(unsigned)Area_CellGetCode(x,y),
+               (unsigned)Area_CellIsBlocked(x,y),(unsigned)Area_GetWidth(x,y),
+               (int)Area_HeightSample(TO_COORD(x),TO_COORD(y)),
+               !memcmp(AREA_MAP_BYTES+0x30+4*i,b+0x30+4*i,4),
+               (int)Area_CheckReach(TO_COORD(x),TO_COORD(y),0),
+               (int)Area_CanStepBetween(x-1,y,x,y));
+        printed++;
+    }
+    fflush(stdout);
+}
+MOD_HELPER int Online_CheckSpawn(u32* x, u32* y, u8 facing) {
+    Online_AreaGeometryReceipt();
+    int exact=resume_spawn && OpenCell(FIX_INT(resume_x),FIX_INT(resume_y));
+    if (online.phase != BOF3_ONLINE_LOADING) return 1;
+    if(exact){
+        *x=resume_x;*y=resume_y;spawn_x=resume_x;spawn_y=resume_y;
+    } else if (!FindSpawn(x, y, 1)) return 0;
+    resume_spawn=0;
+    if (g_Game.members[0].pos.x.fixed != spawn_x || g_Game.members[0].pos.y.fixed != spawn_y) {
+        Game_SpawnParty(*x, *y, facing);
+        Area_InitMapRenderer();
+        g_GameCellType = Area_GetZoneType(FIX_INT(spawn_x), FIX_INT(spawn_y));
+    }
+    if(exact){
+        g_Game.members[0].pos.x.fixed=spawn_x;g_Game.members[0].pos.y.fixed=spawn_y;
+        g_Game.members[0].pos.z.fixed=TO_COORD(Area_HeightSample(spawn_x,spawn_y));
+        ((Actor*)&g_Game.members[0])->direction=facing;
+        g_AreaScrollTargetX=spawn_x;g_AreaScrollTargetY=spawn_y;Area_InitMapRenderer();
+    }
+    return 1;
+}
+
+MOD_HELPER int Online_SpawnFailed(void) {
+    return online.phase == BOF3_ONLINE_SPAWN_FAILED;
+}
+
+static MOD_HELPER void QueueRemote(const Actor* leader) {
+    void* self;
+    const Bof3OnlinePose* pose = &inbound.peer;
+    online.peer_drawn = online.marker_drawn = 0;
+    if (!inbound.peer_id || !InMap(FIX_INT(pose->x), FIX_INT(pose->y))) {
+        remote_id = 0;
+        return;
+    }
+    if (remote_id != inbound.peer_id || remote_character != inbound.peer_character) {
+        u8* section = Online_AssetSection(0, inbound.peer_character);
+        if (!section) { remote_id = 0; return; }
+        remote_actor = *leader;
+        remote_actor.header.flags = 0;
+        remote_actor.active_flags = 1;
+        /* The second party texture row is free in a solo party. Independent
+         * animation must upload there instead of replacing the leader's sheet. */
+        remote_actor.sheet_row = 0x50;
+        remote_actor.sheet_page = 5;
+        remote_actor.clut_select = 0x79;
+        remote_actor.palette_8bit = PALETTE_TYPE_CELLS_2;
+        remote_actor.sprite_section = section;
+        remote_actor.script_section = asset_index[inbound.peer_character];
+        remote_actor.rotation = g_CharFootprintFlags[inbound.peer_character];
+        remote_actor.script_record = GAME_NONE;
+        self = SELF(void);
+        SELF_SET(&remote_actor);
+        GFX_PaletteFreeFadeTarget(&remote_actor);
+        GFX_PaletteLoad(GAME_PALETTE_STAGE + 0x40, 0);
+        SELF_SET(self);
+        remote_id = inbound.peer_id;
+        remote_character = inbound.peer_character;
+    }
+    remote_actor.direction = (u8)pose->facing;
+    remote_actor.pos.x.fixed = pose->x;
+    remote_actor.pos.y.fixed = pose->y;
+    remote_actor.pos.z.fixed = pose->z;
+    self = SELF(void);
+    SELF_SET(&remote_actor);
+    Actor_RequestRoute((u8)(remote_actor.direction + (pose->motion ? 8 : 0)));
+    if (pose->motion == 2 && remote_actor.anim_delay > 1) remote_actor.anim_delay--;
+    Script_AnimStepLoop();
+    Area_AddGridActor();
+    SELF_SET(self);
+}
+
+/* Queue the ordinary native period glyph as its own textured quad in the
+ * same depth layer and grid traversal as the remote actor. UI_TextDraw
+ * uses GFX_LAYER_UI and therefore leaks markers in front of roofs/walls. */
+static MOD_HELPER int DrawFieldBusyMarker(int x, int y, int layer) {
+    const int glyph = ((const u8*)T_DOT)[0] - TEXT_FONT_FIRST_CHAR;
+    const int shade = g_NumberRowShades[0];
+    const int height = TEXT_GLYPH_HEIGHT - g_NumberRowShades[1];
+    const int u = (glyph % TEXT_FONT_COLS) * TEXT_GLYPH_WIDTH;
+    const int v = TEXT_FONT_V_OFFSET + (glyph / TEXT_FONT_COLS) * TEXT_GLYPH_HEIGHT + shade;
+    int i;
+    /* GFX_AddPrim checks the same arena end, so don't emit only a partial marker. */
+    if (MEM_PTR(u8, g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE) <=
+        g_GfxPrimCursor + 3 * sizeof(POLY_FT4)) return 0;
+    y += 1 + shade;
+    for (i = 0; i < 3; ++i, x += 2 * TEXT_GLYPH_WIDTH) {
+        POLY_FT4* q = GFX_CURSOR(POLY_FT4);
+        SetPolyFT4(q);
+        setXY4(q, x, y, x + TEXT_GLYPH_WIDTH, y, x, y + height, x + TEXT_GLYPH_WIDTH, y + height);
+        setUV3(q, u, v, u + TEXT_GLYPH_WIDTH, v, u, v + height);
+        q->u3 = u + TEXT_GLYPH_WIDTH;
+        q->v3 = v + height;
+        q->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y);
+        q->clut = STAGE_PALETTE_CLUT | UI_TEXT_NORMAL;
+        PSX_SET_NEUTRAL_RGB(q);
+        PSX_SET_SEMI_TRANSPARENT(q);
+        GFX_AddPrim(layer, sizeof(POLY_FT4));
+    }
+    return 1;
+}
+
+MOD_HELPER void Online_DrawFieldSprite(void) {
+    if (SELF(Actor) == &remote_actor) {
+        u8* prim = g_GfxPrimCursor;
+        Area_DrawObjectSprite();
+        online.peer_drawn = g_GfxPrimCursor != prim;
+        if (online.peer_drawn && inbound.peer_activity != BOF3_ONLINE_FREE) {
+            static u8 dots[] = T_DOT T_SP T_DOT T_SP T_DOT;
+            const u8* frame = remote_actor.range_54.table + remote_actor.frame_cells;
+            const SpriteCell* cell = (const SpriteCell*)(frame + 1);
+            int count = *frame;
+            int top = remote_actor.screen_y;
+            int width = (sizeof(dots) - 1) * TEXT_GLYPH_WIDTH;
+            int x = remote_actor.screen_x - width / 2;
+            int y;
+            /* Use the same cell offsets/scale rounding as Area_DrawObjectSprite.
+             * The fixed 30-pixel anchor drew the punctuation over Ryu's head. */
+            for (; count > 0; --count, ++cell) {
+                int offset = (s8)cell->y;
+                if (remote_actor.scale_flag)
+                    offset = Area_RoundSpriteCoordinate(offset * remote_actor.scale.y, remote_actor.scale.y);
+                if (remote_actor.screen_y + offset < top) top = remote_actor.screen_y + offset;
+            }
+            y = top - TEXT_GLYPH_HEIGHT - 3;
+            if (x >= 0 && x + width <= 320 && y >= 0 && y + TEXT_GLYPH_HEIGHT <= 240) {
+                online.marker_drawn = DrawFieldBusyMarker(x, y, remote_actor.draw_layer);
+            }
+        }
+    } else {
+        Area_DrawObjectSprite();
+    }
+}
+
+static MOD_HELPER int CanOfferJoin(const Actor* leader) {
+    const Bof3OnlinePose* peer = &inbound.peer;
+    int dx = peer->x - leader->pos.x.fixed;
+    int dy = peer->y - leader->pos.y.fixed;
+    int facing = leader->direction & FACING_MASK;
+    const Offset2* step = &g_FacingStepOffsets[facing];
+    int x = FIX_INT(peer->x);
+    int y = FIX_INT(peer->y);
+    if (!inbound.peer_id || inbound.peer_battle <= 0 || online.self.motion ||
+        (g_PadStates[0].held & INPUT_DIRECTIONAL) || !InMap(x, y)) return 0;
+    if ((abs(dx) < 0x2000 && abs(dy) < 0x2000) ||
+        abs(dx - step->x) > 0x9000 || abs(dy - step->y) > 0x9000 ||
+        abs(FIX_INT(peer->z) - COORD_INT(leader->pos.z)) > 0x100) return 0;
+    if ((step->x && dx * (step->x > 0 ? 1 : -1) <= 0) ||
+        (step->y && dy * (step->y > 0 ? 1 : -1) <= 0)) return 0;
+    return Area_CanWalkBetween(COORD_INT(leader->pos.x), COORD_INT(leader->pos.y), x, y);
+}
+
+static MOD_HELPER void DrawJoinPrompt(void) {
+    static u8 question[] = "Join" T_SP "the" T_SP "battle" T_QUESTION;
+    static u8 yes[] = "Yes";
+    static u8 no[] = "No";
+    UI_WindowDrawPanelBox(55, 157, 211, 47);
+    UI_TextDraw(66, 167, UI_TEXT_NORMAL, sizeof(question) - 1, question);
+    UI_TextDraw(83, 184, UI_TEXT_NORMAL, sizeof(yes) - 1, yes);
+    UI_TextDraw(144, 184, UI_TEXT_NORMAL, sizeof(no) - 1, no);
+    UI_CursorDraw(g_MenuYesNoCursor ? 81 : 142, 183, 0);
+}
+
+MOD_HELPER void Online_BeforeField(void) {
+    u16 pressed, choices;
+    if (online.phase != BOF3_ONLINE_READY) return;
+    if(defeat_recovery && !save_wait_sequence){defeat_recovery=0;StartTravel(AREA_ID_MCNEIL);return;}
+    if(!field_committed || save_wait_sequence){g_PadStates[0].pressed=0;g_PadStates[0].held=0;return;}
+    pressed = g_PadStates[0].pressed;
+    choices = g_InputMasks[MENU_INPUT_CONFIRM] | g_InputMasks[MENU_INPUT_CANCEL] |
+              g_InputMasks[FIELD_INPUT_PERSONAL_ACTION];
+    if (!online.prompt && !inbound.debug_open && online.activity == BOF3_ONLINE_FREE &&
+        (pressed & g_InputMasks[FIELD_INPUT_PERSONAL_ACTION]) && CanOfferJoin((Actor*)&g_Game.members[0])) {
+        online.prompt = 1;
+        online.activity = BOF3_ONLINE_BUSY;
+        g_MenuYesNoCursor = 0;
+        input_released = 0;
+        prompt_peer = inbound.peer_id;
+        prompt_battle = inbound.peer_battle;
+    }
+    if (inbound.debug_open || online.prompt || online.activity == BOF3_ONLINE_JOIN_PENDING ||
+        online.activity == BOF3_ONLINE_GUEST || travel_authorized) {
+        if (!inbound.debug_open && online.prompt) {
+            if (!(g_PadStates[0].held & choices)) input_released = 1;
+            if (input_released) {
+                if (pressed & (PADLleft | PADLright | PADLup | PADLdown)) g_MenuYesNoCursor ^= 1;
+                if (pressed & g_InputMasks[MENU_INPUT_CANCEL]) online.prompt = 0;
+                else if (pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
+                    online.prompt = 0;
+                    if (g_MenuYesNoCursor) {
+                        online.join_request++;
+                        online.activity = BOF3_ONLINE_JOIN_PENDING;
+                    }
+                }
+            }
+        } else if (!inbound.debug_open && online.activity == BOF3_ONLINE_JOIN_PENDING &&
+                   (pressed & g_InputMasks[MENU_INPUT_CANCEL])) {
+            online.join_cancel++;
+        }
+        field_pad = g_PadStates[0].held;
+        field_pad_suppressed = 1;
+        g_PadStates[0].pressed = g_PadStates[0].held = 0;
+        g_Game.input = g_GameInput = 0;
+    }
+}
+
+MOD_HELPER void Online_LoadingFrame(void) {
+    if (online.phase == BOF3_ONLINE_READY &&
+        (g_GameMode == GAME_MODE_CAMERA_LOOK || g_GameMode == GAME_MODE_SCENE_CAMERA))
+        QueueRemote((const Actor*)&g_Game.members[0]);
+}
+
+static MOD_HELPER void PublishBattle(int waiting) {
+    int i;
+    online.battle[0] = battle_revision;
+    online.battle[1] = g_Battle.round;
+    online.battle[2] = g_Battle.phase.mode;
+    online.battle[3] = waiting;
+    online.battle[4] = g_Game.members[0].chr.hp;
+    online.battle[5] = g_Game.members[0].chr.ap;
+    online.battle[6] = g_Game.members[0].chr.status;
+    online.battle[7] = guest_spawned ? g_Game.members[1].chr.hp : guest_offer ? guest_template.chr.hp : 0;
+    online.battle[8] = guest_spawned ? g_Game.members[1].chr.ap : guest_offer ? guest_template.chr.ap : 0;
+    online.battle[9] = guest_spawned ? g_Game.members[1].chr.status : 0;
+    for (i = 0; i < BATTLE_ENEMY_SLOT_COUNT; i++) {
+        const EnemyBattler* enemy = &g_BattleEnemyBattlers[i];
+        int* row = &online.battle[10 + i * 5];
+        if (enemy->header.flags & ACTOR_FLAG_IN_USE) enemy_ids[i] = enemy->enemy_id.byte.type;
+        row[0] = enemy_ids[i];
+        row[1] = !Battle_SlotIsBlocked(i + BATTLE_PARTY_CHARACTERS_COUNT) ? enemy->hp : 0;
+        if (enemy->header.flags & ACTOR_FLAG_IN_USE) {
+            row[2] = enemy->stats.max_hp;
+            row[3] = enemy->ap;
+            row[4] = enemy->status;
+        }
+    }
+}
+
+/* Select both slots together using the native two-person formation rows.
+ * Do not reroll enemies, change their state, or let the new actor overlap
+ * the original leader. Search nearby translations of the complete pair. */
+static MOD_HELPER int FormationCellClear(s32 x, s32 y, const WorldPos* center) {
+    int i, col = FIX_INT(x), row = FIX_INT(y);
+    if (!InMap(col, row) || !OpenCell(col, row) ||
+        !Area_CheckReach(x, y, 0) ||
+        !Area_CanWalkBetween(FIX_INT(center->x.fixed), FIX_INT(center->y.fixed), col, row) ||
+        !Area_IsFootprintOnScreen(x, y, 0, 32)) return 0;
+    for (i = 0; i < BATTLE_ENEMY_SLOT_COUNT; ++i) {
+        const EnemyBattler* enemy = &g_BattleEnemyBattlers[i];
+        if ((enemy->header.flags & ACTOR_FLAG_IN_USE) &&
+            !Battle_SlotIsBlocked(i + BATTLE_PARTY_CHARACTERS_COUNT) &&
+            !Area_IsWithinReach(x, y, enemy->pos.x.fixed, enemy->pos.y.fixed,
+                                0, ENCOUNTER_ENEMIES[enemy->type].reach)) return 0;
+    }
+    return 1;
+}
+
+static MOD_HELPER int FindGuestFormation(BattleEffect* effects) {
+    const WorldPos* center = &effects[0].pos;
+    int radius, dx, dy, i, dir, formation = g_SaveData.party.formation;
+    Offset2 delta[2];
+    /* Native Area_EncounterPlacePartySlot chooses base row (count-1)^2. */
+    if (formation > 2) formation = 0;
+    for (i = 0; i < 2; ++i) {
+        s32 x = g_FormationPartyOffsets[(1 + formation) * PARTY_SLOT_COUNT + i].x;
+        s32 y = g_FormationPartyOffsets[(1 + formation) * PARTY_SLOT_COUNT + i].y;
+        for (dir = g_Battle.scroll_dir & 3; dir != 2; dir = (dir + 1) & 3) {
+            s32 old_x = x;
+            x = y;
+            y = -old_x;
+        }
+        delta[i].x = x;
+        delta[i].y = y;
+    }
+    for (radius = 0; radius <= 4; ++radius) {
+        for (dy = -radius; dy <= radius; ++dy) {
+            for (dx = -radius; dx <= radius; ++dx) {
+                int ok = 1;
+                if (abs(dx) != radius && abs(dy) != radius) continue;
+                for (i = 0; i < 2; ++i) {
+                    s32 x = center->x.fixed + delta[i].x + dx * 0x8000;
+                    s32 y = center->y.fixed + delta[i].y + dy * 0x8000;
+                    if (!FormationCellClear(x, y, center)) { ok = 0; break; }
+                    guest_formation[i].x.fixed = x;
+                    guest_formation[i].y.fixed = y;
+                }
+                if (ok && Area_IsWithinReach(guest_formation[0].x.fixed, guest_formation[0].y.fixed,
+                                              guest_formation[1].x.fixed, guest_formation[1].y.fixed, 0, 0))
+                    return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+static MOD_HELPER void PlaceOnlineBattler(int slot, const FormationPos* spot, BattleEffect* effects) {
+    PartyMember* member = &g_Game.members[slot];
+    member->pos.x = spot->x;
+    member->pos.y = spot->y;
+    member->pos.z.fixed = TO_COORD(Area_HeightSample(spot->x.fixed, spot->y.fixed));
+    effects[slot].pos = member->pos;
+    g_AreaEncounterPlacement.party[slot] = *spot;
+}
+
+/* Native Battle_OpenPanels only creates member tasks for the party that
+ * entered combat. A mid-fight admission must create its own live gauge task,
+ * not copy the other member's bar or leave an inactive zero-filled slot. */
+static MOD_HELPER void OpenOnlineMemberGauge(int slot) {
+    int index = MENU_PANEL_BATTLER_FIRST + slot;
+    MenuPanelTask* panel = &g_UIPanelTasks[index];
+    MenuPanelTask* previous = g_UIPanelCurrent;
+    memset(panel, 0, sizeof(*panel));
+    UI_PanelOpenTask((u8)index, 3);
+    panel->mode = 5;
+    panel->v.gauge.slot = (u8)slot;
+    g_UIPanelCurrent = panel;
+    /* Initialize before the party window draws, including on the first frame.
+     * The normal member task owns HP/AP changes and target highlighting. */
+    Battle_SetPanelGauges();
+    g_UIPanelCurrent = previous;
+}
+
+static MOD_HELPER void ResizeOnlinePartyPanel(void) {
+    MenuPanelTask* panel = &g_UIPanelTasks[1];
+    if (panel->active) {
+        s16 y = panel->pos.vy;
+        u8 state = panel->state;
+        Battle_OpenPartyPanel(state);
+        panel->pos.vy = y;
+    }
+}
+
+static MOD_HELPER int PrepareGuestSound(void) {
+    int character = guest_template.chr.character_id;
+    int leader_section = g_Game.members[0].script_section.value;
+    int family = (g_Battle.scroll_dir & 2) ? 2 : 1;
+    int i;
+    const u8* members = g_PartyArchiveMembers[g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK];
+    for (i = 0; i < 3; ++i) {
+        if (members[i] == character) { guest_sound_section = i; return 1; }
+    }
+    guest_sound_section = (leader_section + 1) % 3;
+    return Online_MountGuestSound(family, character, guest_sound_section);
+}
+
+static MOD_HELPER void AddGuestBattler(BattleEffect* effects) {
+    PartyMember* guest = &g_Game.members[1];
+    int family = (g_Battle.scroll_dir & 2) ? 2 : 1;
+    int character = guest_template.chr.character_id;
+    int guest_record_id = character == g_Game.members[0].chr.character_id
+        ? (character == CHAR_ID_TEEPO ? CHAR_ID_REI : CHAR_ID_TEEPO) : character;
+    void* previous = SELF(void);
+    solo_battle_anchor = effects[0].pos;
+    PlaceOnlineBattler(0, &guest_formation[0], effects);
+    *guest = guest_template;
+    guest->slot = 1;
+    guest->character_index = g_CharSlot[guest_record_id];
+    battle_had_guest = 1;
+    /* Native record storage is independent of true model/growth identity. */
+    g_SaveData.characters[guest->character_index] = guest->chr;
+    g_SaveData.party.order[PARTY_ORDER_BATTLE][1] = guest_record_id;
+    guest->linked = (PartyMember*)Online_AssetSection(family, character);
+    guest->script_section.value = asset_index[character];
+    guest->sheet_row = 0x50;
+    /* The copied stance record belongs to the leader's sheet. Request the
+     * first stance again so Script_Request uploads the guest's own VRAM row. */
+    guest->script_record = 0xff;
+    guest->clut_select = 0x79;
+    guest->header.mode = 2;
+    guest->header.step = 0;
+    guest->header.flags = PARTY_MEMBER_FLAG_OCCUPIED;
+    effects[1] = guest_effect_template;
+    effects[1].target.party = guest;
+    PlaceOnlineBattler(1, &guest_formation[1], effects);
+    guest->u.turn.command.type = BATTLE_COMMAND_EXAMINE;
+    guest->u.turn.action_flags.value = 0;
+    guest->u.turn.damage_flags.value = 0;
+    SELF_SET(guest);
+    GFX_PaletteLoad(GAME_PALETTE_STAGE + 0x40, 0);
+    Battle_PartyModeInit();
+    SELF_SET(previous);
+    effects[1].pos = guest->pos;
+    g_Battle.party_count = 2;
+    g_Battle.living_party_count++;
+    OpenOnlineMemberGauge(1);
+    ResizeOnlinePartyPanel();
+    guest_spawned = 1;
+    printf("ONLINE formation round=%u solo=%d,%d host=%d,%d guest=%d,%d\n", g_Battle.round,
+           solo_battle_anchor.x.fixed, solo_battle_anchor.y.fixed,
+           g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed,
+           guest->pos.x.fixed, guest->pos.y.fixed);
+}
+
+static MOD_HELPER void RemoveGuestBattler(BattleEffect* effects) {
+    if (!guest_spawned) {
+        guest_joined = guest_departed = 0;
+        return;
+    }
+    if (!Battle_SlotIsBlocked(1) && g_Battle.living_party_count) g_Battle.living_party_count--;
+    GFX_PaletteFreeFadeTarget(&g_Game.members[1]);
+    g_Game.members[1].header.flags = 0;
+    g_SaveData.party.order[PARTY_ORDER_BATTLE][1] = GAME_NONE;
+    effects[1].effect_type = 0;
+    effects[1].target.party = NULL;
+    if (guest_spawned) {
+        FormationPos solo;
+        solo.x = solo_battle_anchor.x;
+        solo.y = solo_battle_anchor.y;
+        if (FormationCellClear(solo.x.fixed, solo.y.fixed, &effects[0].pos))
+            PlaceOnlineBattler(0, &solo, effects);
+    }
+    g_Battle.party_count = 1;
+    memset(&g_UIPanelTasks[MENU_PANEL_BATTLER_FIRST + 1], 0, sizeof(MenuPanelTask));
+    ResizeOnlinePartyPanel();
+    guest_spawned = guest_joined = guest_departed = 0;
+    last_saved_round=-1;
+    printf("ONLINE solo restored round=%u host=%d,%d party=%u\n",
+           g_Battle.round, g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed,
+           g_Battle.party_count);
+}
+
+static MOD_HELPER void CaptureBattleCheckpoint(void) {
+    const PartyMember* leader = &g_Game.members[0];
+    int i;
+    memset(&checkpoint, 0, sizeof(checkpoint));
+    checkpoint.revision = battle_revision;
+    checkpoint.area = g_GameAreaId;
+    checkpoint.origin = battle_origin;
+    checkpoint.placement = encounter_placement;
+    memcpy(checkpoint.roster, encounter_roster, sizeof(checkpoint.roster));
+    memcpy(checkpoint.formation, guest_formation, sizeof(guest_formation));
+    checkpoint.camera_x = g_AreaCamera.scroll_x.fixed;
+    checkpoint.camera_y = g_AreaCamera.scroll_y.fixed;
+    checkpoint.camera_height = g_AreaCameraHeight;
+    checkpoint.encounter_height = g_EncounterAverageHeight;
+    checkpoint.round = g_Battle.round;
+    checkpoint.outcome = g_Battle.outcome;
+    checkpoint.scroll = g_Battle.scroll_dir;
+    checkpoint.host_archive = g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK;
+    checkpoint.host_message_speed = g_SaveData.message_speed;
+    memcpy(checkpoint.host_input_masks, g_InputMasks, sizeof(checkpoint.host_input_masks));
+    checkpoint.preemptive = g_Battle.preemptive_turn_active;
+    checkpoint.action_lock = g_Battle.action_lock;
+    checkpoint.leader = leader->chr;
+    checkpoint.guest = guest_profile;
+    guest_template.chr = guest_profile;
+    checkpoint.leader_turn = leader->u.turn;
+    memcpy(checkpoint.leader_multipliers, leader->status.stat_multipliers, sizeof(checkpoint.leader_multipliers));
+    checkpoint.leader_charge = leader->charge_counter;
+    checkpoint.leader_status = leader->status_counter;
+    checkpoint.leader_focus = leader->focus_counter;
+    checkpoint.leader_meditation = leader->meditation_counter;
+    for (i = 0; i < BATTLE_ENEMY_SLOT_COUNT; ++i) {
+        const EnemyBattler* enemy = &g_BattleEnemyBattlers[i];
+        OnlineEnemyCheckpoint* saved = &checkpoint.enemies[i];
+        saved->active = (enemy->header.flags & ACTOR_FLAG_IN_USE) != 0;
+        saved->stats = enemy->stats;
+        saved->turn = enemy->turn;
+        saved->pos = enemy->pos;
+        saved->hp = enemy->hp;
+        saved->ap = enemy->ap;
+        saved->status = enemy->status;
+        saved->identified = enemy->identified;
+        saved->choice_ai = enemy->choice_ai;
+        saved->triggered_events = enemy->triggered_events;
+        memcpy(saved->multipliers, enemy->stat_multipliers, sizeof(saved->multipliers));
+        saved->berserk = enemy->berserk_counter;
+        saved->focus = enemy->focus_counter;
+        saved->meditation = enemy->meditation_counter;
+    }
+    memcpy(checkpoint.item_ids, g_SaveData.inventory_ids, sizeof(checkpoint.item_ids));
+    memcpy(checkpoint.item_counts, g_SaveData.inventory_counts, sizeof(checkpoint.item_counts));
+    memcpy(checkpoint.ability_cursors, g_SaveData.battle_ability_cursors, sizeof(checkpoint.ability_cursors));
+    checkpoint.found_genes = g_SaveData.found_genes;
+    checkpoint.guest_genes = guest_genes;
+    checkpoint.item_category = g_SaveData.battle_item_category;
+    checkpoint.item_page = g_SaveData.battle_item_page;
+    checkpoint.item_cursor = g_SaveData.battle_item_cursor;
+    memcpy(online.replay_setup, &checkpoint, sizeof(checkpoint));
+    online.replay_epoch = battle_revision;
+    online.replay_recorded = 0;
+    last_saved_round=-1;
+    resolved_round = online.command_round = online.command_phase = 0;
+}
+
+static MOD_HELPER void ResetOnlineCommandMenu(void) {
+    g_Battle.phase.step = g_Battle.phase.sub_step = 0;
+    g_Battle.ui_step = g_Battle.ui_mode = 0;
+    g_Battle.selection = g_Battle.selection_latch = g_Battle.panel_slot = g_Battle.cursor.panel_entry = 0;
+}
+
+static MOD_HELPER void ApplyBattleCheckpoint(BattleEffect* effects) {
+    PartyMember* leader = &g_Game.members[0];
+    int i;
+    g_Battle.round = checkpoint.round;
+    g_Battle.outcome = checkpoint.outcome;
+    g_Battle.preemptive_turn_active = checkpoint.preemptive;
+    g_Battle.action_lock = checkpoint.action_lock;
+    leader->chr = checkpoint.leader;
+    OpenOnlineMemberGauge(0);
+    leader->u.turn = checkpoint.leader_turn;
+    memcpy(leader->status.stat_multipliers, checkpoint.leader_multipliers, sizeof(checkpoint.leader_multipliers));
+    leader->charge_counter = checkpoint.leader_charge;
+    leader->status_counter = checkpoint.leader_status;
+    leader->focus_counter = checkpoint.leader_focus;
+    leader->meditation_counter = checkpoint.leader_meditation;
+    g_Battle.living_enemy_count = 0;
+    for (i = 0; i < BATTLE_ENEMY_SLOT_COUNT; ++i) {
+        EnemyBattler* enemy = &g_BattleEnemyBattlers[i];
+        const OnlineEnemyCheckpoint* saved = &checkpoint.enemies[i];
+        if (!saved->active) {
+            enemy->header.flags = 0;
+            effects[i + BATTLE_PARTY_CHARACTERS_COUNT].effect_type = 0;
+            continue;
+        }
+        enemy->stats = saved->stats;
+        enemy->turn = saved->turn;
+        enemy->pos = saved->pos;
+        effects[i + BATTLE_PARTY_CHARACTERS_COUNT].pos = saved->pos;
+        enemy->hp = saved->hp;
+        enemy->ap = saved->ap;
+        enemy->status = saved->status;
+        enemy->identified = saved->identified;
+        enemy->choice_ai = saved->choice_ai;
+        enemy->triggered_events = saved->triggered_events;
+        memcpy(enemy->stat_multipliers, saved->multipliers, sizeof(saved->multipliers));
+        enemy->berserk_counter = saved->berserk;
+        enemy->focus_counter = saved->focus;
+        enemy->meditation_counter = saved->meditation;
+        if (!Battle_SlotIsBlocked(i + BATTLE_PARTY_CHARACTERS_COUNT)) g_Battle.living_enemy_count++;
+    }
+    memcpy(g_SaveData.inventory_ids, checkpoint.item_ids, sizeof(checkpoint.item_ids));
+    memcpy(g_SaveData.inventory_counts, checkpoint.item_counts, sizeof(checkpoint.item_counts));
+    memcpy(g_SaveData.battle_ability_cursors, checkpoint.ability_cursors, sizeof(checkpoint.ability_cursors));
+    g_SaveData.found_genes = checkpoint.found_genes;
+    g_SaveData.battle_item_category = checkpoint.item_category;
+    g_SaveData.battle_item_page = checkpoint.item_page;
+    g_SaveData.battle_item_cursor = checkpoint.item_cursor;
+    g_AreaCamera.scroll_x.fixed = checkpoint.camera_x;
+    g_AreaCamera.scroll_y.fixed = checkpoint.camera_y;
+    g_AreaCameraHeight = checkpoint.camera_height;
+    guest_template = *leader;
+    guest_template.chr = checkpoint.guest;
+    guest_effect_template = effects[0];
+    memcpy(guest_formation, checkpoint.formation, sizeof(guest_formation));
+    if (!PrepareGuestSound()) {
+        online.replay_failed = 1;
+        replica_abort = 1;
+        return;
+    }
+    AddGuestBattler(effects);
+    ResetOnlineCommandMenu();
+    PublishBattle(0);
+    replica_ready = 1;
+    online.replay_epoch = checkpoint.revision;
+    printf("ONLINE battle reconstructed round=%u host_hp=%u enemies=%u\n",
+           g_Battle.round, leader->chr.hp, g_Battle.living_enemy_count);
+}
+
+enum {
+    ONLINE_CHOICE_ABILITY_POSE = 1,
+    ONLINE_CHOICE_EQUIPMENT = 2,
+    ONLINE_MAX_GENES = 3
+};
+
+static MOD_HELPER int SharedBattle(void) {
+    return guest_joined && guest_spawned && !guest_departed;
+}
+
+MOD_HELPER void Online_ItemOwnerBegin(int slot) {
+    if(!battle_saved || !battle_had_guest || slot!=1 || guest_inventory_active || (!round_applying && (online.command_phase==BOF3_ONLINE_ROUND_SELECTING || online.command_phase==BOF3_ONLINE_ROUND_LOCKED)))return;
+    memcpy(host_item_ids,g_SaveData.inventory_ids,sizeof(host_item_ids));
+    memcpy(host_item_counts,g_SaveData.inventory_counts,sizeof(host_item_counts));
+    memcpy(g_SaveData.inventory_ids,guest_item_ids,sizeof(guest_item_ids));
+    memcpy(g_SaveData.inventory_counts,guest_item_counts,sizeof(guest_item_counts));
+    guest_inventory_active=1;
+}
+MOD_HELPER void Online_ItemOwnerEnd(int slot) {
+    if(slot!=1 || !guest_inventory_active)return;
+    memcpy(guest_item_ids,g_SaveData.inventory_ids,sizeof(guest_item_ids));
+    memcpy(guest_item_counts,g_SaveData.inventory_counts,sizeof(guest_item_counts));
+    memcpy(g_SaveData.inventory_ids,host_item_ids,sizeof(host_item_ids));
+    memcpy(g_SaveData.inventory_counts,host_item_counts,sizeof(host_item_counts));
+    guest_inventory_active=0;
+}
+static MOD_HELPER void BeginPrivateRound(void) {
+    int i;
+    Battle_BuildCommandOrder();
+    online.command_eligible = 0;
+    for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; ++i) {
+        u8 slot = g_Battle.command_order[i];
+        if (slot < 2) online.command_eligible |= 1 << slot;
+    }
+    memcpy(round_item_ids, g_SaveData.inventory_ids, sizeof(round_item_ids));
+    memcpy(round_item_counts, g_SaveData.inventory_counts, sizeof(round_item_counts));
+    if(replica_running){memcpy(g_SaveData.inventory_ids,guest_item_ids,sizeof(guest_item_ids));memcpy(g_SaveData.inventory_counts,guest_item_counts,sizeof(guest_item_counts));}
+    g_InputRepeatDelay = g_InputRepeatButtons = 0;
+    for (i = 0; i < 2; ++i) round_equipment[i] = g_Game.members[i].chr.equip;
+    g_SaveData.found_genes = replica_running ? checkpoint.guest_genes : checkpoint.found_genes;
+    if (online.command_round == 0) private_auto_attack = 0;
+    private_gene_reload = 0;
+    online.command_round++;
+    memset(&online.selected_command, 0, sizeof(online.selected_command));
+    online.command_phase = BOF3_ONLINE_ROUND_SELECTING;
+}
+
+static MOD_HELPER void RestoreRoundItems(void) {
+    memcpy(g_SaveData.inventory_ids, round_item_ids, sizeof(round_item_ids));
+    memcpy(g_SaveData.inventory_counts, round_item_counts, sizeof(round_item_counts));
+}
+
+static MOD_HELPER void LockPrivateCommand(int slot, int escape) {
+    const BattleTurn* turn = &g_Game.members[slot].u.turn;
+    Bof3OnlineChoice* command = &online.selected_command;
+    command->type = escape ? BATTLE_COMMAND_ESCAPE : turn->command.type;
+    command->target = escape ? slot : turn->command.target;
+    command->id = turn->command.id;
+    command->item_slot = turn->choice;
+    command->flags = (turn->action_flags.value & BATTLER_ACTION_ABILITY_ALT_POSE ? ONLINE_CHOICE_ABILITY_POSE : 0) |
+                     (turn->damage_flags.value & BATTLER_DAMAGE_UNK_14 ? ONLINE_CHOICE_EQUIPMENT : 0);
+    {
+        const u8* equipment = (const u8*)&g_Game.members[slot].chr.equip;
+        command->equipment_low = (1 << 24) | equipment[0] | (equipment[1] << 8) | (equipment[2] << 16);
+        command->equipment_high = equipment[3] | (equipment[4] << 8) | (equipment[5] << 16);
+    }
+    if (command->type == BATTLE_COMMAND_ABILITY && command->id == ABILITY_ACCESSION) {
+        int index;
+        command->genes = g_Battle.gene_count << 15;
+        for (index = 0; index < g_Battle.gene_count && index < ONLINE_MAX_GENES; ++index)
+            command->genes |= g_Battle.genes[index] << (index * 5);
+    }
+    online.command_phase = BOF3_ONLINE_ROUND_LOCKED;
+}
+
+static MOD_HELPER void ApplyRoundEquipment(int slot, Equipment equipment) {
+    PartyMember* member = &g_Game.members[slot];
+    Character* saved = &g_SaveData.characters[member->character_index];
+    PartyMember* previous;
+    if (!memcmp(&saved->equip, &equipment, sizeof(equipment))) return;
+    saved->equip = equipment;
+    previous = g_Game.current;
+    g_Game.current = member;
+    Battle_RebuildPartyStats();
+    g_Game.current = previous;
+}
+
+static MOD_HELPER void RestoreRoundEquipment(void) {
+    int slot;
+    for (slot = 0; slot < 2; ++slot) ApplyRoundEquipment(slot, round_equipment[slot]);
+}
+
+static MOD_HELPER void CommitRoundEquipment(int slot, const Bof3OnlineChoice* command) {
+    static const u8 categories[] = {ITEM_CATEGORY_WEAPON, ITEM_CATEGORY_ARMOR, ITEM_CATEGORY_ARMOR,
+        ITEM_CATEGORY_ARMOR, ITEM_CATEGORY_ACCESSORY, ITEM_CATEGORY_ACCESSORY};
+    static const int limits[] = {WEAPON_COUNT, ARMOR_COUNT, ARMOR_COUNT, ARMOR_COUNT,
+        ACCESSORY_COUNT, ACCESSORY_COUNT};
+    Equipment equipment = round_equipment[slot];
+    u8* items = (u8*)&equipment;
+    int index;
+    if (command->type < 0 || (!command->equipment_low && !command->equipment_high)) return;
+    for (index = 0; index < (int)sizeof(equipment); ++index) {
+        int packed = index < 3 ? command->equipment_low : command->equipment_high;
+        u8 item = (u8)(packed >> ((index % 3) * 8));
+        u8 category = categories[index];
+        if (items[index] == item || item >= limits[index]) continue;
+        if (item && ((Item_GetEquipability(category, item) &
+                (1 << g_CharSlot[g_Game.members[slot].chr.character_id])) == 0 ||
+                !Item_Remove(category, item, 1, 0))) continue;
+        if (items[index]) Item_Add(category, items[index], 1, 0);
+        items[index] = item;
+    }
+    ApplyRoundEquipment(slot, equipment);
+}
+
+MOD_HELPER void Online_ApplyBattleGenes(int slot) {
+    int index, count, packed;
+    if (online.command_phase != BOF3_ONLINE_ROUND_RESOLVING || slot < 0 || slot > 1) return;
+    packed = resolved_choices[slot].genes;
+    count = packed >> 15;
+    g_Battle.gene_count = 0;
+    g_BattleGeneAPCost[0] = 0;
+    for (index = 0; index < count && index < ONLINE_MAX_GENES; ++index) {
+        int gene = (packed >> (index * 5)) & 31;
+        if (gene >= GENE_ID_COUNT || !((slot ? checkpoint.guest_genes : checkpoint.found_genes) & (1u << gene)))
+            continue;
+        g_Battle.genes[g_Battle.gene_count++] = gene;
+        g_BattleGeneAPCost[0] += g_GeneAPCosts[gene];
+    }
+}
+
+static MOD_HELPER int ReserveRoundItem(const Bof3OnlineChoice* command) {
+    int category = command->id >> BYTE_WIDTH;
+    int item = command->id & BYTE_MASK;
+    int index = command->item_slot;
+    u8* ids;
+    u8* counts;
+    if (category >= ITEM_STANDARD_CATEGORY_COUNT || index >= INV_SLOTS_PER_CATEGORY || !item) return 0;
+    ids = g_ItemCategoryIds[category];
+    counts = g_ItemCategoryCounts[category];
+    if (ids[index] != item || !counts[index]) return 0;
+    if (--counts[index] == 0) ids[index] = 0;
+    return 1;
+}
+
+static MOD_HELPER void ApplyRoundChoice(int slot, const Bof3OnlineChoice* command) {
+    BattleTurn* turn = &g_Game.members[slot].u.turn;
+    int type = command->type;
+    turn->damage_flags.value &= ~(BATTLER_DAMAGE_UNK_14 | BATTLER_DAMAGE_DEFENDING |
+                                  BATTLER_DAMAGE_EXAMINING);
+    turn->action_flags.value &= ~BATTLER_ACTION_ABILITY_ALT_POSE;
+    if (!(online.command_eligible & (1 << slot))) return;
+    if (type < BATTLE_COMMAND_EXAMINE || type > BATTLE_COMMAND_ITEM ||
+        command->target < 0 || command->target > BYTE_MASK || command->id < 0 ||
+        command->id > HALF_MASK || command->item_slot < 0 || command->item_slot > BYTE_MASK)
+        type = BATTLE_COMMAND_DEFEND;
+    if (type == BATTLE_COMMAND_ABILITY && command->id >= ABILITY_COUNT) type = BATTLE_COMMAND_DEFEND;
+    if (type == BATTLE_COMMAND_ITEM) {
+        if (command->flags & ONLINE_CHOICE_EQUIPMENT) turn->damage_flags.value |= BATTLER_DAMAGE_UNK_14;
+        else if (!ReserveRoundItem(command)) type = BATTLE_COMMAND_DEFEND;
+    }
+    turn->command.type = type;
+    turn->command.target = type == BATTLE_COMMAND_DEFEND ? slot : command->target;
+    turn->command.id = command->id;
+    turn->choice = command->item_slot;
+    /* Native Examine changes evasion and reprisal eligibility during enemy turns. */
+    if (type == BATTLE_COMMAND_EXAMINE) turn->damage_flags.value |= BATTLER_DAMAGE_EXAMINING;
+    if (type == BATTLE_COMMAND_DEFEND) turn->damage_flags.value |= BATTLER_DAMAGE_DEFENDING;
+    if (type == BATTLE_COMMAND_ABILITY && (command->flags & ONLINE_CHOICE_ABILITY_POSE))
+        turn->action_flags.value |= BATTLER_ACTION_ABILITY_ALT_POSE;
+    g_Game.members[slot].header.mode = 2;
+}
+
+static MOD_HELPER void ResolvePrivateRound(void) {
+    int slot;
+    int escape = resolved_choices[0].type == BATTLE_COMMAND_ESCAPE ||
+                 resolved_choices[1].type == BATTLE_COMMAND_ESCAPE;
+    memset(round_random_events, 0, sizeof(round_random_events));
+    g_Battle.flags &= ~BATTLE_STATE_COMMAND_ARMED;
+    RestoreRoundItems();
+    RestoreRoundEquipment();
+    round_applying=1;
+    for (slot = 0; slot < 2; ++slot){Online_ItemOwnerBegin(slot);CommitRoundEquipment(slot,&resolved_choices[slot]);Online_ItemOwnerEnd(slot);}
+    Battle_ClearMenuPanels();
+    g_UIPanelTasks[21].active = 0;
+    g_UIPanelTasks[2].state = g_UIPanelTasks[3].state = 2;
+    /* An open item or ability menu queues an indefinite description in panel 20. */
+    g_BattleMessageActive = g_BattleMessageReadIndex = g_BattleMessageWriteIndex = 0;
+    g_UIPanelTasks[20].state = 0;
+    g_UIPanelTasks[20].pos.vy = -22;
+    g_UICursorFrameActive = 0;
+    g_InputRepeatDelay = g_InputRepeatButtons = 0;
+    ResetOnlineCommandMenu();
+    if (escape) {
+        for (slot = 0; slot < 2; ++slot) {
+            BattleTurn* turn = &g_Game.members[slot].u.turn;
+            turn->command.type = BATTLE_COMMAND_EXAMINE;
+            turn->damage_flags.value &= ~BATTLER_DAMAGE_EXAMINING;
+        }
+        g_Battle.phase.step = 4;
+        g_Battle.phase.sub_step = 6;
+    } else {
+        for (slot = 0; slot < 2; ++slot){Online_ItemOwnerBegin(slot);ApplyRoundChoice(slot,&resolved_choices[slot]);Online_ItemOwnerEnd(slot);}
+        g_Battle.phase.mode = BATTLE_MODE_TURN_SETUP;
+        g_Battle.step_counter = 0xE;
+    }
+    round_applying=0;
+    online.selected_command = resolved_choices[replica_running ? 1 : 0];
+    online.command_phase = BOF3_ONLINE_ROUND_RESOLVING;
+    resolved_round = 0;
+}
+
+static MOD_HELPER int PrivateRoundDispatch(void) {
+    int slot = replica_running ? 1 : 0;
+    if (online.command_phase == BOF3_ONLINE_ROUND_IDLE) {
+        if (g_Battle.phase.step != 0) ResetOnlineCommandMenu();
+        BeginPrivateRound();
+        return 1;
+    }
+    if (online.command_phase == BOF3_ONLINE_ROUND_LOCKED) return 0;
+    if (g_Battle.phase.step == 1 && g_Battle.command_count > 0) {
+        LockPrivateCommand(slot, 0);
+        return 0;
+    }
+    if (g_Battle.phase.step == 4 && g_Battle.phase.sub_step == 6) {
+        LockPrivateCommand(slot, 1);
+        return 0;
+    }
+    if (g_Battle.phase.step == 1) {
+        if (!(online.command_eligible & (1 << slot))) {
+            online.command_phase = BOF3_ONLINE_ROUND_LOCKED;
+            return 0;
+        }
+        memset(g_Battle.command_order, GAME_NONE, sizeof(g_Battle.command_order));
+        g_Battle.command_order[0] = (u8)slot;
+    }
+    if ((g_Battle.phase.step == 4 && g_Battle.phase.sub_step == 5) ||
+        (g_Battle.phase.step == 1 && private_auto_attack)) {
+        BattleTurn* turn = &g_Game.members[slot].u.turn;
+        private_auto_attack = 1;
+        turn->command.type = BATTLE_COMMAND_ATTACK;
+        turn->command.target = Battle_TargetNext(BATTLE_PARTY_CHARACTERS_COUNT);
+        LockPrivateCommand(slot, 0);
+        return 0;
+    }
+    return 1;
+}
+
+static MOD_HELPER void BattleFrameSeed(int frame) {
+    srand(((u32)checkpoint.revision * 0x45d9f3bu) ^ ((u32)frame * 0x9e3779b9u));
+}
+
+MOD_HELPER void Online_BattleSeedEvent(enum OnlineBattleRandomEvent event) {
+    u32 occurrence;
+    if (!recording_frame && !replica_frame_active) return;
+    /* Script animations can complete on different replay frames. Each native
+     * action decision and hit uses its position in the round for its rolls. */
+    occurrence = ++round_random_events[event];
+    srand((u32)checkpoint.revision * 0x45d9f3bu ^
+          (u32)online.command_round * 0x85ebca6bu ^
+          ((u32)event + 1) * 0xc2b2ae35u ^ occurrence * 0x9e3779b9u);
+}
+
+/* A replay wait did not build the next ordering table. Consume this signal
+ * at the next SYS_Main presentation boundary, before either VRAM buffer
+ * is cleared, drawn, or made visible. No battle state is advanced here. */
+static MOD_HELPER int WaitOnlineBattleFrame(void) {
+    hold_battle_presentation = 1;
+    return 0;
+}
+
+MOD_HELPER int Online_BattleHoldPresentation(void) {
+    int held = hold_battle_presentation || setup_preview_loading;
+    hold_battle_presentation = 0;
+    if (held) {
+        unsigned count = ++held_battle_presentations;
+        if (getenv("BOF3_ONLINE_SCANOUT_AUDIT") && (count & (count - 1)) == 0)
+            printf("ONLINE_PRESENT_HOLD count=%u\n", count);
+    }
+    return held;
+}
+
+/* Hash actual combat values rather than native addresses or transient
+ * presentation state. Boundaries must agree before the next round can start. */
+static MOD_HELPER u32 BattleBoundaryFingerprint(void) {
+    int i;
+    u32 hash = 2166136261u;
+#define ONLINE_HASH(v) (hash = (hash ^ (u32)(v)) * 16777619u)
+    ONLINE_HASH(g_Battle.round);
+    ONLINE_HASH(g_Battle.outcome.result);
+    ONLINE_HASH(g_Battle.outcome.reward_exp);
+    ONLINE_HASH(g_Battle.outcome.reward_zenny);
+    for (i = 0; i < 2; ++i) {
+        Character* c = &g_Game.members[i].chr;
+        ONLINE_HASH(c->character_id);
+        ONLINE_HASH(c->hp); ONLINE_HASH(c->ap); ONLINE_HASH(c->status);
+    }
+    for (i = 0; i < BATTLE_ENEMY_SLOT_COUNT; ++i) {
+        EnemyBattler* e = &g_BattleEnemyBattlers[i];
+        ONLINE_HASH(e->header.flags & ACTOR_FLAG_IN_USE);
+        if (e->header.flags & ACTOR_FLAG_IN_USE) {
+            ONLINE_HASH(e->hp); ONLINE_HASH(e->ap); ONLINE_HASH(e->status);
+        }
+    }
+#undef ONLINE_HASH
+    return hash & 0x00ffffffu;
+}
+
+static MOD_HELPER void TraceOnlineBattleState(const char* phase, int frame) {
+    int i;
+    if (!getenv("BOF3_ONLINE_BATTLE_STATE_TRACE")) return;
+    printf("ONLINE_STATE %s frame=%d revision=%d net_round=%d native_round=%u mode=%u.%u.%u"
+           " alive=%u/%u eligible=%d result=%u exp=%u zenny=%u hash=%06x flags=%x"
+           " formation=%u action=%u>%u calc=%u/%u/%u",
+           phase, frame, checkpoint.revision, online.command_round, g_Battle.round,
+           g_Battle.phase.mode, g_Battle.phase.step, g_Battle.phase.sub_step,
+           g_Battle.living_party_count, g_Battle.living_enemy_count, online.command_eligible,
+           g_Battle.outcome.result, g_Battle.outcome.reward_exp, g_Battle.outcome.reward_zenny,
+           BattleBoundaryFingerprint(), g_Battle.flags, g_SaveData.party.formation,
+           g_Battle.active_battler, g_Battle.target, g_BattleCalcStats[1].power,
+           g_BattleCalcStats[0].defense, g_BattleCalcStats[0].evasion);
+    for (i = 0; i < 2; ++i) {
+        const PartyMember* member = &g_Game.members[i];
+        printf(" p%d=%u,%u,%u,%x,%u.%u,%u>%u,def=%u,eva=%u,damage=%x", i,
+               member->chr.character_id, member->chr.hp, member->chr.ap, member->chr.status,
+               member->header.mode, member->header.step, member->u.turn.command.type,
+               member->u.turn.command.target, member->chr.stats.defense,
+               member->chr.stats.evasion, member->u.turn.damage_flags.value);
+    }
+    for (i = 0; i < BATTLE_ENEMY_SLOT_COUNT; ++i) {
+        const EnemyBattler* enemy = &g_BattleEnemyBattlers[i];
+        if (enemy->header.flags & ACTOR_FLAG_IN_USE)
+            printf(" e%d=%u,%u,%x", i, enemy->hp, enemy->ap, enemy->status);
+    }
+    puts("");
+    fflush(stdout);
+}
+
+/* Only the host decides where a replay round ends. A guest can reach a
+ * command boundary before the host's final presentation/voice ticks. Those
+ * trailing frames must never become the next round's RNG/input stream. */
+static MOD_HELPER int DrainRoundBoundary(int result) {
+    while (!replica_round_boundary && online.replay_consumed < replica_received) {
+        const Bof3OnlineBattleFrame* frame = &replica_frames[online.replay_consumed % BOF3_ONLINE_REPLAY_WINDOW];
+        if ((frame->flags & ONLINE_FRAME_ROUND_START) ||
+            ((frame->flags & ONLINE_FRAME_ROUND_END) && result) ||
+            ((frame->flags & ONLINE_FRAME_RESULT) && !result)) {
+            printf("ONLINE replay boundary mismatch round=%d frame=%d result=%d flags=%u\n",
+                   online.command_round, online.replay_consumed + 1, result, frame->flags);
+            online.replay_failed = replica_abort = 1;
+            return 0;
+        }
+        ++online.replay_consumed;
+        if (frame->flags & (ONLINE_FRAME_ROUND_END | ONLINE_FRAME_RESULT)) {
+            replica_round_boundary = frame->flags;
+            printf("ONLINE replay boundary aligned round=%d frame=%d\n", online.command_round, online.replay_consumed);
+        }
+    }
+    online.replay_backlog = replica_received - online.replay_consumed;
+    if (replica_round_boundary) {
+        TraceOnlineBattleState("boundary", online.replay_consumed);
+        u32 expected = replica_round_boundary >> 8;
+        u32 actual = BattleBoundaryFingerprint();
+        if (!(replica_round_boundary & (result ? ONLINE_FRAME_RESULT : ONLINE_FRAME_ROUND_END)) || expected != actual) {
+            printf("ONLINE replay boundary state mismatch round=%d frame=%d expected=%06x actual=%06x\n",
+                   online.command_round, online.replay_consumed, expected, actual);
+            online.replay_failed = replica_abort = 1;
+            return 0;
+        }
+    }
+    return replica_round_boundary != 0;
+}
+
+MOD_HELPER int Online_BattlePadBegin(BattleEffect* effects) {
+    int resolved, started = 0;
+    if (!battle_saved) return 1;
+    if(save_wait_sequence && guest_departed && !replica_running){save_wait_sequence=0;online.save_kind=0;}
+    if(save_wait_sequence)return WaitOnlineBattleFrame();
+    if (g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CANCEL]) private_auto_attack = 0;
+    /* The last combat frame is authoritative. Native results (including
+     * confirmation, EXP panels and field audio reload) run locally thereafter. */
+    if (g_Battle.phase.mode == BATTLE_MODE_RESULT) {
+        if (replica_running && online.battle_end == 0 &&
+            (!DrainRoundBoundary(1) || !replica_outcome))
+            return WaitOnlineBattleFrame();
+        if(last_saved_round!=((SharedBattle()||replica_running)?online.command_round:(int)g_Battle.round)){
+            online.battle_open=0;online.battle_end=g_Battle.outcome.result & BATTLE_RESULT_VICTORY?3:g_Battle.outcome.result & BATTLE_RESULT_DEFEAT?5:4;
+            PublishBattleSave(0);return WaitOnlineBattleFrame();
+        }
+        return 1;
+    }
+    if (replica_running && replica_outcome && online.replay_consumed >= replica_received) {
+        /* Local voice or presentation timing can outlive the final combat frame. */
+        if (replica_outcome == 3 || replica_outcome == 5) {
+            int i;
+            int wanted = replica_outcome == 3 ? BATTLE_RESULT_VICTORY : BATTLE_RESULT_DEFEAT;
+            Online_BattleTrace("terminal", replica_outcome, 0, 0);
+            for (i = 0; i < BATTLE_EFFECT_COUNT; ++i)
+                if (effects[i].header.flags && effects[i].slot_mode == BATTLE_EFFECT_MODE_ACTION) break;
+            if (i < BATTLE_EFFECT_COUNT || !(g_Battle.outcome.result & wanted)) {
+                online.replay_failed = replica_abort = 1;
+                return WaitOnlineBattleFrame();
+            }
+            Battle_ClearMenuPanels();
+            Battle_WaitVoiceSlots();
+            if (g_Battle.phase.mode == BATTLE_MODE_RESULT) g_Battle.phase.sub_step = 0;
+            return g_Battle.phase.mode == BATTLE_MODE_RESULT;
+        }
+    }
+    if (replica_running && replica_ready && !guest_joined) return WaitOnlineBattleFrame();
+    if (g_Battle.phase.mode == BATTLE_MODE_COMMANDS && g_Battle.phase.step == 0 &&
+        online.command_phase == BOF3_ONLINE_ROUND_RESOLVING) {
+        if (replica_running && !DrainRoundBoundary(0)) return WaitOnlineBattleFrame();
+        PublishBattleSave(0);
+        online.command_phase = BOF3_ONLINE_ROUND_IDLE;
+        replica_round_boundary = 0;
+        if(save_wait_sequence)return WaitOnlineBattleFrame();
+    }
+    if(!guest_spawned && !replica_running && g_Battle.phase.mode==BATTLE_MODE_COMMANDS && g_Battle.phase.step==0 && g_Battle.round>0 && last_saved_round!=(int)g_Battle.round){PublishBattleSave(0);if(save_wait_sequence)return WaitOnlineBattleFrame();}
+    resolved = online.command_phase != BOF3_ONLINE_ROUND_IDLE &&
+               online.command_phase != BOF3_ONLINE_ROUND_RESOLVING &&
+               resolved_round == online.command_round && SharedBattle();
+    if (resolved && g_Battle.phase.step == 4 && g_Battle.phase.sub_step == 7) {
+        /* A deadline can interrupt the gene picker while its archive is active. */
+        if (!EMI_IsReady()) return WaitOnlineBattleFrame();
+        if (!private_gene_reload) {
+            private_gene_reload = 1;
+            EMI_ArchiveLoad(EMI_SLOT_BATL_RE2);
+            return WaitOnlineBattleFrame();
+        }
+        GFX_PaletteCopy(27);
+        g_GfxPalettePending = 1;
+    }
+    if (replica_running && replica_ready && (resolved || online.command_phase == BOF3_ONLINE_ROUND_RESOLVING)) {
+        const Bof3OnlineBattleFrame* frame;
+        if (online.replay_consumed >= replica_received) return WaitOnlineBattleFrame();
+        frame = &replica_frames[online.replay_consumed % BOF3_ONLINE_REPLAY_WINDOW];
+        if ((frame->flags & ONLINE_FRAME_EMI_READY) && !EMI_IsReady()) return WaitOnlineBattleFrame();
+        if (resolved) {
+            if (!(frame->flags & ONLINE_FRAME_ROUND_START)) {
+                printf("ONLINE replay missing round start frame=%d round=%d\n", online.replay_consumed + 1, online.command_round);
+                online.replay_failed = replica_abort = 1;
+                return WaitOnlineBattleFrame();
+            }
+            replica_round_boundary = 0;
+            ResolvePrivateRound();
+        } else if (frame->flags & ONLINE_FRAME_ROUND_START) {
+            online.replay_failed = replica_abort = 1;
+            return WaitOnlineBattleFrame();
+        }
+        starter_pad = g_PadStates[0];
+        /* Private selection uses each user's own controls. Only the host's
+         * authored replay ticks use the host's input and message timing. */
+        memcpy(replica_local_masks, g_InputMasks, sizeof(replica_local_masks));
+        replica_local_message_speed = g_SaveData.message_speed;
+        memcpy(g_InputMasks, checkpoint.host_input_masks, sizeof(checkpoint.host_input_masks));
+        g_SaveData.message_speed = checkpoint.host_message_speed;
+        battle_pad_overridden = replica_frame_active = 1;
+        replica_frame_flags = frame->flags;
+        g_PadStates[0].previous = replica_previous_pad;
+        g_PadStates[0].held = (u16)frame->pad;
+        g_PadStates[0].pressed = (u16)(frame->pad >> 16);
+        replica_previous_pad = g_PadStates[0].held;
+        BattleFrameSeed(online.replay_consumed + 1);
+        TraceOnlineBattleState("begin", online.replay_consumed + 1);
+    } else if (!replica_running && SharedBattle()) {
+        if (resolved && EMI_IsReady()) { ResolvePrivateRound(); started = 1; }
+        if (online.command_phase == BOF3_ONLINE_ROUND_RESOLVING) {
+            recording_frame = 1;
+            recorded_frame.pad = g_PadStates[0].held | ((u32)g_PadStates[0].pressed << 16);
+            recorded_frame.flags = (EMI_IsReady() ? ONLINE_FRAME_EMI_READY : 0) |
+                                   (started ? ONLINE_FRAME_ROUND_START : 0);
+            BattleFrameSeed(online.replay_recorded + 1);
+            TraceOnlineBattleState("begin", online.replay_recorded + 1);
+        }
+    }
+    return 1;
+}
+
+MOD_HELPER void Online_BattlePadEnd(void) {
+    if (recording_frame) {
+        TraceOnlineBattleState("end", online.replay_recorded + 1);
+        if (g_Battle.phase.mode == BATTLE_MODE_COMMANDS && g_Battle.phase.step == 0)
+            recorded_frame.flags |= ONLINE_FRAME_ROUND_END;
+        else if (g_Battle.phase.mode == BATTLE_MODE_RESULT)
+            recorded_frame.flags |= ONLINE_FRAME_RESULT;
+        if (recorded_frame.flags & (ONLINE_FRAME_ROUND_END | ONLINE_FRAME_RESULT))
+            recorded_frame.flags |= BattleBoundaryFingerprint() << 8;
+        online.replay_frames[online.replay_recorded % BOF3_ONLINE_REPLAY_WINDOW] = recorded_frame;
+        online.replay_recorded++;
+        recording_frame = 0;
+    }
+    if (replica_frame_active) {
+        TraceOnlineBattleState("end", online.replay_consumed + 1);
+        online.replay_consumed++;
+        if (replica_frame_flags & (ONLINE_FRAME_ROUND_END | ONLINE_FRAME_RESULT))
+            replica_round_boundary = replica_frame_flags;
+        replica_frame_active = 0;
+        PublishBattle(0);
+    }
+    if (battle_pad_overridden) {
+        g_PadStates[0] = starter_pad;
+        memcpy(g_InputMasks, replica_local_masks, sizeof(replica_local_masks));
+        g_SaveData.message_speed = replica_local_message_speed;
+        battle_pad_overridden = 0;
+    }
+}
+
+MOD_HELPER int Online_BattleEmiReady(int ready) {
+    return ready && (!replica_frame_active || (replica_frame_flags & ONLINE_FRAME_EMI_READY));
+}
+
+/* Native type-zero map payload boundary. The validated in-memory replacement
+ * is scoped to an admitted ONLINE world; the optional receipt exposes only
+ * sizes and a non-asset hash. */
+MOD_HELPER void Online_AreaCopyReceipt(void) {
+    u8* bytes;
+    int id,index;
+    u32 size, i, hash = 2166136261u;
+    if (g_EmiBytesLeft != 0 ||
+        g_EmiRequestedSlotId < EMI_SLOT_AREA || g_EmiRequestedSlotId >= EMI_SLOT_AREA + AREA_COUNT ||
+        g_EmiLoadArg <= MAP_BUNDLE_BASE || g_EmiLoadArg > 0x8012C000u) return;
+    size = g_EmiLoadArg - MAP_BUNDLE_BASE;
+    if (size <= g_EmiStream.step * EMI_SECTOR_SIZE ||
+        size > (g_EmiStream.step + 1u) * EMI_SECTOR_SIZE) return;
+    bytes = MEM_PTR(u8, MAP_BUNDLE_BASE);
+    id=g_EmiRequestedSlotId-EMI_SLOT_AREA;
+    index=Online_AreaIndex(id);
+    online_area_current=id;online_area_applied=0;
+    if(Online_InField()&&index>=0&&online_area_size[index]){
+        if(size!=online_area_size[index]||memcmp(bytes,online_original_area[index],size)){
+            online_area_failed=1;
+            fprintf(stderr,"M5_AREA_MISMATCH slot=%d; refusing entry\n",id);
+            return;
+        }
+        memcpy(bytes,online_modified_area[index],size);
+        online_area_applied=1;
+        printf("M5_AREA_OVERRIDE slot=%d bytes=%u\n",id,(unsigned)size);
+    }
+    if(!getenv("BOF3_M5_AREA_AUDIT"))return;
+    for (i = 0; i < size; ++i) hash = (hash ^ bytes[i]) * 16777619u;
+    printf("M5_NATIVE_AREA slot=%u size=%u width=%u height=%u fnv1a=%08x\n",
+           (unsigned)(g_EmiRequestedSlotId - EMI_SLOT_AREA), (unsigned)size,
+           (unsigned)bytes[0], (unsigned)bytes[1], (unsigned)hash);
+    fflush(stdout);
+}
+MOD_HELPER void Online_BattleTrace(const char* label, int detail, int mode, int step) {
+    if (!battle_saved || !battle_had_guest || !getenv("BOF3_M3_EFFECT_TRACE")) return;
+    printf("M3_EFFECT %s role=%d frame=%d round=%d phase=%d.%d.%d action=%d/%d flags=%08x emi=%d ready=%d terminal=%d detail=%d effect=%d.%d\n",
+           label, replica_running, replica_running ? online.replay_consumed : online.replay_recorded,
+           online.command_round, g_Battle.phase.mode, g_Battle.phase.step, g_Battle.phase.sub_step,
+           g_Battle.action_type, g_Battle.action_id, g_Battle.flags, g_EmiRequestedSlotId, EMI_IsReady(),
+           replica_outcome, detail, mode, step);
+    fflush(stdout);
+}
+
+MOD_HELPER int Online_BattleVoiceWait(void) {
+    int i, busy = 0;
+    if (replica_frame_active) return (replica_frame_flags & ONLINE_FRAME_VOICE_BUSY) != 0;
+    if (!recording_frame) return -1;
+    for (i = SND_RESERVED_VOICE_FIRST; i < SND_VOICE_COUNT; ++i) {
+        if (g_SndVoiceStatus[i]) {
+            busy = 1;
+            break;
+        }
+    }
+    if (busy) recorded_frame.flags |= ONLINE_FRAME_VOICE_BUSY;
+    return busy;
+}
+
+MOD_HELPER int Online_BattleCanDispatch(int ready) {
+    return replica_frame_active ? (replica_frame_flags & ONLINE_FRAME_DISPATCH) != 0 : ready;
+}
+
+MOD_HELPER int Online_BattleDispatch(BattleEffect* effects) {
+    int command_start;
+    if (!battle_saved) return 1;
+    if (g_Battle.phase.mode == BATTLE_MODE_RESULT && (!replica_running || replica_ready)) {
+        online.battle_open = 0;
+        online.battle_end = g_Battle.outcome.result & BATTLE_RESULT_VICTORY ? 3 :
+                            g_Battle.outcome.result & BATTLE_RESULT_DEFEAT ? 5 : 4;
+        online.command_phase = BOF3_ONLINE_ROUND_IDLE;
+        online.battle[2] = BATTLE_MODE_RESULT;
+        online.battle[3] = 0;
+        return 1;
+    }
+    if (replica_running) {
+        if (!replica_ready) {
+            if (g_Battle.phase.mode != BATTLE_MODE_COMMANDS) return 1;
+            ApplyBattleCheckpoint(effects);
+            return 0;
+        }
+        if (replica_frame_active) return (replica_frame_flags & ONLINE_FRAME_DISPATCH) != 0;
+        g_Battle.flags &= ~BATTLE_STATE_COMMAND_ARMED;
+        return PrivateRoundDispatch();
+    }
+    if (g_Battle.phase.mode == BATTLE_MODE_ENTRANCE) return 1;
+    online.battle_open = 1;
+    command_start = g_Battle.phase.mode == BATTLE_MODE_COMMANDS &&
+        (g_Battle.phase.step == 0 ||
+         (g_Battle.phase.step == 2 && g_Battle.command_count == 0 && !g_Battle.selection_latch));
+    if (!battle_template_ready) {
+        guest_template = g_Game.members[0];
+        guest_template.chr = before_battle.characters[g_Game.members[0].character_index];
+        guest_effect_template = effects[0];
+        battle_template_ready = 1;
+        battle_revision++;
+    }
+    if (guest_departed && g_Battle.phase.mode == BATTLE_MODE_COMMANDS &&
+        online.command_phase != BOF3_ONLINE_ROUND_RESOLVING) {
+        if (online.command_phase != BOF3_ONLINE_ROUND_IDLE) {
+            RestoreRoundItems();
+            RestoreRoundEquipment();
+        }
+        Battle_ClearMenuPanels();
+        RemoveGuestBattler(effects);
+        ResetOnlineCommandMenu();
+        online.command_phase = BOF3_ONLINE_ROUND_IDLE;
+    }
+    if (command_start && guest_offer) {
+        if (online.battle_waiting != 1) {
+            guest_template.chr = guest_profile;
+            if (g_Battle.dragon_form || !FindGuestFormation(effects) || !PrepareGuestSound()) {
+                guest_offer = 0;
+                guest_admission_rejected = 1;
+            } else {
+                battle_revision++;
+                CaptureBattleCheckpoint();
+            }
+        }
+        if (!guest_admission_rejected) {
+            online.battle_waiting = 1;
+            PublishBattle(1);
+            return 0;
+        }
+    }
+    if (guest_admission_rejected) {
+        online.battle_waiting = 3;
+        PublishBattle(3);
+        return 0;
+    }
+    if (command_start && guest_joined && !guest_spawned) {
+        AddGuestBattler(effects);
+        ResetOnlineCommandMenu();
+    }
+    online.battle_waiting = 0;
+    PublishBattle(0);
+    if (SharedBattle() && g_Battle.phase.mode == BATTLE_MODE_COMMANDS &&
+        online.command_phase != BOF3_ONLINE_ROUND_RESOLVING) {
+        g_Battle.flags &= ~BATTLE_STATE_COMMAND_ARMED;
+        return PrivateRoundDispatch();
+    }
+    if (recording_frame) {
+        recorded_frame.pad = g_PadStates[0].held | ((u32)g_PadStates[0].pressed << 16);
+        recorded_frame.flags |= ONLINE_FRAME_DISPATCH;
+    }
+    return 1;
+}
+
+MOD_HELPER int Online_BattleRewardOwner(void){return !battle_saved || !replica_running;}
+MOD_HELPER int Online_BattleDefeat(void) {
+    return battle_saved && (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT);
+}
+
+MOD_HELPER int Online_BattleSoundSection(int section) {
+    return battle_saved && guest_spawned && g_Game.current == &g_Game.members[1]
+        ? guest_sound_section : section;
+}
+MOD_HELPER int Online_BattleRecordSlot(int battler, int fallback) {
+    return battle_saved && battle_had_guest && battler >= 0 && battler < 2 &&
+        ACTOR_IN_USE(g_Game.members[battler]) ? g_Game.members[battler].character_index : fallback;
+}
+MOD_HELPER int Online_BattleGrowthSlot(int record) {
+    return battle_saved && battle_had_guest && record >= 0 && record < CHAR_INDEX_WHELP
+        && g_SaveData.characters[record].character_id <= CHAR_ID_PECO
+        ? g_CharSlot[g_SaveData.characters[record].character_id] : record;
+}
+
+MOD_HELPER int Online_BattleUsedGuest(void) {
+    return battle_saved && battle_had_guest;
+}
+
+static MOD_HELPER void MergeCombatSave(SaveData* data,int final) {
+    int own=replica_running?1:0;
+    PartyMember* member=&g_Game.members[own];
+    int id=before_battle.party.order[0][0];
+    Character record=g_SaveData.characters[member->character_index];
+    *data=before_battle;
+    record.character_id=id;
+    if(!final) {
+        record.hp=member->chr.hp;record.ap=member->chr.ap;
+        record.status=member->chr.status & (STATUS_KO|STATUS_LOW_HP|STATUS_POISONED|STATUS_CONFUSED);
+        record.willpower=member->chr.willpower;
+        if(record.hp>record.stats.max_hp)record.hp=record.stats.max_hp;
+        if(record.ap>record.stats.max_ap)record.ap=record.stats.max_ap;
+    }
+    data->characters[g_CharSlot[id]]=record;
+    data->play_clock=g_SaveData.play_clock;
+    if(replica_running) {
+        memcpy(data->inventory_ids,guest_item_ids,sizeof(guest_item_ids));
+        memcpy(data->inventory_counts,guest_item_counts,sizeof(guest_item_counts));
+    } else {
+        memcpy(data->inventory_ids,g_SaveData.inventory_ids,sizeof(data->inventory_ids));
+        memcpy(data->inventory_counts,g_SaveData.inventory_counts,sizeof(data->inventory_counts));
+        data->zenny=g_SaveData.zenny;data->total_zenny_earned=g_SaveData.total_zenny_earned;
+        data->battle_count=g_SaveData.battle_count;
+        memcpy(data->encountered_enemies,g_SaveData.encountered_enemies,sizeof(data->encountered_enemies));
+        memcpy(data->identified_enemies,g_SaveData.identified_enemies,sizeof(data->identified_enemies));
+        memcpy(data->learned_abilities,g_SaveData.learned_abilities,sizeof(data->learned_abilities));
+        memcpy(data->ability_stock,g_SaveData.ability_stock,sizeof(data->ability_stock));
+    }
+    if(final && !record.hp){data->characters[g_CharSlot[id]].hp=1;data->characters[g_CharSlot[id]].status&=~STATUS_KO;}
+    data->area_id=g_GameAreaId;data->entry_x=battle_origin.x;data->entry_y=battle_origin.y;data->entry_facing=(u8)battle_origin.facing;
+    if(final && (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT)){
+        data->area_id=AREA_ID_MCNEIL;data->entry_x=TO_COORD_HALF(21);data->entry_y=TO_COORD_HALF(19);data->entry_facing=FACING_DOWN_RIGHT;
+    }
+}
+static MOD_HELPER void PublishBattleSave(int final) {
+    SaveData merged;
+    int shared=SharedBattle()||replica_running;
+    int round=shared?online.command_round:(int)g_Battle.round;
+    if(!battle_saved || (final?final_save_published:last_saved_round==round))return;
+    if(final){final_save_published=1;}else last_saved_round=round;
+    MergeCombatSave(&merged,final);
+    pending_battle_save=merged;
+    EncodeOnlineSave(&merged,final?2:1,round,shared);
+    save_wait_sequence=online.save_sequence;
+    if(getenv("BOF3_M4_SAVE_TRACE"))printf("M4_SAVE_CAPTURE shared=%d guest=%d kind=%d round=%d seq=%d\n",online.save_shared,replica_running,online.save_kind,online.save_round,online.save_sequence);
+}
+
+MOD_HELPER void Online_BattleRestoreSave(void) {
+    if(battle_saved){
+        SaveData merged;
+        int archive=g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK;
+        PublishBattleSave(1);
+        MergeCombatSave(&merged,1);
+        if(g_Battle.outcome.result & BATTLE_RESULT_DEFEAT)defeat_recovery=g_GameAreaId!=AREA_ID_MCNEIL;
+        g_SaveData=merged;
+        if (archive != (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK))
+            LoadOnlineFieldArchive(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK);
+    }
+}
+
+MOD_HELPER void Online_BattleReturn(void) {
+    if (!battle_saved) return;
+    if (battle_had_guest) {
+        Game_SpawnParty(battle_origin.x, battle_origin.y, (u8)battle_origin.facing);
+        /* Game_PlaceParty applies a half-cell approach offset for a moving
+         * member. This is a saved position, not an entrance anchor. */
+        g_Game.members[0].pos.x.fixed = battle_origin.x;
+        g_Game.members[0].pos.y.fixed = battle_origin.y;
+        g_Game.members[0].pos.z.fixed = battle_origin.z;
+        ((Actor*)&g_Game.members[0])->direction = (u8)battle_origin.facing;
+        g_AreaScrollTargetX = battle_origin.x;
+        g_AreaScrollTargetY = battle_origin.y;
+        Area_InitMapRenderer();
+        g_GameCellType = Area_GetZoneType(FIX_INT(battle_origin.x), FIX_INT(battle_origin.y));
+        online.self = battle_origin;
+    }
+    battle_saved = 0;
+    replica_running = replica_ready = replica_abort = replica_pending = replica_outcome = 0;
+    replica_received = online.replay_consumed = online.replay_backlog = online.replay_epoch = 0;
+    guest_offer = guest_joined = guest_departed = guest_spawned = 0;
+    online.command_phase = BOF3_ONLINE_ROUND_IDLE;
+    online.battle_open = online.battle_waiting = 0;
+    online.activity = BOF3_ONLINE_FREE;
+}
+
+static MOD_HELPER void EncodeOnlineSave(SaveData* source,int kind,int round,int shared) {
+    SaveData data=*source;
+    SaveHeader header;
+    const Character* leader;
+    const u8 *bytes;
+    unsigned sum=0,i;
+    int id=data.party.order[PARTY_ORDER_FIELD][0];
+    if(id<0 || id>CHAR_ID_PECO || data.party.order[0][1]!=GAME_NONE || data.party.order[0][2]!=GAME_NONE) return;
+    if(!kind){
+        data.scene_state=g_ScenarioState;memcpy(data.script_vars,g_ScriptVars,sizeof(data.script_vars));memcpy(data.input_masks,g_InputMasks,sizeof(data.input_masks));
+        data.area_id=g_GameAreaId;data.entry_x=online.self.x;data.entry_y=online.self.y;data.entry_facing=(u8)online.self.facing;
+    }
+    leader=&data.characters[g_CharSlot[id]];
+    memcpy(data.summary.name,leader->name,CHARACTER_NAME_LENGTH);
+    memcpy(data.summary.party_order,data.party.order[0],PARTY_SLOT_COUNT);
+    data.summary.level=leader->level;data.summary.exp=leader->exp;
+    data.summary.play_clock=data.play_clock;data.summary.window_style=data.window_style;data.summary.window_clut=data.window_clut;
+    data.summary.event_flag=SYS_TestFlag(data.scene_event_flags,0x92U);
+    data.checksum=0;bytes=(const u8*)&data;for(i=0;i<sizeof(data);i++)sum+=bytes[i];data.checksum=(u16)sum;
+    memset(&header,0,sizeof(header));header.magic[0]='S';header.magic[1]='C';header.type=19;header.block_entry=1;
+    memcpy(header.title,"BOF3 ONLINE",11);
+    header.clut=asset_save_icons[0].clut.data.save_clut;
+    for(i=0;i<3;i++)header.icons[i]=asset_save_icons[i].image.data.save_icon;
+    if(kind || !online.save_sequence || memcmp(online.save_image+sizeof(header),&data,sizeof(data))) {
+        online.save_kind=kind;online.save_round=round;online.save_shared=shared;
+        memcpy(online.save_image,&header,sizeof(header));
+        memcpy(online.save_image+sizeof(header),&data,sizeof(data));
+        online.save_sequence++;
+    }
+}
+
+MOD_HELPER void Online_FieldMutation(void) {
+    /* Called only after native item/equipment/ability/shop transaction has completed.
+     * Persist the field position, never the open menu or an in-progress selection. */
+    if(online.phase==BOF3_ONLINE_READY && !battle_saved && !save_wait_sequence)
+        EncodeOnlineSave(&g_SaveData,0,0,0);
+}
+MOD_HELPER void Online_FieldFrame(void) {
+    const Actor* leader;
+    int moving;
+    if (field_pad_suppressed) {
+        g_PadStates[0].held = field_pad;
+        field_pad_suppressed = 0;
+    }
+    if (g_GameMode != GAME_MODE_FIELD || !Online_InField() || Online_SpawnFailed()) return;
+    leader = (const Actor*)&g_Game.members[0];
+    if (online.phase == BOF3_ONLINE_LOADING) {
+        if (travel_authorized && g_GameRequest == GAME_REQUEST_AREA_CHANGE) return;
+        if (g_GameAreaId != destination ||
+            !OpenCell(FIX_INT(leader->pos.x.fixed), FIX_INT(leader->pos.y.fixed))) {
+            online.phase = BOF3_ONLINE_SPAWN_FAILED;
+            return;
+        }
+        printf("ONLINE spawn slot=%d requested=%d,%d actual=%d,%d,%d\n", inbound.slot, spawn_x, spawn_y,
+               leader->pos.x.fixed, leader->pos.y.fixed, leader->pos.z.fixed);
+        if (setup_character == g_Game.members[0].chr.character_id && !travel_authorized)
+            printf("ONLINE setup character=%d message_speed=%d action_mask=%u\n",
+                   setup_character, g_SaveData.message_speed, g_InputMasks[INPUT_SLOT_ACTION]);
+        online.self.x = leader->pos.x.fixed;
+        online.self.y = leader->pos.y.fixed;
+        online.phase = BOF3_ONLINE_READY;
+        online.area = g_GameAreaId;
+        online.activity = BOF3_ONLINE_FREE;
+        travel_authorized = 0;
+    }
+    if (online.area != g_GameAreaId) {
+        online.area = g_GameAreaId;
+        inbound.peer_id = remote_id = 0;
+        online.prompt = 0;
+    }
+    moving = online.self.x != leader->pos.x.fixed || online.self.y != leader->pos.y.fixed;
+    online.self.x = leader->pos.x.fixed;
+    online.self.y = leader->pos.y.fixed;
+    online.self.z = leader->pos.z.fixed;
+    online.self.facing = leader->direction & FACING_MASK;
+    online.self.motion = moving ? ((g_Game.input & g_InputMasks[FIELD_INPUT_RUN]) ? 2 : 1) : 0;
+    if (!online.prompt && online.activity != BOF3_ONLINE_JOIN_PENDING &&
+        online.activity != BOF3_ONLINE_GUEST) {
+        /* Debug may inspect a busy task, but only free field inspection can
+         * authorize travel. Keep the server-visible states distinct. */
+        online.activity = GAME_SCRIPT_ACTIVE() || leader->header.mode > 1 ||
+            ((g_Game.flags | g_Game.walk_flags) & AREA_WALK_BUSY_ALL)
+            ? BOF3_ONLINE_BUSY : inbound.debug_open ? BOF3_ONLINE_DEBUG : BOF3_ONLINE_FREE;
+    }
+    QueueRemote(leader);
+    if (online.prompt) DrawJoinPrompt();
+    if(online.activity==BOF3_ONLINE_FREE || online.activity==BOF3_ONLINE_DEBUG)if(!save_wait_sequence)EncodeOnlineSave(&g_SaveData,0,0,0);
+    memcpy(online.field_profile, &g_Game.members[0].chr, sizeof(Character));
+    memcpy(online.field_profile + sizeof(Character) / sizeof(int32_t), &g_SaveData.found_genes, sizeof(u32));
+    memcpy(online.field_profile+42,g_SaveData.inventory_ids,sizeof(guest_item_ids));
+    memcpy(online.field_profile+42+sizeof(guest_item_ids)/4,g_SaveData.inventory_counts,sizeof(guest_item_counts));
+}

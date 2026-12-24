@@ -1,4 +1,5 @@
 #include "engine/game/00/game_00.h"
+#include "hooks/online.h"
 
 /* func_801ADDD4 */
 MATCH void Char_ApplyLevelUps(s32 char_id) {
@@ -11,7 +12,7 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
     work      = 0;
     new_level = 1;
     while (new_level < LEVEL_GROWTH_LEVEL_COUNT) {
-        work += g_LevelGrowth[(u8)char_id][new_level].exp;
+        work += g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT((u8)char_id)][new_level].exp;
         if ((s32)g_SaveData.characters[(u8)char_id].exp < work) {
             break;
         }
@@ -27,21 +28,21 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
     }
     level = current_level;
     while (level < new_level) {
-        work = g_LevelGrowth[(u8)char_id][level].hp + g_SaveData.characters[(u8)char_id].level_up_modifiers[0];
+        work = g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT((u8)char_id)][level].hp + g_SaveData.characters[(u8)char_id].level_up_modifiers[0];
         CLAMP_MIN(work, 0);
         value                                          = g_SaveData.characters[(u8)char_id].base.max_hp + work;
         g_SaveData.characters[(u8)char_id].base.max_hp = value;
         if (value >= 1000) {
             g_SaveData.characters[(u8)char_id].base.max_hp = 999;
         }
-        work = g_LevelGrowth[(u8)char_id][level].ap + g_SaveData.characters[(u8)char_id].level_up_modifiers[1];
+        work = g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT((u8)char_id)][level].ap + g_SaveData.characters[(u8)char_id].level_up_modifiers[1];
         CLAMP_MIN(work, 0);
         value                                          = g_SaveData.characters[(u8)char_id].base.max_ap + work;
         g_SaveData.characters[(u8)char_id].base.max_ap = value;
         if (value >= 1000) {
             g_SaveData.characters[(u8)char_id].base.max_ap = 999;
         }
-        work = (g_LevelGrowth[(u8)char_id][level].power_defense >> 4) +
+        work = (g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT((u8)char_id)][level].power_defense >> 4) +
                g_SaveData.characters[(u8)char_id].level_up_modifiers[2];
         CLAMP_MIN(work, 0);
         value                                         = g_SaveData.characters[(u8)char_id].base.power + work;
@@ -49,7 +50,7 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
         if (value >= 1000) {
             g_SaveData.characters[(u8)char_id].base.power = 999;
         }
-        work = (g_LevelGrowth[(u8)char_id][level].power_defense & 0xF) +
+        work = (g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT((u8)char_id)][level].power_defense & 0xF) +
                g_SaveData.characters[(u8)char_id].level_up_modifiers[3];
         CLAMP_MIN(work, 0);
         value                                           = g_SaveData.characters[(u8)char_id].base.defense + work;
@@ -57,7 +58,7 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
         if (value >= 1000) {
             g_SaveData.characters[(u8)char_id].base.defense = 999;
         }
-        work = (g_LevelGrowth[(u8)char_id][level].agility_intelligence >> 4) +
+        work = (g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT((u8)char_id)][level].agility_intelligence >> 4) +
                g_SaveData.characters[(u8)char_id].level_up_modifiers[4];
         CLAMP_MIN(work, 0);
         value                                           = g_SaveData.characters[(u8)char_id].base.agility + work;
@@ -65,7 +66,7 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
         if (value >= 1000) {
             g_SaveData.characters[(u8)char_id].base.agility = 999;
         }
-        temp = g_LevelGrowth[(u8)char_id][level].agility_intelligence & 0xF;
+        temp = g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT((u8)char_id)][level].agility_intelligence & 0xF;
         work = temp + g_SaveData.characters[(u8)char_id].level_up_modifiers[5];
         CLAMP_MIN(work, 0);
         value = g_SaveData.characters[(u8)char_id].base.intelligence + work;
@@ -73,8 +74,8 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
         if (value >= 1000) {
             g_SaveData.characters[(u8)char_id].base.intelligence = 999;
         }
-        Char_AbilityAdd(g_LevelGrowth[(u8)char_id][level].ability, (u8)char_id, 0, 0);
-        Char_AbilityAdd(g_LevelGrowth[(u8)char_id][level].extra_ability, (u8)char_id, 0, 0);
+        Char_AbilityAdd(g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT((u8)char_id)][level].ability, (u8)char_id, 0, 0);
+        Char_AbilityAdd(g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT((u8)char_id)][level].extra_ability, (u8)char_id, 0, 0);
         level++;
     }
 

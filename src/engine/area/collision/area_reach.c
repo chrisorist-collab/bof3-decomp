@@ -1,4 +1,5 @@
 #include "engine/game/00/game_00.h"
+#include "hooks/online.h"
 
 /* func_801C7498 */
 MATCH bool Area_IsWithinReach(s32 from_x, s32 from_y, s32 to_x, s32 to_y, u8 reach, u8 other_reach) {
@@ -51,6 +52,7 @@ MATCH s32 Area_CheckReach(s32 pos_x, s32 pos_y, s32 reach) {
     u16 py;
     u16 fracy;
 
+    PORT(if (HOOK_ONLINE_CUSTOM_REACH(pos_x,pos_y,reach)) return 0;)
     xa    = pos_x + 0x8000;
     off   = ((reach & BYTE_MASK) + 1) << 0xF;
     off   = -off;
@@ -114,6 +116,7 @@ MATCH bool Area_CanStepBetween(s16 x0, s16 y0, s16 x1, s16 y1) {
     u32 class_a;
     u32 cls;
 
+    PORT(if (HOOK_ONLINE_CUSTOM_STEP(x0,y0,x1,y1)) return 0;)
     if (x0 == x1 && y0 == y1) {
         return 1;
     }

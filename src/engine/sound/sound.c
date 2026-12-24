@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "hooks/online.h"
 
 static void SND_SeqInstallFuncs(void);
 
@@ -343,6 +344,9 @@ MATCH void SND_SEPlay(u16 se_id) {
     s32 scaled;
     s32 next;
 
+#ifdef BOF3_GODOT_ONLINE
+    Online_SetupAuditCue(se_id);
+#endif
     g_SndSEBank   = EMI_SE_ID_BANK(se_id);
     g_SndSERecord = EMI_SE_ID_INDEX(se_id);
     g_SndSEReaders[EMI_SE_ID_BANK(se_id)]();

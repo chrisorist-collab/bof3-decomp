@@ -1,6 +1,7 @@
 /* The boot: the main loop, the hardware and display init, the threads and the exception screen. */
 #include "engine/slus/slus.h"
 #include "hooks/runtime.h"
+#include "hooks/online.h"
 #include "slus/exports.h"
 
 #define EXCEPTION_REG_COUNT         40
@@ -45,6 +46,9 @@ static void SYS_CaptureDrawTime(void);
 /* func_8014AAC8 */
 MATCH void SYS_Main(void) {
     GfxFrame* work;
+#ifdef BOF3_GODOT_ONLINE
+    int present;
+#endif
 
     __main();
     g_SysHardwareInitialized = 0;
@@ -57,22 +61,40 @@ MATCH void SYS_Main(void) {
         HOOK_RESUME_SITE(HOOK_RESUME_MAIN_LOOP);
         VSync(2);
         rand();
+#ifdef BOF3_GODOT_ONLINE
+        /* The game thread can be waiting for an authoritative replay frame
+         * or local EMI. Its ordering table is then empty; submitting it would
+         * clear the back buffer and expose black on the following swap.
+         * Hold the last complete display and reuse the same build buffer. */
+        present = !HOOK_ONLINE_HOLD_PRESENTATION();
+        if (present) {
+#endif
         PutDispEnv(&g_GfxCurrentBuffer->disp);
         PutDrawEnv(&g_GfxCurrentBuffer->draw);
+#ifdef BOF3_GODOT_ONLINE
+        }
+#endif
         GFX_PaletteUpload();
         GFX_UpdateTransferQueue();
+#ifdef BOF3_GODOT_ONLINE
+        if (present)
+#endif
         DrawOTag(g_GfxCurrentBuffer->ot + 7);
         SYS_UpdateKeyState();
         SND_VoiceUpdateStatus();
 
+#ifdef BOF3_GODOT_ONLINE
+        if (present)
+#endif
         g_GfxBufferIndex ^= 1;
         work               = &g_GfxBuffers[g_GfxBufferIndex];
         g_GfxCurrentBuffer = work;
         ClearOTagR(work->ot, GFX_LAYER_COUNT);
         SYS_PrepareFrame();
 
-        if ((g_PadStates[0].held & (PADselect | PADstart)) == (PADselect | PADstart)) {
-            if (g_SysResetHoldFrames == 60) {
+        if (SEAM_EXPR((g_PadStates[0].held & (PADselect | PADstart)) == (PADselect | PADstart),
+                      HOOK_ONLINE_RESET() || (g_PadStates[0].held & (PADselect | PADstart)) == (PADselect | PADstart))) {
+            if (SEAM_EXPR(g_SysResetHoldFrames == 60, HOOK_ONLINE_RESET() || g_SysResetHoldFrames == 60)) {
                 if (EMI_IsReady() != 0) {
                     g_SysResetHoldFrames = 0;
                     SND_Exit();

@@ -1,5 +1,6 @@
 /* The item screen of the start menu: the category rows, the sort and the description panel. */
 #include "start_08.h"
+#include "hooks/online.h"
 
 static void Menu_UpdateStartSortStep(s32 step_index);
 
@@ -265,6 +266,7 @@ MATCH void Menu_ItemsChooseItem(void) {
                             if (TIMER_EXPIRED(*pair)) {
                                 *row = 0;
                             }
+                            HOOK_ONLINE_FIELD_MUTATION();
                         } else {
                             goto fail;
                         }
@@ -643,9 +645,9 @@ MATCH void Menu_ItemsChooseTarget(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             *counts -= 1;
             if (*counts != 0) {
-                return;
+                HOOK_ONLINE_FIELD_MUTATION();return;
             }
-            *items = 0;
+            *items = 0;HOOK_ONLINE_FIELD_MUTATION();
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
             return;
@@ -1289,7 +1291,7 @@ MATCH void Menu_EquipChooseSlot(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             Item_Add(group_index, *choice, 1, 0);
             *choice = 0;
-            Char_RebuildStats(record);
+            Char_RebuildStats(record);HOOK_ONLINE_FIELD_MUTATION();
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
         }
@@ -1721,7 +1723,7 @@ MATCH static void Menu_EquipApplyPreview(void) {
         }
         i++;
     } while ((u8)i < 6);
-    Char_RebuildStats(record);
+    Char_RebuildStats(record);HOOK_ONLINE_FIELD_MUTATION();
 }
 
 /* func_801D6FBC */

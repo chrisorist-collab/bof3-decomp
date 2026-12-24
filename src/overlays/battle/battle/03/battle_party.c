@@ -1,6 +1,7 @@
 /* The party member actors: their modes and their actions. */
 #include "battle_03.h"
 #include "game/gene.h"
+#include "hooks/online.h"
 
 enum {
     DRAGON_SPRITE_BASE = 12
@@ -268,7 +269,9 @@ MATCH void Battle_PartyRunIdle(void) {
     if ((g_Battle.phase.mode == BATTLE_MODE_COMMANDS) && (g_Battle.phase.step >= 2U)) {
         PartyMember* work;
 
-        if (g_Game.current->chr.character_id != g_Game.members[g_Battle.member_index].chr.character_id) {
+        if (SEAM_EXPR(g_Game.current->chr.character_id != g_Game.members[g_Battle.member_index].chr.character_id,
+                      HOOK_ONLINE_ACTIVE() ? g_Game.current->slot != g_Battle.member_index :
+                      g_Game.current->chr.character_id != g_Game.members[g_Battle.member_index].chr.character_id)) {
             offset           = -0x1E;
             work             = SELF(PartyMember);
             work->tint.rgb.b = offset;
@@ -414,6 +417,7 @@ MATCH void Battle_PartyPlayStrikeSEAfterAnim(void) {
     count           = work->arg.count - 1;
     work->arg.count = count;
     if (count == 0) {
+        PORT(HOOK_ONLINE_BATTLE_SEED_EVENT(ONLINE_BATTLE_RANDOM_CRITICAL);)
         if ((Battle_RollDeathTouch() & BYTE_MASK) == 0) {
             chance = g_Game.current->chr.stats.critical_chance;
             if ((RANDOM_PERCENT()) < chance) {
@@ -1368,6 +1372,7 @@ MATCH void Battle_PartyPlayStrikeSE(void) {
     count           = work->arg.count - 1;
     work->arg.count = count;
     if (count == 0) {
+        PORT(HOOK_ONLINE_BATTLE_SEED_EVENT(ONLINE_BATTLE_RANDOM_CRITICAL);)
         if ((Battle_RollDeathTouch() & BYTE_MASK) == 0) {
             chance = g_Game.current->chr.stats.critical_chance;
             if ((RANDOM_PERCENT()) < chance) {

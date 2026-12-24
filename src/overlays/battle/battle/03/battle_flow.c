@@ -1,5 +1,6 @@
 /* The battle loop: the mode and step dispatch, the reset, the opening panels and the intro. */
 #include "battle_03.h"
+#include "hooks/online.h"
 
 static void Battle_DispatchMode(void);
 
@@ -13,10 +14,11 @@ static void Battle_Reset(void);
 MATCH void Battle_Update(void) {
     s32 status = g_Battle.flags;
 
-    if (!(status & BATTLE_STATE_WINDOW_BUSY) &&
+    PORT(if (!HOOK_ONLINE_BATTLE_PAD_BEGIN(g_BattleEffects)) return;)
+    if (HOOK_ONLINE_BATTLE_CAN_DISPATCH(!(status & BATTLE_STATE_WINDOW_BUSY) &&
         ((g_UIPanelTasks[0].active == 0) || (g_Battle.phase.mode == BATTLE_MODE_RESULT)) &&
-        ((g_Battle.outcome.event_flags & 0x2) == 0 || (g_Battle.phase.mode == BATTLE_MODE_RESULT))) {
-        Battle_DispatchMode();
+        ((g_Battle.outcome.event_flags & 0x2) == 0 || (g_Battle.phase.mode == BATTLE_MODE_RESULT)))) {
+        if (HOOK_ONLINE_BATTLE_DISPATCH(g_BattleEffects)) Battle_DispatchMode();
     }
     Battle_UpdateParty();
     Battle_UpdateEnemies();
@@ -36,6 +38,7 @@ MATCH void Battle_Update(void) {
     Actor_PaletteFadesApply();
     UI_PanelUpdateTasks();
     Area_SceneDraw();
+    HOOK_ONLINE_BATTLE_PAD_END();
 }
 
 /* func_801D112C */

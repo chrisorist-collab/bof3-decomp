@@ -1,0 +1,72 @@
+BOF3 Godot Host for Windows x64
+===============================
+
+1. Extract the entire ZIP to a folder you can write to.
+2. Run Play BOF3.bat or runtime/BOF3-Online-Playtest.exe. Keep the DLLs and bin folder in their packaged locations.
+3. Choose Open Disc Image for your original US disc's CUE or raw MODE2/2352 BIN.
+   Keep the CUE with its track files. Choose Open Extracted Folder if you have
+   already extracted the disc. Select the folder containing SYSTEM.CNF and
+   SLUS_004.22.
+
+The supported disc is Breath of Fire III (US PlayStation, SLUS-00422).
+Supply your own disc data. This package includes the Windows application and
+its runtime components. Godot and Visual Studio installations are unnecessary.
+
+Keyboard
+--------
+Arrow keys move. Enter is Start and Backspace is Select.
+Z / X / A / S map to Cross / Circle / Square / Triangle.
+Q / W map to L1 / R1. 1 / 2 map to L2 / R2. 3 / 4 map to L3 / R3.
+Escape returns to disc selection. Use the window's Close button to exit.
+
+Memory cards
+------------
+Classic reads and writes card1.mcr and card2.mcr under
+%APPDATA%\bof3-port\saves by default. Existing cards in that location are
+shared with standalone Classic. To use another directory, set BOF3_SAVE_DIR
+in the shell before launching.
+
+The licenses folder contains the component notices.
+
+
+ONLINE current build (protocol 22)
+--------------------------------
+Use the current matching build for the server and both clients. Existing Milestone 4
+accounts use the same save format. Start the local server from the export
+folder in PowerShell.
+
+    Start ONLINE Server.bat
+
+Run Play BOF3.bat with your own disc data. Choose ONLINE, then Recent, Log In or
+Create Account to open its native popup. Use arrows/controller and Enter/Confirm;
+Cancel (S / controller Triangle) or Escape closes the popup before returning to the title. In credential fields, S remains printable; use Escape or controller Cancel to go back.
+Usernames require at least 3 characters and passwords at least 6. No email.
+For a new account select a character, name and Config. Returning accounts load
+their server save at the last confirmed safe position, without local card
+selection. The last two accounts can be selected from the login menu.
+Passwords stay masked. Use Tab/Enter/Escape/Backspace or native controller input.
+
+The local server listens on 127.0.0.1:7000 only by default. If needed, set
+BOF3_ONLINE_PORT consistently in the server and client shells. Server account
+records, MCR cards, backups and TLS key/certificate are under
+%APPDATA%\Godot\app_userdata\BOF3 Native Host\online-server by default.
+BOF3_ONLINE_ACCOUNT_DIR can override this directory. Back up the entire
+directory with the server stopped. Keep server.key and credential records
+private. The local clients trust the server certificate from that directory.
+Online cards are separate from the existing Classic cards; no offline import.
+
+EXP follows native rewards, while zenny and item drops belong only to the
+battle starter. Each account retains its own HP/AP, inventory and equipment.
+Exit normally and wait for the save confirmation. If saving fails, Enter
+retries immediately; automatic retries also continue. A crash can lose only
+changes not yet confirmed by the server.
+
+Development F1 travel requires BOF3_ONLINE_PLAYTEST=1 on the server and
+clients. Default exported server denies it. The protocol 19 predecessor was
+accepted locally for Milestone 4. See the Milestone 4 closeout for deferred
+coverage.
+
+Standalone map editor: BOF3-Area-Editor-Preview.exe. Choose the user-owned disc.
+AREA000/009/023 support current terrain/actor replacement and private ONLINE playtest.
+Use Native View for actual game cameras. No custom maps in offline gameplay.
+Blank map creation, cross-area art and editable exits remain under development.

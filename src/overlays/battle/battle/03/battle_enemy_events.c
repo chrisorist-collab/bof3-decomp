@@ -1,5 +1,6 @@
 /* The enemy sounds, drops, defeat, critical hits and the desert defeat. */
 #include "battle_03.h"
+#include "hooks/online.h"
 #include "platform/seams.h"
 
 /* func_801E52F0 */
@@ -87,7 +88,8 @@ MATCH void Battle_ResetEnemyTurn(void) {
 
 /* func_801E5704 */
 MATCH void Battle_TriggerCritical(void) {
-    if ((g_BattleCurrentEnemy->event_flags & ENEMY_EVENT_CRITICAL) && RANDOM_MASK(1)) {
+    if ((g_BattleCurrentEnemy->event_flags & ENEMY_EVENT_CRITICAL) &&
+        SEAM_EXPR(RANDOM_MASK(1), (HOOK_ONLINE_BATTLE_SEED_EVENT(ONLINE_BATTLE_RANDOM_CRITICAL), RANDOM_MASK(1)))) {
         g_Battle.flags |= BATTLE_STATE_CRITICAL;
         Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 2u);
     }

@@ -1,5 +1,6 @@
 /* The spell effects: the casts, the fixed damage and heal effects. */
 #include "battle_15.h"
+#include "hooks/online.h"
 #include "platform/seams.h"
 
 /* func_8009EA30 */
@@ -129,7 +130,7 @@ MATCH void Battle_CastCharge(void) {
     slot       = g_Battle.active_battler;
     *flags     = flag_value | BATTLE_STATE_DAMAGE_APPLIED;
     if (slot < 3u) {
-        action = g_SaveData.characters[g_CharSlot[g_Game.members[slot].chr.character_id]].base.power;
+        action = g_SaveData.characters[HOOK_ONLINE_RECORD_SLOT(slot, g_CharSlot[g_Game.members[slot].chr.character_id])].base.power;
     } else {
         enemy_slot = slot - 3;
         action     = g_BattleEnemyBattlers[enemy_slot].base.power;
@@ -264,7 +265,7 @@ MATCH void Battle_CastFlyingKick(void) {
     slot       = g_Battle.active_battler;
     *flags     = flag_value | BATTLE_STATE_DAMAGE_APPLIED;
     if (slot < 3u) {
-        action = g_SaveData.characters[g_CharSlot[g_Game.members[slot].chr.character_id]].base.power;
+        action = g_SaveData.characters[HOOK_ONLINE_RECORD_SLOT(slot, g_CharSlot[g_Game.members[slot].chr.character_id])].base.power;
     } else {
         enemy_slot = slot - 3;
         action     = g_BattleEnemyBattlers[enemy_slot].base.power;

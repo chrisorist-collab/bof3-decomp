@@ -1,5 +1,6 @@
 /* The encounter zone lookup and the roll that decides a battle. */
 #include "engine/game/00/game_00.h"
+#include "hooks/online.h"
 
 #define ENCOUNTER_THRESHOLD_PAD_BYTES 16
 
@@ -128,6 +129,7 @@ MATCH s32 Area_EncounterCanStart(void) {
     s32    x;
     s32    dy;
 
+    PORT(if (HOOK_ONLINE_ENCOUNTERS_BLOCKED()) return 0;)
     if (g_Game.flags & 0x20) {
         g_EncounterStepThreshold = 0;
     }

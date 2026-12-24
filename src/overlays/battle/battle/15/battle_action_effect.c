@@ -1,5 +1,6 @@
 /* The effect steps that follow the effect dispatch. */
 #include "battle_15.h"
+#include "hooks/online.h"
 
 #define BATTLE_DAMAGE_DELAY_TICKS 60
 
@@ -47,6 +48,9 @@ MATCH void Battle_CommandGridIconEnd(void) {
 /* func_800ADFBC */
 MATCH void Battle_RunActionEffect(void) {
     if (g_Battle.flags & BATTLE_STATE_AP_PAID) {
+#ifdef BOF3_GODOT_ONLINE
+        Online_BattleTrace("effect", SELF(PartyMember)->slot, SELF(PartyMember)->header.mode, SELF(PartyMember)->header.step);
+#endif
         g_BattleSelections[SELF(PartyMember)->slot].callback();
     }
 }

@@ -1,6 +1,7 @@
 /* The ability and target selection of the command phase. */
 #include "battle_03.h"
 #include "platform/seams.h"
+#include "hooks/online.h"
 
 static u8 Battle_PickTarget(void);
 
@@ -58,6 +59,7 @@ MATCH void Battle_SelectAbility(void) {
                 Char_AbilityGetCost(ENEMY_COMBATANT(g_Battle.active_battler).slot, action & BYTE_MASK, 1);
         }
     } else {
+        HOOK_ONLINE_BATTLE_GENES(g_Battle.active_battler);
         g_Battle.ap_cost = g_BattleGeneAPCost[0];
     }
     if (ap < g_Battle.ap_cost) {

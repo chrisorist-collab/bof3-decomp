@@ -1,5 +1,6 @@
 /* The damage numbers and their rolling digits. */
 #include "battle_03.h"
+#include "hooks/online.h"
 
 static void Battle_DrawRollingDigits(u8 palette);
 
@@ -60,10 +61,10 @@ MATCH void Battle_StartDamageNumber(void) {
     slot   = g_BattleActiveEffect;
     source = slot->target.party;
     if (source->slot < BATTLE_PARTY_CHARACTERS_COUNT) {
-        x_offset               = g_BattlePanelOffsets[source->script_section.value][source->facing].x;
+        x_offset               = g_BattlePanelOffsets[SEAM_EXPR(source->script_section.value, HOOK_ONLINE_BATTLE_USED_GUEST() ? source->chr.character_id : source->script_section.value)][source->facing].x;
         COORD_INT(slot->pos.x) = source->screen_x.value + (s8)x_offset;
         source                 = slot->target.party;
-        offset                 = g_BattlePanelOffsets[source->script_section.value][source->facing].y;
+        offset                 = g_BattlePanelOffsets[SEAM_EXPR(source->script_section.value, HOOK_ONLINE_BATTLE_USED_GUEST() ? source->chr.character_id : source->script_section.value)][source->facing].y;
     } else {
         type                   = source->slot - BATTLE_PARTY_CHARACTERS_COUNT;
         x_offset               = g_BattleEnemyBattlers[type].panel_offset_x;
