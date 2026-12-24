@@ -1,5 +1,6 @@
 /* The turn setup: the turn order, the messages of a turn and the commit of a command. */
 #include "battle_03.h"
+#include "hooks/online.h"
 
 /* func_801D2740 */
 MATCH void Battle_UpdateTurnSetup(void) {
@@ -127,6 +128,7 @@ MATCH void Battle_TurnNextPick(void) {
         }
         id = g_Battle.turn_order[g_Battle.turn_cursor];
 
+        PORT(HOOK_ONLINE_BATTLE_SEED_EVENT(ONLINE_BATTLE_RANDOM_ACTION);)
         if (id < 3) {
             Battle_CommitCommand(id);
         } else {

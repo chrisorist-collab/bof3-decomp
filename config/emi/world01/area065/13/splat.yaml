@@ -16,7 +16,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, c, area065_13]
-      - [0x14FC, c, area_flock]
       - [0x21B4, .data, area065_13]
-      - [0x2720, .data, area_flock]
   - [0x2756]

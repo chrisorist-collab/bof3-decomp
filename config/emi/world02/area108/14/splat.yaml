@@ -17,6 +17,4 @@ segments:
       - [0x4, .rodata, area108_14]
       - [0x44, c, area108_14]
       - [0x2AE8, .data, area108_14]
-      - [0x2B18, .data, overlay_data]
-      - [0x37C4, .data, area_sub_step_handlers]
   - [0x37F0]

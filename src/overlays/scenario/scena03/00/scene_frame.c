@@ -140,7 +140,7 @@ enum {
 };
 
 /* Five retail pointers occupy three velocity words and two arguments. Wider hosts store slot IDs. */
-PORT_HELPER static inline s32* Scene_BurstSlot(Actor* actor, u8 index) {
+SEAM_HELPER static inline s32* Scene_BurstSlot(Actor* actor, u8 index) {
     s32* slots[SCENE_BURST_COUNT] = {&actor->vel.x, &actor->vel.y, &actor->vel.z, &actor->args[0], &actor->args[1]};
 
     return slots[index];
@@ -192,7 +192,7 @@ MATCH void Scene_BurstWait(void) {
 
         PORT(s32 slot = sizeof(void*) == 4 ? 0 : *Scene_BurstSlot(SELF(Actor), i);)
         PORT(if (slot == GAME_NONE) continue;)
-        eff = PORT_EXPR(effects[i], sizeof(void*) == 4 ? effects[i] : &g_SpawnedActors[slot]);
+        eff = SEAM_EXPR(effects[i], sizeof(void*) == 4 ? effects[i] : &g_SpawnedActors[slot]);
 
         if (eff->area_slot == 0) {
             return;
@@ -929,3 +929,6 @@ MATCH void Scene_RunCastlePrison(void) {
             break;
     }
 }
+
+/* The 4-byte zero the retail row places after the jump tables. */
+const u8 D_801F6CF0[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};

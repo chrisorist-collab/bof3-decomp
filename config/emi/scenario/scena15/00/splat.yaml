@@ -15,11 +15,8 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, .rodata, scene_frame]
-      - [0x158, .rodata, scene_modes_fill]
       - [0x15C, .rodata, character_swap]
-      - [0x1C0, .rodata, character_swap_fill]
       - [0x1C4, .rodata, teepo_myria_fights]
-      - [0x258, .rodata, teepo_myria_fights_fill]
       - [0x25C, .rodata, scenario_triggers]
       - [0x338, c, scene_frame]
       - [0x4B88, c, character_swap]

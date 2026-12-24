@@ -9,9 +9,6 @@ segments:
     subsegments:
       - [0x0, .rodata, overlay_header]
       - [0x4, c, area033_13]
-      - [0x394, c, area_scene_init_actor]
-      - [0x420, c, area_screen]
-      - [0x13F8, c, area_flock]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code
@@ -22,8 +19,6 @@ segments:
     subsegments:
       - [0x20B0, .data, payload]
       - [0x20C8, .data, overlay_data_1]
-      - [0x2364, .data, area033_13_handlers]
-      - [0x241C, .data, overlay_data_2]
   - name: tail
     type: code
     start: 0x243C

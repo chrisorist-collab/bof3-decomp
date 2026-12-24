@@ -31,21 +31,21 @@ MATCH s8 Scene_RunReturnPointHook(s32 handler_x, s32 handler_y) {
     type = LOHU(g_GameAreaId);
     switch (type) {
         case AREA_ID_MOMO_TOWER_FIRST_FLOOR:
-            return func_801F3400();
+            return func_801F3400(handler_x, handler_y);
         case AREA_ID_MOMO_TOWER_TOP:
-            return func_801F4C28();
+            return func_801F4C28(handler_x, handler_y);
         case AREA_ID_RELAY_POINT_A_PLATFORM:
-            return func_801F4140();
+            return func_801F4140(handler_x, handler_y);
         case AREA_ID_CAER_XHAN_LIFT_AREA:
-            return func_801F4108();
+            return func_801F4108(handler_x, handler_y);
         case AREA_ID_MYRIA_STATION_WORKERS:
-            return func_801F48B4();
+            return func_801F48B4(handler_x, handler_y);
         case AREA_ID_MYRIA_STATION_HEAL:
             return func_801F3A28();
         case AREA_ID_MYRIA_STATION_PLANT_ROOM:
             return func_801F3EBC();
         case AREA_ID_MYRIA_STATION_AFTER_SAMPLES:
-            return func_801F4DF8();
+            return func_801F4DF8(handler_x, handler_y);
         default:
             return 0;
     }

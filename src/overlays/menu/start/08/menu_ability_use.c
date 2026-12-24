@@ -1,5 +1,6 @@
 /* The usable abilities: healing and curing, and the ability use dispatch. */
 #include "start_08.h"
+#include "hooks/online.h"
 
 /* func_801E7934 */
 MATCH s32 Menu_Ability_RestoreHPByInt20(s32 character_index, s32 target_index, s32 record_index) {
@@ -188,6 +189,7 @@ MATCH s32 Menu_Ability_Use(s32 character_index, s32 target_index, s32 ability_id
         g_MenuAbilityUseHandlers[cost & BYTE_MASK](character, target_index & BYTE_MASK, use_battle_record & BYTE_MASK);
     if ((ability & BYTE_MASK) == 1 || (ability & BYTE_MASK) == 5) {
         record->ap -= Char_AbilityGetCost(character, ability_id & BYTE_MASK, 0) & BYTE_MASK;
+        if(!use_battle_record)HOOK_ONLINE_FIELD_MUTATION();
     }
 
     return ability & BYTE_MASK;

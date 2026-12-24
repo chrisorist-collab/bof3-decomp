@@ -1,5 +1,6 @@
 /* The enemy sounds, drops, defeat, critical hits and the desert defeat. */
 #include "battle_03.h"
+#include "hooks/online.h"
 #include "platform/seams.h"
 
 /* func_801E52F0 */
@@ -18,7 +19,7 @@ MATCH static void Battle_RollEnemyDrops(void) {
     u8          i;
     u8          j;
 
-    Psx_ClampU8(&g_Battle.outcome.drop_count, BATTLE_DROP_COUNT_MAX);
+    Seam_ClampU8(&g_Battle.outcome.drop_count, BATTLE_DROP_COUNT_MAX);
     for (i = 0; i < ARRAY_COUNT(g_BattleCurrentEnemy->drops); i++) {
         if (!g_BattleCurrentEnemy->drops[i].item || !g_BattleCurrentEnemy->drops[i].rate) {
             continue;
@@ -26,7 +27,7 @@ MATCH static void Battle_RollEnemyDrops(void) {
         if (chances.chance[g_BattleCurrentEnemy->drops[i].rate] < RANDOM_MASK(BYTE_MASK)) {
             continue;
         }
-        Psx_ClampU8(&g_Battle.outcome.drop_count, BATTLE_DROP_COUNT_MAX);
+        Seam_ClampU8(&g_Battle.outcome.drop_count, BATTLE_DROP_COUNT_MAX);
         for (j = 0; j < g_Battle.outcome.drop_count; j++) {
             if (g_Battle.outcome.drops.items[j] == g_BattleCurrentEnemy->drops[i].item) {
                 g_Battle.outcome.drops.item_counts[j]++;
@@ -87,7 +88,8 @@ MATCH void Battle_ResetEnemyTurn(void) {
 
 /* func_801E5704 */
 MATCH void Battle_TriggerCritical(void) {
-    if ((g_BattleCurrentEnemy->event_flags & ENEMY_EVENT_CRITICAL) && RANDOM_MASK(1)) {
+    if ((g_BattleCurrentEnemy->event_flags & ENEMY_EVENT_CRITICAL) &&
+        SEAM_EXPR(RANDOM_MASK(1), (HOOK_ONLINE_BATTLE_SEED_EVENT(ONLINE_BATTLE_RANDOM_CRITICAL), RANDOM_MASK(1)))) {
         g_Battle.flags |= BATTLE_STATE_CRITICAL;
         Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 2u);
     }

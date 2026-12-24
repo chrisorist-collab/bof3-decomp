@@ -17,5 +17,4 @@ segments:
       - [0x18, .rodata, chlorine]
       - [0x28, c, chlorine]
       - [0xC9C, .data, chlorine]
-      - [0xCB0, .data, overlay_data]
   - [0xCD4]

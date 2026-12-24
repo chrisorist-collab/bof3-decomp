@@ -6362,7 +6362,7 @@ MATCH void Fishing_FishFight(void) {
     span   = g_FishingRodRow->reel_cursor_size * 4;
     lower  = center - span - 0xC;
     upper  = center + span + 0xC;
-    odds   = PORT_EXPR(&g_FishingPullPatterns[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)],
+    odds   = SEAM_EXPR(&g_FishingPullPatterns[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)],
                        Fishing_GetPullOdds(SELF(FishingState)->cue_index));
     if (SELF(FishingState)->y_38.pos_y <= 0x8000) {
         g_SpawnedActors[5].selection   = -7;

@@ -15,7 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x1C, c, last_resort]
-      - [0x338, c, effect_brighten_palette]
-      - [0x1CB0, .data, effect_brighten_palette]
-      - [0x1CB8, .data, effect_brighten_palette]
+      - [0x1CB0, .data, last_resort]
   - [0x1CD4]

@@ -1,5 +1,8 @@
 #include "engine/game/00/game_00.h"
 
+/* D_80195FBC */
+char g_GameRewardZennyFormat[GAME_REWARD_ZENNY_FORMAT_SIZE] = "%d";
+
 /* func_801BC4D0 */
 MATCH s32 Party_CheckWalkStep(void) {
     u8  saved;

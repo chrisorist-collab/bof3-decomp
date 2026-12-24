@@ -160,3 +160,6 @@ MATCH void Scene_RunPlantCamp(void) {
             break;
     }
 }
+
+/* The 4-byte zero the retail row places after the jump tables. */
+const u8 D_801F7068[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};

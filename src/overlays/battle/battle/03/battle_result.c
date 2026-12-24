@@ -1,5 +1,6 @@
 /* The battle result: the end overlay load and the reload of party sprites, audio and text. */
 #include "battle_03.h"
+#include "hooks/online.h"
 
 /* func_801D6774 */
 MATCH void Battle_UpdateResult(void) {
@@ -112,6 +113,7 @@ MATCH void Battle_LoadEndOverlay(void) {
         }
     }
     g_BattleChooseEndingHook();
+    PORT(if (HOOK_ONLINE_BATTLE_DEFEAT()) g_Battle.phase.step = 3u;)
     SND_SetBankLayout(0u);
     step = &g_Battle.phase.step;
     if (*step == 1u) {

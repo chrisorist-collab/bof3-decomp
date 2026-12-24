@@ -9,5 +9,5 @@ segments:
     subsegments:
       - [0x0, .rodata, sce15ef0_00]
       - [0x4, c, sce15ef0_00]
-      - [0x1388, .data, overlay_data]
+      - [0x1388, .data, sce15ef0_00]
   - [0x13B8]

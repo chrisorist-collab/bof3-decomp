@@ -1806,7 +1806,7 @@ _patch_pad = { addr = 0x8017F3E4, type = "func", size = 0x68, source = "PsyQ LIB
 g_SlusBuildStamp = { addr = 0x8017F44C, type = "char", size = 0x24, source = "Build date and CAPCOM tag in SLUS_004.22." }
 g_ExceptionNames = { addr = 0x8017F470, size = 0x94, alias = true, source = "The 37 register name pointers of the executable's exception strings, read by SYS_ShowException." }
 g_ExceptionTitle = { addr = 0x8017F504, size = 0x4, source = "The EXCEPTION text pointer SYS_ShowException draws as its header." }
-g_ExceptionCauseNames = { addr = 0x8017F508, size = 0x34, source = "The 13 exception cause string pointers in actor_owner_run_data.c." }
+g_ExceptionCauseNames = { addr = 0x8017F508, size = 0x34, source = "The 13 exception cause string pointers in actor_owner_run.c." }
 g_SpriteSizes = { addr = 0x8017F53C, type = "Size2U8", size = 0x20, source = "Sprite cell sizes by shape." }
 g_SpriteCellRotations = { addr = 0x8017F55C, type = "s8", size = 0x10, source = "Sprite cell rotations by shape." }
 s_DefaultInputMasks = { addr = 0x8017F56C, type = "u16", size = 0x14, source = "The ten default button masks SYS_StartFrontend copies into the first nine g_InputMasks slots on entry to the frontend." }

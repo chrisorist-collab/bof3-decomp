@@ -9,10 +9,6 @@ segments:
     subsegments:
       - [0x0, .data, overlay_header]
       - [0x14, c, area104_14]
-      - [0x524, c, area_scene_init_actor]
-      - [0x5B0, c, area_screen]
-      - [0x1588, c, area_draw_hud_banner]
-      - [0x1638, c, area_tidal_caves]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code

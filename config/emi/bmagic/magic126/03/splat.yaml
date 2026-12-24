@@ -16,5 +16,4 @@ segments:
     subsegments:
       - [0x4, c, shadow_breath]
       - [0x265C, .data, shadow_breath]
-      - [0x26BC, .data, overlay_data]
   - [0x36C0]

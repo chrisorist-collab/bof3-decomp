@@ -11,14 +11,14 @@ MAKEFLAGS += --no-builtin-rules
 export PATH := $(CURDIR)/.venv/bin:$(PATH)
 
 BLD ?= build/cmake
-JOBS ?= $(shell nproc 2>/dev/null || echo 4)
+JOBS ?= $(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
 SETUP_ARGS ?= --dev
 FUNC ?=
 CMAKE := cmake
 CTEST := ctest
 COMPILE = $(CMAKE) --build $(BLD) -j $(JOBS)
 
-.PHONY: help setup sync doctor build check gate test format clean distclean \
+.PHONY: help setup sync doctor build check check-fast gate test format lint clean distclean \
   archives disc verify-disc checksums report match native need-cmake need-payloads need-disc
 
 help: ## List the targets (default).
@@ -86,12 +86,23 @@ test: need-cmake $(BLD)/build.ninja ## Run the tool tests (pytest, from setup --
 format: ## Format C, Python, TOML and Markdown; CHECK=1 only verifies.
 	tools/format.sh $(if $(filter 1,$(CHECK)),--check)
 
-gate: need-cmake $(BLD)/build.ninja ## The full gate: every check a push needs (commit first).
+lint: ## Verify formatting, include layers, seam hygiene, and branch hygiene.
+	tools/format.sh --check
+	python3 tools/checks/include_layers.py
+	python3 tools/checks/port_seams.py
+	python3 tools/checks/branch_hygiene.py
+
+check-fast: need-cmake $(BLD)/build.ninja ## Run fast disc-free checks (lint, pytest, native-smoke).
+	$(MAKE) lint
+	$(MAKE) test
+	$(COMPILE) --target native-smoke
+
+gate: need-cmake $(BLD)/build.ninja ## Run the full pre-push gate via tools/pre_push.sh (commit first).
 	$(COMPILE) --target pre-push
 
-clean: ## Remove built objects, images, the report and scratch; keep the disc, venv and CMake setup.
+clean: ## Remove built objects, images, the report and scratch; keep the disc, venv, CMake setup and split cache.
 	if [ -f $(BLD)/build.ninja ]; then $(CMAKE) --build $(BLD) --target clean >/dev/null; fi
-	rm -rf work build/report.json build/pre-push $(BLD)/build.ninja build/split-cache.json
+	rm -rf work build/report.json build/pre-push $(BLD)/build.ninja
 
 distclean: clean ## Also remove the CMake folder and .venv; keep the disc and toolchains.
 	rm -rf $(BLD) .venv

@@ -84,5 +84,4 @@ segments:
       - [0x179F8, c, battle_selection_effects]
       - [0x1855C, c, battle_range]
       - [0x19858, c, battle_menu_draw]
-      - [0x1DBB8, .data, battle_command_text]
   - [0x208C4]

@@ -17,5 +17,4 @@ segments:
       - [0x4, .rodata, snap]
       - [0x14, c, snap]
       - [0x17BC, .data, snap]
-      - [0x17DC, .data, snap_spark_handlers]
   - [0x35E4]

@@ -135,3 +135,6 @@ MATCH static void Scene_SetupShalySeed(s32 slot) {
     SELF(Actor)->header.mode = 3;
     SELF(Actor)->header.step = 1;
 }
+
+/* The 4-byte zero the retail row places after the jump tables. */
+const u8 D_801F6E70[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};

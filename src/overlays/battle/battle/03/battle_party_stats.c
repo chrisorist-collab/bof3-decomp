@@ -1,5 +1,6 @@
 /* The party member records of a battle: experience, slots, stats kept for the end. */
 #include "battle_03.h"
+#include "hooks/online.h"
 
 static u8 Battle_IsExpRecipient(u8 battler_index);
 
@@ -13,12 +14,12 @@ MATCH s32 Battle_GivePartyExp(s32 exp_gain) {
         do {
             index = i & BYTE_MASK;
             if (Battle_IsExpRecipient(index) != 0u) {
-                if ((g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp +
+                if ((g_SaveData.characters[HOOK_ONLINE_RECORD_SLOT(index, Battle_GetCharacterSlot(g_Game.members[index].chr.character_id))].exp +
                      exp_gain) <= 0x98967Eu) {
-                    g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp +=
+                    g_SaveData.characters[HOOK_ONLINE_RECORD_SLOT(index, Battle_GetCharacterSlot(g_Game.members[index].chr.character_id))].exp +=
                         exp_gain;
                 } else {
-                    g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp =
+                    g_SaveData.characters[HOOK_ONLINE_RECORD_SLOT(index, Battle_GetCharacterSlot(g_Game.members[index].chr.character_id))].exp =
                         9999999;
                 }
             }
@@ -111,7 +112,7 @@ MATCH void Battle_PlayEffectSE(u32 effect_index) {
     base   = g_BattleEffectSEIds;
     sounds = base + effect_index * 3;
 
-    SND_SEPlay(sounds[g_Game.current->script_section.value]);
+    SND_SEPlay(sounds[HOOK_ONLINE_SOUND_SECTION(g_Game.current->script_section.value)]);
 }
 
 /* func_801DD8AC */

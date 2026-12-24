@@ -19,23 +19,20 @@ jobs:
   disc-free:
     if: >-
       ${{
-        (github.event_name != 'pull_request'
-          || contains(github.event.pull_request.labels.*.name, 'ci')
-          || contains(github.event.pull_request.labels.*.name, 'full-ci'))
-        && (
-          (github.event_name == 'pull_request'
-            && github.event.pull_request.head.repo.full_name != github.repository)
-          || (github.event_name != 'pull_request_target'
-            && github.actor == github.repository_owner
-            && vars.SELF_HOSTED_LINUX_RUNNER != '')
-        )
+        github.event_name != 'pull_request'
+        || contains(github.event.pull_request.labels.*.name, 'ci')
+        || contains(github.event.pull_request.labels.*.name, 'full-ci')
       }}
     runs-on: >-
       ${{
-        (github.event_name == 'pull_request'
-          && github.event.pull_request.head.repo.full_name != github.repository)
-        && 'ubuntu-24.04'
-        || vars.SELF_HOSTED_LINUX_RUNNER
+        (github.event_name != 'pull_request_target'
+          && github.actor == github.repository_owner
+          && (github.event_name != 'pull_request'
+            || github.event.pull_request.head.repo.full_name == github.repository)
+          && vars.USE_GITHUB_HOSTED_RUNNERS != 'true'
+          && vars.SELF_HOSTED_LINUX_RUNNER != '')
+        && vars.SELF_HOSTED_LINUX_RUNNER
+        || 'ubuntu-24.04'
       }}
     timeout-minutes: 30
     permissions:
@@ -80,9 +77,11 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .ccache
-          key: ccache-native-${{ runner.os }}-${{ github.run_id }}
+          key: ccache-native-${{ runner.os }}-${{ hashFiles('tools/setup.sh', 'CMakeLists.txt', 'cmake/native.cmake') }}-${{ github.run_id }}
           restore-keys: |
+            ccache-native-${{ runner.os }}-${{ hashFiles('tools/setup.sh', 'CMakeLists.txt', 'cmake/native.cmake') }}-
             ccache-native-${{ runner.os }}-
+          save-always: true
       - if: steps.changes.outputs.docs_only != 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -94,12 +93,10 @@ jobs:
       - if: steps.changes.outputs.docs_only != 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: |
-            ~/.cache/bof3-cc/psx-plain
-            ~/.cache/bof3-cc/host-c32
-          key: check-cache-${{ runner.os }}-${{ hashFiles('tools/checks/psx_plain.py', 'tools/checks/host_c32.py', 'tools/setup.sh') }}-${{ github.run_id }}
+          path: ~/.cache/bof3-cc
+          key: check-cache-${{ runner.os }}-${{ hashFiles('tools/checks/psx_plain.py', 'tools/checks/host_c32.py', 'tools/harness/cc.py', 'tools/harness/dmpsx.py', 'tools/bof3/resolve/ids.py', 'tools/setup.sh') }}-${{ github.run_id }}
           restore-keys: |
-            check-cache-${{ runner.os }}-${{ hashFiles('tools/checks/psx_plain.py', 'tools/checks/host_c32.py', 'tools/setup.sh') }}-
+            check-cache-${{ runner.os }}-${{ hashFiles('tools/checks/psx_plain.py', 'tools/checks/host_c32.py', 'tools/harness/cc.py', 'tools/harness/dmpsx.py', 'tools/bof3/resolve/ids.py', 'tools/setup.sh') }}-
             check-cache-${{ runner.os }}-
           save-always: true
       - if: steps.changes.outputs.docs_only != 'true'

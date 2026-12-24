@@ -1,6 +1,7 @@
 /* The ability and target selection of the command phase. */
 #include "battle_03.h"
 #include "platform/seams.h"
+#include "hooks/online.h"
 
 static u8 Battle_PickTarget(void);
 
@@ -58,6 +59,7 @@ MATCH void Battle_SelectAbility(void) {
                 Char_AbilityGetCost(ENEMY_COMBATANT(g_Battle.active_battler).slot, action & BYTE_MASK, 1);
         }
     } else {
+        HOOK_ONLINE_BATTLE_GENES(g_Battle.active_battler);
         g_Battle.ap_cost = g_BattleGeneAPCost[0];
     }
     if (ap < g_Battle.ap_cost) {
@@ -108,13 +110,13 @@ MATCH void Battle_TurnAbilityLoad(void) {
         type                     = Battle_PickTarget();
         type_index               = type;
         g_Battle.target_selector = type;
-        Psx_BattleGuardNoTargetOrContinue(type_index, GAME_NONE, g_Battle.active_battler, Battle_ClearSlotPending,
-                                          Battle_CancelTurn, &g_BattleActiveActor->header.mode,
-                                          BATTLER_IS_PLAYER(g_Battle.active_battler), &g_BattleActiveActor->header.step,
-                                          &g_Battle.phase.mode, BATTLE_MODE_TURNS, &g_Battle.phase.step,
-                                          &g_Battle.phase.sub_step, &g_Battle.ui_step);
-        Psx_BattleGuardEffectTargetOrContinue(type_index, COMBATANT_COUNT, LOBU(g_Battle.action_id),
-                                              Battle_LoadSelectionEffect, &g_Battle.ui_step);
+        Seam_GuardMissingBattleTarget(type_index, GAME_NONE, g_Battle.active_battler, Battle_ClearSlotPending,
+                                      Battle_CancelTurn, &g_BattleActiveActor->header.mode,
+                                      BATTLER_IS_PLAYER(g_Battle.active_battler), &g_BattleActiveActor->header.step,
+                                      &g_Battle.phase.mode, BATTLE_MODE_TURNS, &g_Battle.phase.step,
+                                      &g_Battle.phase.sub_step, &g_Battle.ui_step);
+        Seam_GuardBattleEffectTarget(type_index, COMBATANT_COUNT, LOBU(g_Battle.action_id), Battle_LoadSelectionEffect,
+                                     &g_Battle.ui_step);
         if (type_index < BATTLE_PARTY_CHARACTERS_COUNT) {
             work                    = &g_Game.members[type_index];
             g_Battle.selected_actor = work;

@@ -16,6 +16,4 @@ segments:
     subsegments:
       - [0x10, c, simoon]
       - [0x1B94, .data, simoon]
-      - [0x1BAC, .data, overlay_data]
-      - [0x1BC4, .data, bmagic_simoon_glow_step_handlers]
   - [0x1BE4]

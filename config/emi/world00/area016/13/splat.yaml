@@ -10,8 +10,5 @@ segments:
     subsegments:
       - [0x0, .rodata, overlay_header]
       - [0x4, c, area016_13]
-      - [0x460, c, area_scene_init_actor]
-      - [0x4EC, c, area_screen]
-      - [0x14C4, c, area_flock]
-      - [0x217C, .data, fishing_spots]
+      - [0x217C, .data, area016_13]
   - [0x25E2]

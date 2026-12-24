@@ -1,5 +1,6 @@
 /* The fade action steps, the find display and the fade. */
 #include "engine/game/00/game_00.h"
+#include "platform/seams.h"
 
 /* func_801AD90C */
 MATCH void AreaAction_ShowFind(void) {
@@ -7,7 +8,8 @@ MATCH void AreaAction_ShowFind(void) {
     Actor* spad;
 
     spad = SELF(Actor);
-    if (!ACTOR_IN_USE(g_SpawnedActors[spad->param.actor_slot])) {
+    if (!(Seam_ActorSlotValid(spad->param.actor_slot, ACTOR_SLOT_COUNT) &&
+          ACTOR_IN_USE(g_SpawnedActors[spad->param.actor_slot]))) {
         message_id = g_FindZenny[spad->vars[1]];
         if (message_id != 0) {
             TEXT_Format(&g_TextVariables[0], g_AreaActionFindFormat, message_id);

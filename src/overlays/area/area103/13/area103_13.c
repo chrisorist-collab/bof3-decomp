@@ -832,7 +832,7 @@ MATCH static void Area_ColumnDraw(s32 steps, s32 radius) {
                       (s32*)&prim->x3, (s32*)&prim->x0, &depth, &flag);
         part   = (7 - i) * 8 + (7 - phase);
         radius = part * (radius << 18) / 128 & (0xF8 << 16);
-        Area_ApplyTileToQuad((part / 4 << 19) | (0xBA00 << 16) | 0x9124, prim, 1);
+        Area_ApplyTileToQuad((part / 4 << 19) | (0xBA00u << 16) | 0x9124, prim, 1);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(POLY_FT4));
     }
 }

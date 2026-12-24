@@ -603,6 +603,9 @@ MATCH void Scene_BeginManmoFight(void) {
     g_ScenarioState.flags_01 &= 0xFE;
 }
 
+/* The 4-byte zero the retail row places after the jump tables. */
+const u8 D_801F6D00[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};
+
 /* D_801FC418 */
 PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};

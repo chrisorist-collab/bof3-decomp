@@ -1,5 +1,6 @@
 /* The name entry screen: the member, the character grid, the controls and the prompt rows. */
 #include "start_08.h"
+#include "hooks/online.h"
 
 /* Start-overlay state bytes and the prompt bank this unit walks. */
 
@@ -20,7 +21,11 @@ MATCH static void Menu_DrawCampMember(s32 overlay_x, s32 overlay_y) {
 
     UI_WindowDraw((base_x + 3) & HALF_MASK, (base_y + 3) & HALF_MASK, 125, 47, UI_WINDOW_STYLE_PLAIN,
                   g_SaveData.window_style);
+#ifdef BOF3_GODOT_ONLINE
+    Menu_DrawPortrait((base_x + 6) & HALF_MASK, (base_y + 2) & HALF_MASK, Online_SetupCharacter(), 0U);
+#else
     Menu_DrawPortrait((base_x + 6) & HALF_MASK, (base_y + 2) & HALF_MASK, 0U, 0U);
+#endif
     UI_TextDraw((base_x + 59), (base_y + 25), (g_NameEntryDimmed != 0) * 2, CHARACTER_NAME_LENGTH, g_NameEntryDraft);
     UI_CursorDrawName((s16)(base_x + ((u32)g_NameEntryCharIndex * 8 + 59)), (s16)(base_y + 37), 8, 0);
     base_x <<= 0x10;
@@ -223,6 +228,7 @@ static void Menu_DrawTitleChoiceSprite(s16 x, s16 y, s32 row, s32 shade, u8 blen
 
 /* func_801E6D88 */
 MATCH void Menu_DrawTitleChoices(s32 prompt_x) {
+    PORT(if (HOOK_ONLINE_DRAW_MENU(prompt_x)) return;)
     if (g_TitleHasSaveFile != 0) {
         prompt_x &= BYTE_MASK;
         Menu_DrawTitleChoiceSprite(96, 80, 0, g_TitleChoiceTopBrightness, prompt_x);
@@ -276,6 +282,14 @@ MATCH void Menu_DrawNameEntryScreen(void) {
     if (g_FrameCount & 0x40) {
         resource = 0xBA;
     }
+#ifdef BOF3_GODOT_ONLINE
+    if (Online_SetupStage() == SETUP_NAME && Online_SetupCharacter() != CHAR_ID_RYU_YOUNG) {
+        static u8 default_name[] = "Default" T_SP "name" T_SP;
+        UI_TextDraw(28, 21, UI_TEXT_NORMAL, sizeof(default_name) - 1, default_name);
+        UI_TextDraw(140, 21, UI_TEXT_NORMAL, CHARACTER_NAME_LENGTH,
+                    g_SaveData.characters[g_CharSlot[Online_SetupCharacter()]].name);
+    } else
+#endif
     WinDrawCueText(28, 21, resource);
     Menu_DrawCampMember(0x20, 0x2B);
     Menu_DrawNameEntryControls(g_NameEntryGridPage, 0xA8, 0x2B);

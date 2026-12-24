@@ -6,8 +6,6 @@
 #define BOSS_STEP_COUNT BOSS_SUB_STEP_COUNT
 #include "overlays/boss/boss.h"
 
-#define BOSS004_RODATA_PAD_BYTES 4
-
 /* The scratchpad work area is a PartyMember record in this image. */
 
 extern u8  g_BossCharredScripts[BOSS_ENEMY_SCRIPT_COUNT];

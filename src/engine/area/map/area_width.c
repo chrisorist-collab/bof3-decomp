@@ -1,5 +1,6 @@
 /* The area width and its helpers. */
 #include "engine/game/00/game_00.h"
+#include "hooks/online.h"
 
 /* func_801C6FD4 */
 MATCH u32 Area_GetWidth(s32 map_column, s32 map_row) {
@@ -8,6 +9,7 @@ MATCH u32 Area_GetWidth(s32 map_column, s32 map_row) {
     u16 tile;
     u16 offset;
 
+    PORT(if (HOOK_ONLINE_CUSTOM_SOLID(map_column,map_row)) return 0;)
     row = map_row & HALF_MASK;
     if (((u32)(map_column & HALF_MASK) >= g_AreaMapBundle.width) || (row >= g_AreaMapBundle.height)) {
         return 0;
@@ -40,7 +42,7 @@ MATCH bool Area_IsFootprintOnScreen(s32 x, s32 y, s32 reach, s32 height) {
 
         base_x = x + prev;
         base_y = y + step;
-        Area_ProjectPosition(halves, base_x, base_y, Area_HeightSample(base_x, base_y) << 0x10);
+        Area_ProjectPosition(halves, base_x, base_y, Seam_ShlI32(Area_HeightSample(base_x, base_y), 0x10));
         if (halves[0] >= SCREEN_WIDTH) {
             return 0;
         }
@@ -55,7 +57,7 @@ MATCH bool Area_IsFootprintOnScreen(s32 x, s32 y, s32 reach, s32 height) {
     } while ((count & BYTE_MASK) < 4);
     base_x = x + prev;
     base_y = y + step;
-    Area_ProjectPosition(halves, base_x, base_y, Area_HeightSample(base_x, base_y) << 0x10);
+    Area_ProjectPosition(halves, base_x, base_y, Seam_ShlI32(Area_HeightSample(base_x, base_y), 0x10));
     return ((s16)halves[1] - (height & BYTE_MASK)) >= 8;
 }
 

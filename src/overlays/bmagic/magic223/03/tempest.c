@@ -1,6 +1,5 @@
-/* magic223: one source file; the bytes show no boundary inside this image. */
-#include "hooks/viewport.h"
 #include "magic223_03.h"
+#include "hooks/viewport.h"
 
 #include "overlays/bmagic/shared/Effect_RunSlots.inc.c"
 
@@ -250,3 +249,17 @@ PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_TempestFlashUpdate, Effect_ArmCounterNextStep,
                                                                  Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo,
                                                                  Effect_TickOnTimerZero};
+
+/* D_801EFC40 */
+PORT(const) Callback g_BMagicTempestGustModeHandlers[BMAGIC_TEMPEST_GUST_MODE_COUNT] = {BMagic_TempestGustStep};
+
+/* D_801EFC44 */
+PORT(const)
+Callback g_BMagicTempestGustStepHandlers[BMAGIC_TEMPEST_GUST_STEP_COUNT] = {
+    BMagic_TempestGustLaunch, BMagic_TempestGustDrift, BMagic_TempestGustSweep};
+
+/* D_801EFC50 */
+s32 g_BMagicTempestFacingAngles[BMAGIC_TEMPEST_FACING_ANGLE_COUNT] = {512, 3584, 2560, 1536};
+
+/* D_801EFC60 */
+BattleEffect g_BMagicTempestEffects[BMAGIC_TEMPEST_EFFECT_COUNT] = {0};

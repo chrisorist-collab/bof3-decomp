@@ -15,11 +15,8 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, .rodata, scene_frame]
-      - [0x78, .rodata, scene_modes_fill]
       - [0x7C, .rodata, fairy_village_dolphin]
-      - [0x98, .rodata, fairy_village_dolphin_fill]
       - [0x9C, .rodata, battle_30]
-      - [0xD0, .rodata, battle_30_fill]
       - [0xD4, .rodata, scenario_triggers]
       - [0x1CC, c, scene_frame]
       - [0x4ADC, c, fairy_village_dolphin]

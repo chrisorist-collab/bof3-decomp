@@ -1,4 +1,5 @@
 #include "engine/game/00/game_00.h"
+#include "hooks/online.h"
 
 /* The high nibble of a setup stream record selects its handler; 0xF0 and above are control records. */
 typedef enum AreaSetupType {
@@ -20,10 +21,18 @@ typedef enum AreaSetupType {
     AREA_SETUP_TYPE_ACTOR           = 0xE, /* Actor_Create: a staged scene object */
 } AreaSetupType;
 
+u32 D_80195950 = 0;
+
 /* func_801A4BF8 */
 /* Runs one setup record of type 0x0 to 0xE; returns the next record. */
 /* func_801A4BF8 */
 MATCH u8* Area_RunSetupRecord(u8* script) {
+#ifdef BOF3_GODOT_ONLINE
+    u8 local[16];
+    u8* original=script;
+    int slot=g_ScratchPad.cells.halves[0];
+    script=Online_OverrideSetupRecord(script,local);
+#endif
     switch (script[0] >> 4) {
         case AREA_SETUP_TYPE_ACTOR:
             Actor_Create(script);
@@ -72,5 +81,9 @@ MATCH u8* Area_RunSetupRecord(u8* script) {
             Actor_SpawnFromRecord(script);
             break;
     }
+    #ifdef BOF3_GODOT_ONLINE
+    Online_SetupRecordDone(original,script,slot);
+    script=original;
+#endif
     return script + s_ScriptOpcodeLengths[script[0] >> 4];
 }

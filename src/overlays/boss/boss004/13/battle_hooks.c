@@ -4,6 +4,12 @@ static void Boss_EnemyScriptMode(s32 mode);
 static u8   Boss_RunMinerEngineerEvent(u32 mode);
 static void Boss_ChooseMinerEngineerEnding(void);
 static void Boss_EndMinerEngineerBattle(void);
+static u8   Boss_RunEngineerForemanEvent(u32 mode);
+static void Boss_ChooseEngineerForemanEnding(void);
+static void Boss_EndEngineerForemanBattle(void);
+static u8   Boss_RunMinerForemanEvent(u32 mode);
+static void Boss_ChooseMinerForemanEnding(void);
+static void Boss_EndMinerForemanBattle(void);
 
 /* func_800C1860 */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
@@ -101,6 +107,80 @@ MATCH static void Boss_EndMinerEngineerBattle(void) {
     BOSS_END_PAIR_BATTLE(0, 1, 1);
 }
 
+/* func_800C1FB0 */
+MATCH void Boss_InstallEngineerForemanHooks(void) {
+    BOSS_INSTALL_HOOKS(Boss_ChooseEngineerForemanEnding, Boss_EndEngineerForemanBattle, Boss_RunEngineerForemanEvent);
+}
+
+/* func_800C1FE8 */
+MATCH static u8 Boss_RunEngineerForemanEvent(u32 mode) {
+    BOSS_RUN_BATTLE_EVENT_BODY(mode);
+}
+
+/* func_800C2188 */
+MATCH static void Boss_ChooseEngineerForemanEnding(void) {
+    if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
+        g_Game.battle_order = 8;
+        g_Battle.outcome.options |= BATTLE_OPT_RUN_SCENE_PARTY;
+        Battle_EndToArea();
+        g_ScenarioState.sub_step = 0x32;
+    } else {
+        u8* step;
+
+        step = &g_ScenarioState.sub_step;
+        (*step)++;
+        Battle_EndToArea();
+    }
+}
+
+/* func_800C2208 */
+MATCH static void Boss_EndEngineerForemanBattle(void) {
+    BOSS_END_PAIR_BATTLE(2, 3, 0);
+}
+
+/* func_800C234C */
+MATCH void Boss_InstallMinerForemanHooks(void) {
+    BOSS_INSTALL_HOOKS(Boss_ChooseMinerForemanEnding, Boss_EndMinerForemanBattle, Boss_RunMinerForemanEvent);
+}
+
+/* func_800C2384 */
+MATCH static u8 Boss_RunMinerForemanEvent(u32 mode) {
+    BOSS_RUN_BATTLE_EVENT_BODY(mode);
+}
+
+/* func_800C2524 */
+MATCH static void Boss_ChooseMinerForemanEnding(void){BOSS_CHOOSE_MINER_ENDING()}
+
+/* func_800C25A4 */
+MATCH static void Boss_EndMinerForemanBattle(void) {
+    if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
+        Battle_ShowActorEntry(4);
+        Battle_ShowActorEntry(5);
+        return;
+    }
+    Battle_ShowActorEntry(4);
+    Battle_CopyActorEntry(4, (PartyMember*)g_BattleEnemyBattlers, 1);
+    SELF_SET(Battle_FindActorEntry(4));
+    Area_SceneSelectRecord(0x5F);
+    SELF(PartyMember)->scale_flag = 0;
+    SELF(PartyMember)->mirror     = 1;
+    Script_Select(1);
+    SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[0].script_pc;
+    SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[0].frame_cells;
+    Battle_ShowActorEntry(5);
+    Battle_CopyActorEntry(5, (PartyMember*)&g_BattleEnemyBattlers[1], 1);
+    SELF_SET(Battle_FindActorEntry(5));
+    Area_SceneSelectRecord(0x5F);
+    SELF(PartyMember)->scale_flag = 0;
+    SELF(PartyMember)->mirror     = 1;
+    Script_Select(1);
+    SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[1].script_pc;
+    SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[1].frame_cells;
+    COORD3_COPY(SELF(PartyMember)->pos, g_BattleEnemyBattlers[1].pos);
+}
+
+/* D_800C2720 */
+u8  g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]    = {0, 129, 2, 131, 4, 133, 2, 131, 0, 129, 0, 0};
 /* D_800C272C */
 u8  g_BossCharredScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x01, 0x81, 0x01, 0x81, 0x01, 0x81,
                                                      0x01, 0x81, 0x01, 0x81, 0x00, 0x00};
@@ -125,11 +205,3 @@ Callback g_BossStepHandlers[BOSS_STEP_COUNT] = {Boss_StartCollapseTimer, Boss_Dr
 PORT(const)
 Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_EnemyScriptIdle1,
                                                                   Boss_EnemyScriptIdle2};
-
-/* The 4 bytes from 0x800C1820 to 0x800C1824. */
-const u8 D_800C1820[BOSS004_RODATA_PAD_BYTES] = {
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-};

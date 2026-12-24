@@ -1,4 +1,3 @@
-/* magic013: one source file; the bytes show no boundary inside this image. */
 #include "magic013_03.h"
 
 #define BMAGIC_SNAP_WAVE_STEP_COUNT 5
@@ -397,3 +396,10 @@ u8 g_BMagicSnapWaveAngles[BMAGIC_SNAP_WAVE_ANGLE_COUNT] = {16, 8, 0, 24};
 
 /* D_801F03D8 */
 static PORT(const) Callback s_BMagicSnapSlotModeHandlers[BMAGIC_SNAP_SLOT_MODE_COUNT] = {BMagic_SnapSparkUpdate};
+
+/* D_801F03DC */
+PORT(const)
+Callback g_BMagicSnapSparkStepHandlers[BMAGIC_SNAP_SPARK_STEP_COUNT] = {BMagic_SnapSparkLaunch, BMagic_SnapSparkFly};
+
+/* D_801F03E4 */
+BattleEffect g_BMagicSnapEffects[BMAGIC_SNAP_EFFECT_COUNT] = {0};

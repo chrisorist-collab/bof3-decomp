@@ -1163,12 +1163,18 @@ extern volatile u8 D_801F0000[BATTLE_LUI_BASE_SIZE];
     FAKE(s16 target_offset = 0xC328u; s16 index_offset = 0xBF04u; u8 target = D_801F0000[target_offset]; \
          u8 index = D_801F0000[index_offset]; return index != target)                                    \
     PORT(return g_BattleMessageReadIndex != g_BattleMessageWriteIndex)
+
+SEAM_HELPER static inline u8 Battle_AdvanceMessageHost(u8* read_index, u8 write_index) {
+    u8 index    = (*read_index + 1u) & 0xFu;
+    *read_index = index;
+    return (write_index ^ index) == 0u;
+}
+
 #define BATTLE_ADVANCE_MESSAGE_BODY()                                                                                  \
     FAKE(u8* const base = ((u8*)&D_801F0000); s16 target_offset = 0xC328u; s16 index_offset = 0xBF04u;                 \
          u8 index = base[index_offset]; u8 target = base[target_offset]; index = (index + 1u) & 0xFu;                  \
          base[index_offset]                                                    = index; return (target ^ index) == 0u) \
-    PORT(u8 index = (g_BattleMessageReadIndex + 1u) & 0xFu; u8 target = g_BattleMessageWriteIndex;                     \
-         g_BattleMessageReadIndex                                     = index; return (target ^ index) == 0u)
+    PORT(return Battle_AdvanceMessageHost(&g_BattleMessageReadIndex, g_BattleMessageWriteIndex))
 /* The effect entry points this overlay calls by their fixed address. */
 void func_801EEEC8(void);
 

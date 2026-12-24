@@ -1,6 +1,7 @@
 /* The area scene draw: the actor and grid actor swap and draw. */
 #include "engine/slus/slus.h"
 #include "hooks/runtime.h"
+#include "hooks/online.h"
 
 /* Switches the stack to the top of the scratchpad, runs the three front-end frame steps, clears the gameui bytes g_AreaDrawActorCount and g_AreaGridActorCount, then restores the interrupted stack pointer. */
 /* func_8014BA54 */
@@ -278,7 +279,7 @@ MATCH void Area_DrawGridActors(void) {
                         if (g_AreaDrawFlags & AREA_DRAW_NEGATIVE_DEPTH) {
                             SELF_SET(g_PanelSortItems[row].primitive);
                             HOOK_BEGIN_FIELD_SPRITE(SELF(Actor));
-                            Area_DrawObjectSprite();
+                            HOOK_ONLINE_DRAW_FIELD_SPRITE();
                             HOOK_END_FIELD_DRAW();
                         }
                     } else if (g_AreaDrawFlags & AREA_DRAW_APPEND_ACTOR_PRIMITIVES) {

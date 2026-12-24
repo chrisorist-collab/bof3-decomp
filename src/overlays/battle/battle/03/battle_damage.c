@@ -1,5 +1,6 @@
 /* The damage rules: hit rolls, base damage, defense, scaling and poison damage. */
 #include "battle_03.h"
+#include "hooks/online.h"
 
 static u32 Battle_RollBaseDamage(u8 attacker_slot, u8 target_slot, u8 skip_reduction);
 static u32 Battle_RollHitOnParty(s16 damage, u32 battler_index, u32 target_index);
@@ -63,7 +64,7 @@ MATCH u32 Battle_ApplyDamage(u8 attacker_slot, u8 target_slot) {
             ENEMY_COMBATANT(target_slot).turn.target_flags |= BATTLE_HIT_HP_MAX;
         }
     }
-    if (attacker_slot < 3 && g_Game.members[attacker_slot].character_index == 5 && damage != 0) {
+    if (attacker_slot < 3 && HOOK_ONLINE_GROWTH_SLOT(g_Game.members[attacker_slot].character_index) == 5 && damage != 0) {
         if (g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_SLEEP_SHELLS &&
             !Battle_RollStatusHit(attacker_slot, target_slot)) {
             Battle_AddStatus(target_slot, STATUS_SLEEPING);
@@ -92,6 +93,7 @@ MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
     u8           flags;
     u16*         power;
 
+    PORT(HOOK_ONLINE_BATTLE_SEED_EVENT(ONLINE_BATTLE_RANDOM_DAMAGE);)
     spread = g_BattleDamageSpread;
     if (element_id == BATTLE_ELEMENT_FROM_WEAPON) {
         if (BATTLER_IS_PLAYER(attacker_slot)) {
@@ -344,7 +346,8 @@ MATCH static u32 Battle_CalcPartyDefense(void) {
         } while ((i & BYTE_MASK) < g_Battle.party_count);
     }
     half = total;
-    sum  = half / g_Battle.party_count;
+    PORT(if (g_Battle.party_count == 0u) return g_BattleCalcStats[0].defense >> 1u;)
+    sum = half / g_Battle.party_count;
     return (sum + g_BattleCalcStats[0].defense) >> 1u;
 }
 

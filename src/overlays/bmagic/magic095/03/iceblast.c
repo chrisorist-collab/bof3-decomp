@@ -1,11 +1,10 @@
-/* magic095: one source file; the bytes show no boundary inside this image. */
 #include "magic095_03.h"
 
 #define BMAGIC_ICEBLAST_SHARD_MODE_COUNT 2
 #define BMAGIC_MAGIC095_MODE_COUNT       5
+#define BMAGIC_ICEBLAST_HEADER_BYTES     40
 
 static PORT(const) Callback s_BMagicIceblastShardModeHandlers[BMAGIC_ICEBLAST_SHARD_MODE_COUNT];
-
 static void BMagic_IceblastDrawDisc(void);
 static void BMagic_IceblastDrawSpires(void);
 static void BMagic_IceblastDrawSpiresInner(void);
@@ -443,6 +442,11 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
         Area_CellAddPrim(x, y, 0, sizeof(POLY_F3));
     }
 }
+
+u8 D_801F062C[BMAGIC_ICEBLAST_HEADER_BYTES] ALIGNED(4) = {0x18, 0x0C, 0x00, 0x00, 0x00, 0x00, 0x18, 0x0C, 0x00, 0x00,
+                                                          0x00, 0x00, 0x18, 0x0C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                                                          0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                                                          0x00, 0x00, 0x00, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10};
 
 /* D_801F0654 */
 static PORT(const) Callback s_BMagicIceblastShardModeHandlers[BMAGIC_ICEBLAST_SHARD_MODE_COUNT] = {

@@ -5,7 +5,7 @@ as `+`. The CMake targets run as `cmake --build <build-dir> --target <name>`.
 
 ## Tasks
 
-- Set up: `tools/setup.sh --dev` (`--matching`, `--no-payloads`, `--no-sdk`)
+- Set up: `tools/setup.sh --dev` (`--matching`, `--no-payloads`, `--no-sdk`, `--check`)
 - Check the disc, extracted files, images: `tools/build/disc.py verify`
 - Build and check every image: `cmake --build build/cmake --target check`
 - Check one image: `cmake --build build/cmake --target check-<image>`
@@ -79,7 +79,8 @@ uncommitted changes fails before any check runs. `BASE_REF` defaults to the newe
 | `layout-ownership` | a gated image has an unowned data/BSS gap, overlap, or missing symbol size                 | none     |
 | `magic-values`     | a non-data C source gains a hex UI coord/frame/step literal, raw UI style/color, raw message offset, or `FAKE_NO_PROTO`, or keeps a stale `config/kept/magic_values.txt` row | none |
 | `struct-audit`     | a change adds an unused/duplicate/single-use wrapper type, contiguous loose scalar run, flat `[N][2]` array, or LP64 layout hazard, or keeps a stale `config/kept/struct_audit.txt` row | none |
-| `port-seams`       | a source uses a multi-statement/braced inline `PORT(...)`/`FIX(...)` block or an untagged non-retail helper function | none |
+| `port-seams`       | a source uses a multi-statement/braced inline `PORT(...)`/`FIX(...)` block or an untagged non-retail helper function | none     |
+| `branch-hygiene`   | a `HOOK_PROVIDER_ENABLED` guard lacks `#else`, a `HOOK_*` macro call omits `hooks/*.h`, or (`--diff`) `enhanced` drifts outside the seam allowlist | none     |
 
 ## Layout
 
@@ -88,4 +89,4 @@ uncommitted changes fails before any check runs. `BASE_REF` defaults to the newe
 - `tools/build/`: build-time, manifest, and developer CLI entrypoints called by CMake and `Makefile`.
 - `tools/checks/`: gate and quality checkers listed in `tools/gate.txt`.
 - `tools/tests/`: unit tests run by `pytest`.
-- `tools/*.sh`: shell entrypoints (`pre_push.sh`, `format.sh`, `setup.sh`, `match.sh`, `worktree.sh`, `check_tree.sh`).
+- `tools/*.sh`: shell entrypoints (`pre_push.sh`, `format.sh`, `setup.sh`, `match.sh`, `worktree.sh`, `check_tree.sh`, `check_configured.sh`, `fetch_verified.sh`, `psyq.sh`).

@@ -1,6 +1,7 @@
 /* The frontend start and enter. */
 #include "engine/slus/slus.h"
 #include "hooks/runtime.h"
+#include "hooks/online.h"
 
 static void SYS_EnterFrontend(void);
 
@@ -13,6 +14,7 @@ MATCH void SYS_StartFrontend(void) {
     u32        i;
     u8*        clear;
 
+    HOOK_ONLINE_FRONTEND();
     GFX_ClearRect(0, 0, GFX_VRAM_WIDTH, GFX_VRAM_HEIGHT);
     HOOK_RESUME_SITE(HOOK_RESUME_FRONTEND_INIT);
     SYS_ThreadWait(1U);

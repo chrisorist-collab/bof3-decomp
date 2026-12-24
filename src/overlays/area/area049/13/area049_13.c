@@ -1,5 +1,6 @@
-/* area049: one source file; the bytes show no boundary inside this image. */
 #include "area049_13.h"
+
+/* area049: one source file; the bytes show no boundary inside this image. */
 
 static void Area_GlowDraw(s32 brightness, s32 unused);
 
@@ -455,3 +456,21 @@ PORT(const) Callback g_AreaStepHandlers[AREA049_STEP_COUNT] = {Area_DimPaletteSt
 PORT(const)
 Callback g_AreaStep2StepHandlers[AREA049_STEP2_COUNT] = {Area_AdvanceActorStepOp, Area_SpawnShardsOnFlag,
                                                          Area_GlowFadeOut};
+
+/* D_801181C0 */
+Offset2 g_AreaPlantShardSpawnOffsets[AREA049_SHARD_SPAWN_COUNT] ALIGNED(4) = {
+    {1294336, 3129344},
+    {573440,  3325952}
+};
+
+/* D_801181D0 */
+u8 g_AreaPlantShardFlags[AREA049_SHARD_FLAG_BYTES] ALIGNED(4) = {0x26, 0x27, 0x00, 0x00};
+
+/* D_801181D4 */
+u8 g_AreaPlantGlowBounds[AREA049_GLOW_SET_COUNT][AREA049_GLOW_BOUND_COUNT] ALIGNED(4) = {
+    {17, 45, 20, 53},
+    {6,  48, 12, 51}
+};
+
+/* D_801181DC */
+AreaSprite* g_AreaPlantActiveSprite = NULL;

@@ -51,7 +51,8 @@ missing=
 want() {
 	for tool; do command -v "$tool" >/dev/null 2>&1 || missing="$missing $tool"; done
 }
-want git curl tar sha256sum unzip uv cmake
+want git curl tar unzip uv cmake
+if ! command -v sha256sum >/dev/null 2>&1 && ! command -v shasum >/dev/null 2>&1; then missing="$missing sha256sum"; fi
 if command -v uv >/dev/null 2>&1 && ! uv python find '>=3.12' >/dev/null 2>&1; then missing="$missing python3.12"; fi
 [ -z "$sdk" ] || want 7z
 [ -z "$payloads" ] || want cc

@@ -1,5 +1,6 @@
 /* The request and the entry of an area change. */
 #include "engine/game/00/game_00.h"
+#include "hooks/online.h"
 
 static void Game_SetAreaEntry(s32 entry_mode, s32 entry_index, s32 entry_flags);
 
@@ -52,6 +53,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
         g_GfxPalettePending = 1u;
     }
 
+    PORT(if (!HOOK_ONLINE_SELECT_SPAWN(&entry_x, &entry_y)) return;)
     Game_SpawnParty(entry_x, entry_y, (u32)entry_facing);
     g_GameCellType = Area_GetZoneType(COORD_INT(g_AreaScrollTargetCoordX), COORD_INT(g_AreaScrollTargetCoordY));
     Area_InitMapRenderer();
@@ -80,6 +82,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     if (entry->callback != 0)
         entry->callback();
 
+    PORT(if (!HOOK_ONLINE_CHECK_SPAWN(&entry_x, &entry_y, entry_facing)) return;)
     SYS_ClearFlag(g_SaveData.scene_event_flags, 0x1Cu);
     g_ScenarioState.mode = 1u;
     Game_ScenarioUpdate();

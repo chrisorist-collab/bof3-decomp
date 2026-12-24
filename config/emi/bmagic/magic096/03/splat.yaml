@@ -17,5 +17,4 @@ segments:
       - [0x10, .rodata, blizzard]
       - [0x24, c, blizzard]
       - [0x1808, .data, blizzard]
-      - [0x1888, .data, overlay_data]
   - [0x18AC]

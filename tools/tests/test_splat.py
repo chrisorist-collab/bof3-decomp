@@ -53,6 +53,7 @@ def test_rows_named_by_their_path_from_src_resolve_like_relative_rows(
     rows = (
         "      - [0x0, c, engine/sound/SND_Init]\n"
         "      - [0x4, .rodata, engine/sound/SND_Init]\n"
+        "      - [0x6, .data, engine/sound/SND_Init]\n"
         "      - [0x8, c, func_80000008]\n"
     )
     document = {
@@ -65,6 +66,7 @@ def test_rows_named_by_their_path_from_src_resolve_like_relative_rows(
     assert out.splitlines() == [
         "      - [0x0, c, sound/SND_Init]",
         "      - [0x4, .rodata, sound/SND_Init]",
+        "      - [0x6, .data, sound/SND_Init]",
         "      - [0x8, c, slus/func_80000008]",
     ]
     assert outside_sources(document | {"options": {"src_path": "src/engine/slus"}}) == (

@@ -36,7 +36,7 @@ MATCH void Area_BlackShipBeamStart(void) {
     uptr   value;
 
     actor                    = SELF(Actor);
-    value                    = g_PartyActors[actor->args[0]].range_54.raw;
+    value                    = g_PartyActors[Seam_PartyActorSlot(actor->args[0], PARTY_ACTOR_COUNT)].range_54.raw;
     actor->timer             = 0;
     actor->range_54.raw      = value;
     SELF(Actor)->header.mode = 1;
@@ -57,7 +57,7 @@ MATCH void Area_BlackShipBeamDraw(void) {
     s16       shade;
 
     work    = SELF(Actor);
-    adopted = &g_PartyActors[work->args[0]];
+    adopted = &g_PartyActors[Seam_PartyActorSlot(work->args[0], PARTY_ACTOR_COUNT)];
 
     COORD3_COPY(work->pos, adopted->pos);
     SELF_SET(adopted);
@@ -1178,7 +1178,7 @@ MATCH static s32 Area_BlackShipSetVerticalSpeed(s16 height) {
     SELF(Actor)->timer = ABS(step) * 0x10;
     SELF(Actor)->vel.y = 0;
     SELF(Actor)->vel.x = 0;
-    Psx_ReturnZeroIfZeroTimer(SELF(Actor)->timer, &SELF(Actor)->vel.z);
+    Seam_ReturnIfZeroMoveTimer(SELF(Actor)->timer, &SELF(Actor)->vel.z);
     SELF(Actor)->vel.z = dy / SELF(Actor)->timer;
     return SELF(Actor)->vel.z;
 }

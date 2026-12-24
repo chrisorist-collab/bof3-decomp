@@ -47,6 +47,13 @@ Keep disc dumps, extracted data, and toolchain artifacts local (Git ignores them
 Never commit game data, extracted assets, executables, PsyQ objects, analysis databases, or build
 output; update generated files through their generator.
 
+## Release cadence
+
+bof3-decomp is source-only and never tags or publishes releases. Accumulate matching changes on
+`main` and sync them into downstream ports in substantial batched releases; avoid one-change port
+releases unless urgent (security, data loss, or a critical regression). Keep versions and
+changelogs coherent per repository.
+
 ## Questions and license
 
 Ask in [Discussions](https://github.com/raulcorreia7/bof3-decomp/discussions) or open an
@@ -55,3 +62,17 @@ reports: [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 Source is released under [CC0 1.0](LICENSE); third-party components keep their own terms
 ([NOTICE](NOTICE)).
+
+## Worktrees, branches, and engineering rules
+
+- Work in your own topic branch and Git worktree, not a shared checkout of `main` or `enhanced`.
+  Keep `third_party/bof3-decomp` copies inside ports read-only.
+- Retail game fixes land through a pull request to `main` here first. After matching and review,
+  forward-merge into `enhanced`, then sync into the Classic and Enhanced ports; never keep a
+  retail-only fix downstream.
+- Mods target Enhanced and base hook/mod work on `enhanced`; pack sources live in
+  `bof3-modpacks` and public releases in `bof3-mods`.
+- Keep boundaries explicit, interfaces shallow, modules small and cohesive, and subsystems
+  composable and replaceable at named seams. Use explicit state machines/data tables for
+  lifecycle, validate extension points, use simple domain names without unnecessary
+  `Bof3`/`BOF3_` prefixes, and test observable behavior deterministically.

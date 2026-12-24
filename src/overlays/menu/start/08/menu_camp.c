@@ -1,5 +1,6 @@
 /* The camp steps: set up, choose a command, update. */
 #include "start_08.h"
+#include "hooks/online.h"
 
 /* func_801E3E88 */
 MATCH void Menu_UpdateCampStep(void) {
@@ -139,6 +140,7 @@ MATCH void Menu_CampChoiceSlideIn(void) {
 MATCH void Menu_CampChoicePick(void) {
     Menu_DrawBackdrop();
     Menu_DrawTitleChoices(0);
+    PORT(if (HOOK_ONLINE_PICK()) return;)
     if (g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM) {
         if ((g_TitleHasSaveFile != 0) && (g_PadStates[0].pressed & (PADLup | PADLdown))) {
             g_TitleChoiceCursor ^= 1;
@@ -169,6 +171,7 @@ MATCH void Menu_CampChoicePick(void) {
 
 /* func_801E45CC */
 MATCH void Menu_CampChoiceEnd(void) {
+    PORT(if (HOOK_ONLINE_MENU_END()) return;)
     if (WINDOW_EFFECT_IDLE()) {
         g_MenuCampStep      = 0;
         g_GameEntrySubstate = g_TitleChoiceCursor ? 2 : 3;
@@ -178,8 +181,120 @@ MATCH void Menu_CampChoiceEnd(void) {
     }
 }
 
+#ifdef BOF3_GODOT_ONLINE
+void Online_LoginWindowFrame(s16 x,s16 y,u8 w,u8 h){Menu_DrawWindowFrame(x,y,w,h);}
+/* The title menu owns its audio and UI assets. Preview the decoded local
+ * PL character section without remounting field archives on every input. */
+static void Menu_OnlinePreview(int character, int x, int y) {
+    Actor* actor;
+    g_Game.current = g_BattlePartyBattlers;
+    SELF_SET(g_BattlePartyBattlers);
+    actor = SELF(Actor);
+    if (!Online_SetupPreviewSprite(character)) {
+        /* Keep the original loader as a fallback for missing cached data. */
+        Online_SetupPreviewLoad(1);
+        EMI_PartyLoadArchives((u8)character, GAME_NONE, GAME_NONE, EMI_FAMILY_PL);
+        Online_SetupPreviewLoad(0);
+        SELF_SET(g_BattlePartyBattlers);
+        Party_MemberLoadSprite(character, 0);
+    }
+    actor->header.flags = ACTOR_FLAG_IN_USE;
+    g_Game.current->chr.character_id = character;
+    actor->draw_layer = 0;
+    actor->screen_x = x;
+    actor->screen_y = y;
+    actor->scale_flag = 0;
+    actor->timer = 0;
+    actor->active_flags = 0x81;
+    actor->vars[3] = 4;
+    actor->script_record = GAME_NONE;
+    Script_Select((actor->vars[3] + 8) & BYTE_MASK);
+}
+
+static void Menu_OnlineSelect(void) {
+    static u8 title[] = "Select" T_SP "a" T_SP "character";
+    int i, name_length, id = Online_SetupCharacter();
+    u8* name;
+    u16 pressed, direction;
+    Actor* actor;
+    if (g_MenuCampStep == 0) {
+        Party_InitDefaults();
+        Menu_OnlinePreview(id, 230, 174);
+        g_AreaDrawFlags = AREA_DRAW_SORTED_RECORDS;
+        UI_ModeSet(UI_MODE_FADE_IN);
+        g_MenuCampStep = 1;
+    }
+    Online_SetupInput();
+    if (g_MenuCampStep == 1 && WINDOW_EFFECT_IDLE()) g_MenuCampStep = 2;
+    if (g_MenuCampStep == 2) {
+        pressed = g_PadStates[0].pressed;
+        direction = INPUT_REPEATED(pressed, INPUT_DIRECTIONAL);
+        if (direction & (PADLup | PADLdown)) {
+            id = (id + ((direction & PADLdown) ? 1 : 6)) % 7;
+            Online_SetupChoose(id, SETUP_SELECT);
+            Menu_OnlinePreview(id, 230, 174);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+        } else if (pressed & (g_InputMasks[MENU_INPUT_CONFIRM] | PADstart)) {
+            g_MenuCampStep = 3;
+            UI_ModeSet(UI_MODE_FADE_OUT);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 5));
+        } else if (pressed & g_InputMasks[INPUT_SLOT_CANCEL]) {
+            g_MenuCampStep = 4;
+            UI_ModeSet(UI_MODE_FADE_OUT);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
+        }
+    }
+    if (g_MenuCampStep == 3 && WINDOW_EFFECT_IDLE()) {
+        Menu_OnlinePreview(id, 0x10A, id == CHAR_ID_RYU_YOUNG ? 0x51 : 0x59);
+        Online_SetupChoose(id, SETUP_NAME);
+        g_MenuCampStep = 0;
+        return;
+    }
+    if (g_MenuCampStep == 4 && WINDOW_EFFECT_IDLE()) {
+        Menu_OnlinePreview(CHAR_ID_RYU_YOUNG, 0x10A, 0x51);
+        Online_SetupChoose(0, SETUP_NONE);
+        g_GameEntrySubstate = 1;
+        g_MenuCampStep = 5;
+        g_TitleChoiceCursor = 2;
+        UI_ModeSet(UI_MODE_FADE_IN);
+        return;
+    }
+    Menu_DrawClutStrip(g_SaveData.window_clut);
+    Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
+    UI_TextDraw(28, 21, UI_TEXT_NORMAL, sizeof(title) - 1, title);
+    /* The original name/config menus use this textured 8-pixel frame.
+     * Keep the interior fills inset from the native corner/edge tiles. */
+    Menu_DrawWindowFrame(18, 38, 17, 22);
+    Menu_DrawWindowFrame(158, 38, 18, 22);
+    UI_WindowDraw(24, 44, 124, 164, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    UI_WindowDraw(164, 44, 132, 164, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    for (i = 0; i < 7; i++)
+        UI_TextDraw(57, 57 + i * 19, i == id ? UI_TEXT_NORMAL : UI_TEXT_DIM,
+                    CHARACTER_NAME_LENGTH, g_SaveData.characters[g_CharSlot[i]].name);
+    UI_CursorDraw(46, 57 + id * 19, 0);
+    Menu_DrawPortrait(206, 57, id, 0);
+    name = g_SaveData.characters[g_CharSlot[id]].name;
+    for (name_length = 0; name_length < CHARACTER_NAME_LENGTH && name[name_length] && name[name_length] != 0xff; ++name_length) {}
+    UI_TextDraw(230 - name_length * 4, 112, UI_TEXT_NORMAL, CHARACTER_NAME_LENGTH, name);
+    SELF_SET(g_BattlePartyBattlers);
+    actor = SELF(Actor);
+    actor->timer++;
+    if (actor->timer >= 10) {
+        actor->timer = 0;
+        actor->vars[3] = (actor->vars[3] + 1) & 7;
+        Script_Select((actor->vars[3] + 8) & BYTE_MASK);
+    }
+    Area_AddActor();
+    Script_AnimStepLoop();
+    Area_SceneDraw();
+}
+#endif
+
 /* func_801E462C */
 MATCH void Menu_UpdateCamp(void) {
+#ifdef BOF3_GODOT_ONLINE
+    if (Online_SetupStage() == SETUP_SELECT) { Menu_OnlineSelect(); return; }
+#endif
     g_MenuNameEntryStepHandlers[g_MenuCampStep]();
     Area_SceneDraw();
 }

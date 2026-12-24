@@ -1,5 +1,6 @@
 /* The turn cursor, the stat and rate scaling and the pending state of the battle slots. */
 #include "battle_03.h"
+#include "hooks/online.h"
 
 /* func_801DDFEC */
 MATCH void Battle_RestoreQueuedItem(u32 battler_index) {
@@ -24,7 +25,9 @@ MATCH void Battle_RestoreQueuedItem(u32 battler_index) {
             if ((substate >> 8) != 0u) {
                 return;
             }
+            HOOK_ONLINE_ITEM_BEGIN(battler);
             Battle_RestoreItem(g_Game.members[battler].u.turn.choice, substate);
+            HOOK_ONLINE_ITEM_END(battler);
             return;
         }
         index += 1u;

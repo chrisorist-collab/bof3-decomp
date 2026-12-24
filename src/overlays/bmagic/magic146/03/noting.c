@@ -1,4 +1,3 @@
-/* magic146: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic146_03.h"
 
 static void BMagic_NotingQuadUpdate(void);
@@ -169,3 +168,11 @@ MATCH void BMagic_NotingQuadEnd(void) {
         Actor_Clear();
     }
 }
+
+#include "overlays/bmagic/shared/Effect_DrawTexturedQuad.inc.c"
+
+/* func_801EF900 */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
+
+/* func_801EF964 */
+#include "overlays/bmagic/shared/Actor_Clear.inc.c"

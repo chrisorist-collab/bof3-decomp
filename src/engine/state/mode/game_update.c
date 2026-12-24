@@ -1,6 +1,7 @@
 /* The game mode updates: field, area load, camp menu, menu and battle. */
 #include "engine/game/00/game_00.h"
 #include "hooks/runtime.h"
+#include "hooks/online.h"
 
 /* func_80196F78 */
 MATCH void Game_UpdateCampMenu(void) {
@@ -89,7 +90,11 @@ MATCH void Game_NewGame(void) {
     g_Game.walk_flags          = world_flags | (0x4000u | AREA_WALK_ENTRY_PENDING);
     Game_RequestAreaChange(area_id, entry_x, entry_y, entry_facing);
 
-    if (LOWU(g_SaveData.play_clock) != 0u) {
+    /* ONLINE resumes have deliberately invalidated the previous runtime's
+     * BGM. Keep the destination's native Area_SelectEntryMusic result rather
+     * than replacing it with that invalidated (or stale) saved selection.
+     * Offline save loading retains its original selection behavior. */
+    if (LOWU(g_SaveData.play_clock) != 0u PORT(&& !HOOK_ONLINE_ACTIVE())) {
         g_GamePrevSelection = g_SaveData.snd_bgm_id;
     }
 
@@ -114,7 +119,9 @@ MATCH void Game_UpdateAreaLoad(void) {
     entry_y           = g_GameEntryPosY;
     entry_facing      = g_GameEntryFacing;
     g_Game.walk_flags = world_flags & ~AREA_WALK_ENTRY_ACTIVE;
+    PORT(if (HOOK_ONLINE_SPAWN_FAILED()) return;)
     Game_EnterArea(area_id, entry_x, entry_y, entry_facing);
+    PORT(if (HOOK_ONLINE_SPAWN_FAILED()) return;)
 
     if (g_GameRequestFlags & AREA_LOAD_FLAG_FISHING) {
         g_GameMode = GAME_MODE_FISHING;
@@ -156,7 +163,9 @@ MATCH void Game_UpdateField(void) {
     u32* counter;
 
     Game_ScenarioUpdate();
+    HOOK_ONLINE_BEFORE_FIELD();
     Area_RunFrame();
+    HOOK_ONLINE_FIELD_REQUEST();
 
     switch (g_GameRequest) {
         case GAME_REQUEST_IDLE:
@@ -358,6 +367,7 @@ MATCH void Game_UpdateBattle(void) {
     Callback* handlers;
     u16       state;
 
+    PORT(if (HOOK_ONLINE_BATTLE_RESTORE_FIELD()) return;)
     handlers = (Callback*)g_GameBattleStepHandlers;
     state    = g_GameEntrySubstate;
     handlers[state]();

@@ -1,8 +1,12 @@
 /* The config screen steps: header, options and buttons. */
 #include "start_08.h"
+#include "hooks/online.h"
 
 /* func_801E1680 */
 MATCH void Menu_RunConfigStep(void) {
+#ifdef BOF3_GODOT_ONLINE
+    Online_SetupInput();
+#endif
     SYS_DISPATCH_BYTE(g_MenuConfigStepHandlers, g_MenuStep.state);
 }
 
@@ -392,5 +396,50 @@ MATCH void Menu_ConfigSlideOut(void) {
     *level = value;
     if (value == 5) {
         g_MenuPhaseSubStep += 1;
+    }
+}
+
+/* The new game start: the countdown, then the first scene. */
+
+/* func_801E2584 */
+MATCH void Menu_StartNewGame(void) {
+    u32* p;
+    u8*  counter;
+    u8   count;
+    s32  i;
+
+#ifdef BOF3_GODOT_ONLINE
+    if (Online_ConfigComplete()) {
+        Menu_DrawClutStrip(g_SaveData.window_clut);
+        Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
+        Menu_DrawConfigWindow(0x1C, 0x40);
+        Menu_DrawConfigCommandRow(0, 0x70, 0x26);
+        if (Online_SetupStage() == SETUP_RETRY) {
+            static u8 retry[] = "Confirm" T_SP "to" T_SP "retry" T_SP "ONLINE";
+            UI_TextDraw(28, 21, UI_TEXT_NORMAL, sizeof(retry) - 1, retry);
+        }
+        return;
+    }
+#endif
+    counter  = &D_8014865F;
+    count    = *counter;
+    *counter = count - 1;
+    if (count == 0) {
+        g_SceneStep[0]     = 0;
+        g_GameArea.area_id = 0xFFFF;
+        Scene_Start(SCENARIO_NEW_GAME);
+        i = 0x13;
+        p = (u32*)(g_SceneStep + 0x636);
+        for (; i >= 0; i--) {
+            *p = 0;
+            p -= 2;
+        }
+        SYS_ThreadReplace(Game_UpdateMain);
+    }
+    if (WINDOW_EFFECT_BUSY()) {
+        Menu_DrawClutStrip(g_SaveData.window_clut);
+        Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
+        Menu_DrawConfigWindow(0x1C, 0x40);
+        Menu_DrawConfigCommandRow(0, 0x70, 0x26);
     }
 }

@@ -15,5 +15,5 @@ segments:
     section_order: [.text, .data, .rodata, .bss]
     subsegments:
       - [0x4, c, area048_13]
-      - [0x215C, .data, overlay_data]
+      - [0x215C, .data, area048_13]
   - [0x37F8]

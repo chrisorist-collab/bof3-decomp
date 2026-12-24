@@ -18,13 +18,4 @@ segments:
     align: 4
     subsegments:
       - [0x35F8, .data, area135_14_handlers]
-      - [0x3610, .data, overlay_data_1]
-      - [0x3618, .data, area_black_ship_panel_handlers]
-      - [0x3630, .data, overlay_data_2]
-      - [0x3658, .data, area_black_ship_gate_handlers]
-      - [0x366C, .data, overlay_data_3]
-      - [0x3F34, .data, area_black_ship_queue_handlers]
-      - [0x3F3C, .data, overlay_data_4]
-      - [0x3F40, .data, area_black_ship_walk_handlers]
-      - [0x3F74, .data, overlay_data_5]
   - [0x3FC4]

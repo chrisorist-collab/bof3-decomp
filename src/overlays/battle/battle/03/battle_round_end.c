@@ -1,5 +1,6 @@
 /* The end of a round: countdowns, status damage, and the messages that report them. */
 #include "battle_03.h"
+#include "hooks/online.h"
 
 static void Battle_TickCountdowns(void);
 static u8   Battle_GetActionLock(u8 battler_index);
@@ -952,9 +953,13 @@ MATCH static u8 Battle_GetActionLock(u8 battler_index) {
 MATCH void Battle_WaitVoiceSlots(void) {
     u8 i;
 
-    for (i = SND_RESERVED_VOICE_FIRST; i < SND_VOICE_COUNT; i++) {
-        if (g_SndVoiceStatus[i] != 0) {
-            return;
+    PORT(s32 voice_wait = HOOK_ONLINE_BATTLE_VOICE_WAIT();)
+    PORT(if (voice_wait > 0) return;)
+    if (SEAM_EXPR(1, voice_wait < 0)) {
+        for (i = SND_RESERVED_VOICE_FIRST; i < SND_VOICE_COUNT; i++) {
+            if (g_SndVoiceStatus[i] != 0) {
+                return;
+            }
         }
     }
     if (BATTLE_IS_SCRIPTED() && g_Battle.boss_event_hook(BOSS_EVENT_TURN_END) == BOSS_EVENT_PENDING) {

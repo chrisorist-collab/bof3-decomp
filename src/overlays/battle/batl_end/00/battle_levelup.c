@@ -1,5 +1,6 @@
 /* The level-up panel and the result window of the victory screen. */
 #include "batl_end_00.h"
+#include "hooks/online.h"
 
 static void Battle_DrawLevelUpRows(void);
 static void Battle_DrawResultWindow(s16 x, s16 y, s16 width, s16 height);
@@ -33,7 +34,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
     level = g_SaveData.characters[(u8)id].level;
     exp   = g_SaveData.characters[(u8)id].exp;
     while ((u8)i < LEVEL_GROWTH_LEVEL_COUNT) {
-        work += g_LevelGrowth[(u8)id][(u8)i].exp;
+        work += g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT((u8)id)][(u8)i].exp;
         if (exp < work) {
             break;
         }
@@ -49,7 +50,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return (u8)new_level - level;
         case 1:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + g_LevelGrowth[(u8)id][(u8)i].hp + g_SaveData.characters[(u8)id].level_up_modifiers[0];
+                delta = delta + g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT((u8)id)][(u8)i].hp + g_SaveData.characters[(u8)id].level_up_modifiers[0];
             }
             if (delta < 0) {
                 return 0;
@@ -57,7 +58,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return delta;
         case 2:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + g_LevelGrowth[(u8)id][(u8)i].ap + g_SaveData.characters[(u8)id].level_up_modifiers[1];
+                delta = delta + g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT((u8)id)][(u8)i].ap + g_SaveData.characters[(u8)id].level_up_modifiers[1];
             }
             if (delta < 0) {
                 return 0;
@@ -65,7 +66,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return delta;
         case 3:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].power_defense >> 4) +
+                delta = delta + (g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT((u8)id)][(u8)i].power_defense >> 4) +
                         g_SaveData.characters[(u8)id].level_up_modifiers[2];
             }
             if (delta < 0) {
@@ -74,7 +75,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return delta;
         case 4:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].power_defense & 0xF) +
+                delta = delta + (g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT((u8)id)][(u8)i].power_defense & 0xF) +
                         g_SaveData.characters[(u8)id].level_up_modifiers[3];
             }
             if (delta < 0) {
@@ -83,7 +84,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return delta;
         case 5:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].agility_intelligence >> 4) +
+                delta = delta + (g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT((u8)id)][(u8)i].agility_intelligence >> 4) +
                         g_SaveData.characters[(u8)id].level_up_modifiers[4];
             }
             if (delta < 0) {
@@ -92,7 +93,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return delta;
         case 6:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].agility_intelligence & 0xF) +
+                delta = delta + (g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT((u8)id)][(u8)i].agility_intelligence & 0xF) +
                         g_SaveData.characters[(u8)id].level_up_modifiers[5];
             }
             if (delta < 0) {
@@ -189,19 +190,19 @@ MATCH static void Battle_DrawLevelUpRows(void) {
         }
         y += 0x10;
     }
-    if (g_LevelGrowth[g_UIPanelCurrent->v.result.column][g_UIPanelCurrent->v.result.level].ability != 0) {
+    if (g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT(g_UIPanelCurrent->v.result.column)][g_UIPanelCurrent->v.result.level].ability != 0) {
         SYS_CopyString(
             g_TextVariables[8],
-            (u8*)g_Abilities[g_LevelGrowth[g_UIPanelCurrent->v.result.column][g_UIPanelCurrent->v.result.level].ability]
+            (u8*)g_Abilities[g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT(g_UIPanelCurrent->v.result.column)][g_UIPanelCurrent->v.result.level].ability]
                 .name,
             ABILITY_NAME_LENGTH);
         UI_TextDraw(30, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(BATTLE_TEXT_LEVEL_UP_HEADER));
         y += 0x10;
     }
-    if (g_LevelGrowth[g_UIPanelCurrent->v.result.column][g_UIPanelCurrent->v.result.level].extra_ability != 0) {
+    if (g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT(g_UIPanelCurrent->v.result.column)][g_UIPanelCurrent->v.result.level].extra_ability != 0) {
         SYS_CopyString(
             g_TextVariables[9],
-            (u8*)g_Abilities[g_LevelGrowth[g_UIPanelCurrent->v.result.column][g_UIPanelCurrent->v.result.level]
+            (u8*)g_Abilities[g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT(g_UIPanelCurrent->v.result.column)][g_UIPanelCurrent->v.result.level]
                                  .extra_ability]
                 .name,
             ABILITY_NAME_LENGTH);
@@ -355,10 +356,10 @@ MATCH static u32 Char_GetExpToNextLevel(s32 slot) {
     u32 total;
 
     total = 0;
-    index = Battle_GetCharacterSlot(g_Game.members[slot & BYTE_MASK].chr.character_id);
+    index = HOOK_ONLINE_RECORD_SLOT(slot & BYTE_MASK, Battle_GetCharacterSlot(g_Game.members[slot & BYTE_MASK].chr.character_id));
     i     = 0;
     while (i <= g_SaveData.characters[index].level) {
-        total += g_LevelGrowth[index][i].exp;
+        total += g_LevelGrowth[HOOK_ONLINE_GROWTH_SLOT(index)][i].exp;
         i++;
     }
     if (total < g_SaveData.characters[index].exp) {
@@ -366,3 +367,14 @@ MATCH static u32 Char_GetExpToNextLevel(s32 slot) {
     }
     return total - g_SaveData.characters[index].exp;
 }
+
+/* D_801EEC40 */
+const char g_BattleGainFormat[BATTLE_GAIN_FORMAT_SIZE]  = "%d";
+/* D_801EEC44 */
+const char g_BattleExpFormat[BATTLE_GAIN_FORMAT_SIZE]   = "%6d";
+/* D_801EEC48 */
+const char g_BattleLevelFormat[BATTLE_GAIN_FORMAT_SIZE] = "%2d";
+/* D_801EEC4C */
+const char g_BattleZennyFormat[BATTLE_GAIN_FORMAT_SIZE] = "%7d";
+/* D_801EEC50 */
+const char g_BattleDropFormat[BATTLE_DROP_FORMAT_SIZE]  = "*%2d\0\x1D";

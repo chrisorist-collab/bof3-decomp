@@ -15,8 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, c, area147_13]
-      - [0x3B0, c, actor_advance_outside_party_cell]
-      - [0x4AC, c, area_advance_countdown]
       - [0x98C, .data, area147_13]
-      - [0x9A0, .data, overlay_data]
   - [0xBF0]

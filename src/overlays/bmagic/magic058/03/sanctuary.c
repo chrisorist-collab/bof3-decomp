@@ -1,7 +1,7 @@
-/* magic058: one source file; the bytes show no boundary inside this image. */
 #include "magic058_03.h"
 
 static void BMagic_DispatchSlotMode(void);
+
 /* func_801EF74C */
 static void BMagic_SanctuaryDrawWave(void);
 /* func_801EFDD4 */
@@ -320,3 +320,8 @@ MATCH static s32 BMagic_SanctuaryInRadius(void* battler) {
 PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_SanctuaryWaveUpdate,
                                                                  BMagic_SanctuaryRippleUpdate};
+
+/* D_801EFEF4 */
+BattleEffect g_BMagicSanctuaryEffects[BMAGIC_SANCTUARY_EFFECT_COUNT] ALIGNED(4) = {{0}};
+/* D_801F0FD4 */
+s8 g_BMagicSanctuaryHitFlags[BMAGIC_SANCTUARY_HIT_FLAG_COUNT] ALIGNED(4)        = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};

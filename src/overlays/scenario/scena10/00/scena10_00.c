@@ -1,6 +1,7 @@
-/* scena10: one source file; the bytes show no boundary inside this image. */
 #include "scena10_00.h"
 #include "menu/save_data.h"
+
+/* scena10: one source file; the bytes show no boundary inside this image. */
 
 /* D_801F6C00 */
 const u32 g_SceneOverlayHeader = 0X010F;
@@ -2674,3 +2675,163 @@ MATCH void Party_KeepOnlyRyuAdult(void) {
 }
 
 #include "overlays/scenario/shared/Scene_StashPartyExceptRyuAdult.inc.c"
+
+/* D_801FE7CC */
+RectU16 g_ItemWindowBoxes[SCENA10_ITEM_WINDOW_BOXES_COUNT] ALIGNED(4) = {
+    {80,  50,  32,  32 },
+    {180, 50,  96,  16 },
+    {100, 100, 129, 105},
+    {108, 32,  112, 18 },
+    {96,  96,  128, 128},
+    {40,  80,  32,  32 },
+    {232, 60,  64,  40 }
+};
+/* D_801FE804 */
+u8 g_ScenePartSpriteOffset[SCENA10_PART_SPRITE_OFFSET_COUNT] ALIGNED(4) = {0x10, 0x12};
+/* D_801FE808 */
+u8 g_ScenePartCursorPos[SCENA10_PART_CURSOR_POS_COUNT] ALIGNED(4)       = {0x64, 0x64};
+
+/* D_801FE80C */
+PORT(const)
+Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] = {Scene_PartsWindowsStart, Scene_PartsWindowsGrow,
+                                                               Scene_PartsWindowsShow, Scene_PartsWindowsShrink,
+                                                               Scene_ClearActor};
+
+/* D_801FE820 */
+PORT(const)
+Callback g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT] = {Scene_PartsBoardStart, Scene_PartsBoardSelect,
+                                                                     Scene_PartsBoardShow, Scene_ClearActor};
+
+/* D_801FE830 */
+u8 g_ScenePartSlotGlyphs[SCENE_PART_SLOT_COUNT][SCENE_PART_STOCK_MAX] ALIGNED(4) = {
+    {0x00, 0x01, 0x0A},
+    {0x0A, 0x0A, 0x0A},
+    {0x02, 0x03, 0x04},
+    {0x05, 0x06, 0x0A},
+    {0x0A, 0x0A, 0x0A},
+    {0x07, 0x0A, 0x0A},
+    {0x0A, 0x0A, 0x0A},
+    {0x08, 0x09, 0x0A}
+};
+/* D_801FE848 */
+Pos2 g_ScenePartGlyphPos[SCENA10_PART_GLYPH_POS_COUNT] ALIGNED(4) = {
+    {102, 26},
+    {31,  64},
+    {103, 4 },
+    {103, 48},
+    {15,  36},
+    {68,  66},
+    {68,  82},
+    {15,  16},
+    {100, 66},
+    {12,  56},
+    {0,   0 }
+};
+/* D_801FE874 */
+u8 g_ScenePartsTitle[SCENA10_PARTS_TITLE_COUNT] ALIGNED(4) = {0x43, 0x68, 0x6F, 0x6F, 0x73, 0x65,
+                                                              0xFF, 0x70, 0x61, 0x72, 0x74, 0x73};
+/* D_801FE880 */
+ScenarioHandlers g_Scenario10Handlers ALIGNED(4)           = {
+    Scene_RunFrame, Scene_DispatchActor, Scene_Scenario10TestStepTrigger, Scene_Scenario10TestArriveTrigger, NULL,
+};
+/* D_801FE894 */
+SceneTriggerRow g_ScenePartPickups[SCENA10_PART_PICKUPS_COUNT] ALIGNED(4) = {
+    {0,  0, 20, 19},
+    {1,  6, 41, 54},
+    {2,  1, 34, 34},
+    {3,  7, 42, 18},
+    {4,  5, 23, 53},
+    {5,  1, 22, 11},
+    {6,  0, 52, 30},
+    {7,  2, 55, 20},
+    {8,  3, 41, 33},
+    {9,  2, 31, 21},
+    {10, 4, 17, 22},
+    {11, 2, 22, 30},
+    {12, 5, 25, 21},
+    {13, 6, 29, 25},
+    {14, 7, 38, 28},
+    {15, 3, 46, 5 }
+};
+
+/* D_801FE8F4 */
+PORT(const)
+Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
+
+/* D_801FE900 */
+PORT(const)
+Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {Scene_ModeIdle,
+                                                            Scene_RunGarrFlashback,
+                                                            Scene_RunDeisMeeting,
+                                                            Scene_RunGuildDock,
+                                                            Scene_RunShipParts,
+                                                            Scene_RunAnglerFight,
+                                                            Scene_RunSeaVoyage,
+                                                            Scene_RunZigVoyage,
+                                                            0,
+                                                            0,
+                                                            Scene_RunCaveTrigger,
+                                                            Scene_RunTowerEntry,
+                                                            Scene_RunTidalCaves,
+                                                            Scene_RunGaistDuel};
+
+/* D_801FE938 */
+u8  g_SceneDockNpcSpawn[SCENA10_DOCK_NPC_SPAWN_COUNT]    = {0x01, 0x01, 0xEB, 0x00, 0x03, 0x03, 0x00, 0x55, 0x00, 0x08,
+                                                            0x04, 0x02, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00};
+/* D_801FE94C */
+s8  g_SceneShakeOffsets[SCENE_SHAKE_OFFSET_COUNT]        = {0, 1, 0, -1};
+/* D_801FE950 */
+u8  g_SceneAnglerCharIds[SCENA10_ANGLER_CHAR_IDS_COUNT]  = {0x04, 0x08, 0x05, 0x06};
+/* D_801FE954 */
+u16 g_SceneAnglerMessages[SCENA10_ANGLER_MESSAGES_COUNT] = {0x0022, 0x0024, 0x0023, 0x0025};
+/* D_801FE95C */
+u8  g_SceneDeisCharIds[SCENA10_DEIS_CHAR_IDS_COUNT]      = {0x02, 0x08, 0x04, 0x05, 0x06};
+/* D_801FE964 */
+u16 g_SceneDeisMessages[SCENA10_DEIS_MESSAGES_COUNT]     = {0x0003, 0x0004, 0x0005, 0x0006, 0x0007};
+/* D_801FE970 */
+u8  g_SceneDockCharIds[SCENA10_DOCK_CHAR_IDS_COUNT]      = {0x08, 0x05, 0x02};
+/* D_801FE974 */
+u16 g_SceneDockMessages[SCENA10_DOCK_MESSAGES_COUNT]     = {0x0010, 0x0011, 0x0012};
+
+/* D_801FE97C */
+SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
+    (SceneActorCallback)(void (*)(void))Scene_SetupDockParty,
+    (SceneActorCallback)(void (*)(void))Scene_SetupPartsParty,
+    (SceneActorCallback)(void (*)(void))Scene_BeginDeisMeeting,
+    (SceneActorCallback)(void (*)(void))Scene_BeginDockBriefing,
+    (SceneActorCallback)(void (*)(void))Scene_UnlockPartsHunt,
+    (SceneActorCallback)(void (*)(void))Scene_PickUpItem,
+    (SceneActorCallback)(void (*)(void))Scene_BeginShipLaunch,
+    (SceneActorCallback)(void (*)(void))Scene_BeginShipReturn,
+    (SceneActorCallback)(void (*)(void))Scene_AdvanceVoyageStep,
+    (SceneActorCallback)(void (*)(void))Scene_MarkVoyageFlag};
+u8       D_801FE9A4[SCENE_RODATA_FILL_BYTES] ALIGNED(4)                           = {0x00, 0x00, 0x00, 0x00};
+/* D_801FE9A8 */
+Callback g_Scenario10TriggerHandlers[SCENARIO10_TRIGGER_HANDLER_COUNT] ALIGNED(4) = {
+    (Callback)Scene_BeginCaveTrigger,
+    (Callback)Scene_BeginGaistTalk,
+};
+
+/* D_801FE9B0 */
+PORT(const)
+Callback g_Scenario10RunHandlers[SCENARIO_10_RUN_HANDLER_COUNT] = {
+    Scene_JoinPartyRyuAdultGarrNinaAdult,
+    Party_LoadRyuMomo,
+    Party_JoinNinaAdult,
+    Party_JoinMomo,
+    Party_RestoreSavedMembers,
+    Scene_RebuildRyuGarrParty,
+};
+
+/* D_801FE9C8 */
+PORT(const)
+Callback g_Scenario10DispatchHandlers[SCENARIO_10_DISPATCH_HANDLER_COUNT] = {
+    Party_RemoveMomo,
+    Scene_RemoveMomo,
+    Party_KeepOnlyRyuAdult,
+    Scene_StashPartyExceptRyuAdult,
+};
+/* D_801FE9D8 */
+u8 g_SceneCameraActorSlot ALIGNED(4) = 0x00;
+/* D_801FE9DC */
+u8 g_SceneCameraShaking   ALIGNED(4) = 0x00;

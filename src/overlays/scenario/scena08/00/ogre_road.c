@@ -1,6 +1,8 @@
-/* scena08: one object of the overlay link; its role is not known yet. */
 #include "scena08_00.h"
 #include "menu/save_data.h"
+#include "overlays/scenario/scenario.h"
+
+/* scena08: one object of the overlay link; its role is not known yet. */
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801FBCA4 */
@@ -102,3 +104,6 @@ MATCH void Scene_OgreRoadRun(void) {
             break;
     }
 }
+
+/* Bytes between the placed rows, from the data unit. */
+const u8 D_801F6CE0[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};

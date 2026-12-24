@@ -1,5 +1,6 @@
 #include "engine/slus/slus.h"
 #include "hooks/overlay.h"
+#include "hooks/online.h"
 #include "platform/emi.h"
 
 static void EMI_ArchiveStart(void);
@@ -54,6 +55,9 @@ MATCH void EMI_ArchiveLoad(u32 emi_id) {
     u32 new_lba;
     u8  slot;
 
+    #ifdef BOF3_GODOT_ONLINE
+    Online_BattleTrace("archive", emi_id, 0, 0);
+    #endif
     if (HOOK_EMI_ARCHIVE_LOAD(emi_id) != 0) {
         return;
     }
@@ -204,6 +208,7 @@ MATCH void EMI_LoadToRam(void) {
     }
 
     EMI_SectorCopy();
+    HOOK_ONLINE_AREA_COPY_RECEIPT();
     completed_entries  = &g_EmiStream.step;
     *completed_entries = *completed_entries + 1;
 }
@@ -336,10 +341,10 @@ MATCH void EMI_VABLoadBody(void) {
 /* Selects the current EMI entry's primary destination, advances the loader state machine, and advances the loader step. */
 /* func_801629F0 */
 MATCH void EMI_LoadSE(void) {
-    Psx_EmiLoadSEOrContinue(PSX_UNPACK_ADDR(u8, g_EmiBanks[g_EmiStream.entry_bank].se_records), &g_EmiStream.step,
-                            &g_EmiBytesLeft, MEM_PTR(void, g_EmiRingBase + (g_EmiStream.ring_slot << 11)), CdGetSector);
+    Seam_GuardEmiLoadSE(PSX_UNPACK_ADDR(u8, g_EmiBanks[g_EmiStream.entry_bank].se_records), &g_EmiStream.step,
+                        &g_EmiBytesLeft, MEM_PTR(void, g_EmiRingBase + (g_EmiStream.ring_slot << 11)), CdGetSector);
     if (g_EmiStream.step == 0) {
-        Psx_EmiLoadSESetArg(g_EmiStream.load_arg, g_EmiBanks[g_EmiStream.entry_bank].se_records);
+        Seam_EmiLoadSESetArg(g_EmiStream.load_arg, g_EmiBanks[g_EmiStream.entry_bank].se_records);
     }
 
     EMI_SectorCopy();
@@ -446,7 +451,7 @@ MATCH void EMI_ArchiveEnd(void) {
 /* Returns true only when the EXE-side EMI loader reached ready state 3. */
 /* func_80162D00 */
 MATCH bool EMI_IsReady(void) {
-    return g_EmiStream.state == 3u;
+    return HOOK_ONLINE_BATTLE_EMI_READY(g_EmiStream.state == 3u);
 }
 
 #include "engine/cd/drive/cd_update.c"
@@ -661,3 +666,18 @@ MATCH void EMI_VABUploadBody(void) {
         SND_SeqPlay(g_EmiStream.upload_bank, g_EmiPendingSequence, 100, 100);
     }
 }
+
+const Callback g_CDStateHandlers[CD_STATE_COUNT] = {
+    CD_Idle, CD_SetSpeed, CD_Seek, CD_OnSeek, CD_Read, CD_OnRead, CD_Pause, CD_OnPause, CD_Idle,
+};
+
+const EmiRingSteps g_EmiRingSteps = {
+    {
+     (uptr)EMI_SectorIdle,
+     (uptr)EMI_SectorCopyToScratchpad,
+     (uptr)EMI_SectorDecompress,
+     (uptr)EMI_SectorUploadImage,
+     (uptr)EMI_VABUploadBody,
+     (uptr)EMI_DoNothing,
+     }
+};

@@ -8,11 +8,8 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x0, .rodata, overlay_header]
-      - [0x4, .rodata, area_main_hall]
+      - [0x4, .rodata, area168_13]
       - [0x38, c, area168_13]
-      - [0x9F8, c, area_screen_slide]
-      - [0xCA4, c, area_screen_update]
-      - [0x116C, c, area_main_hall]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code

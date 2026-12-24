@@ -1,5 +1,6 @@
 /* The equip command: choosing the slot and the item, the preview and the menu panels. */
 #include "battle_15.h"
+#include "hooks/online.h"
 
 static void Battle_InitEquipUsePanel(void);
 static void Battle_InitEquipChangePanel(void);
@@ -579,7 +580,9 @@ MATCH static void Battle_PreviewEquipment(void) {
 
     save_buffer = g_UIPanelTasks[17].flags;
     select_bit  = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][g_UIPanelTasks[18].v.selection.member]];
-    if (((Item_GetEquipability(g_UIPanelTasks[17].v.equip.category, save_buffer) & BYTE_MASK) >> select_bit) & 0x1) {
+    if (((Item_GetEquipability(g_UIPanelTasks[17].v.equip.category, save_buffer) & BYTE_MASK) >>
+         SEAM_EXPR(select_bit, HOOK_ONLINE_BATTLE_USED_GUEST()
+             ? g_CharSlot[g_Game.members[g_UIPanelTasks[18].v.selection.member].chr.character_id] : select_bit)) & 0x1) {
         g_UIPanelTasks[18].flags = 0;
         bit_index                = select_bit & BYTE_MASK;
     } else {

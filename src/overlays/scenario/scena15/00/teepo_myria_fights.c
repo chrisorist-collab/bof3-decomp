@@ -284,3 +284,6 @@ MATCH static void Scene_FadeToGrayscale(u32 mode) {
     } while (row < AREA_PALETTE_ROWS);
     g_GfxPalettePending = 1;
 }
+
+/* The 4-byte zero the retail row places after the jump tables. */
+const u8 D_801F6E58[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};

@@ -487,9 +487,9 @@ MATCH static void BMagic_InfernoTargetCenter(void) {
             }
         }
     }
-    SELF(PartyMember)->pos.x.fixed      = (x / count + AREA_CELL_ORIGIN) << 9;
-    SELF(PartyMember)->pos.y.fixed      = (y / count + AREA_CELL_ORIGIN) << 9;
-    COORD_INT(SELF(PartyMember)->pos.z) = z / count;
+    SELF(PartyMember)->pos.x.fixed      = (Seam_SafeDiv(x, count) + AREA_CELL_ORIGIN) << 9;
+    SELF(PartyMember)->pos.y.fixed      = (Seam_SafeDiv(y, count) + AREA_CELL_ORIGIN) << 9;
+    COORD_INT(SELF(PartyMember)->pos.z) = Seam_SafeDiv(z, count);
 }
 
 /* D_801F089C */

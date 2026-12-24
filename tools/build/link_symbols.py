@@ -143,11 +143,15 @@ def build_all(root: Path, build: Path, targets: list[str]) -> int:
         ):
             jobs.append((str(root), str(build), target))
     if jobs:
-        workers = min(len(jobs), os.cpu_count() or 1)
-        with ProcessPoolExecutor(workers, mp_context=get_context("fork")) as pool:
-            for target, stamp, text in pool.map(_job, jobs, chunksize=4):
-                write_if_changed(build / f"{target.replace('/', '+')}.syms.ld", text)
-                cache[target] = stamp
+        if len(jobs) == 1:
+            results = [_job(jobs[0])]
+        else:
+            workers = min(len(jobs), os.cpu_count() or 1)
+            with ProcessPoolExecutor(workers, mp_context=get_context("fork")) as pool:
+                results = pool.map(_job, jobs, chunksize=4)
+        for target, stamp, text in results:
+            write_if_changed(build / f"{target.replace('/', '+')}.syms.ld", text)
+            cache[target] = stamp
         write_if_changed(cache_path, json.dumps(cache, sort_keys=True))
     return 0
 

@@ -660,7 +660,8 @@ MATCH void Actor_ProjectileFly(void) {
     work->counter -= 1;
     work->pos.y.fixed += work->vel.y;
     if (SELF(Actor)->counter == 0 ||
-        AREA_MAP_GRID_ROW(COORD_INT(SELF(Actor)->pos.y))[COORD_INT(SELF(Actor)->pos.x)] == 0) {
+        Seam_MapGridCell(AREA_MAP_GRID, COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y),
+                         AREA_MAP_BUNDLE->width, AREA_MAP_BUNDLE->height) == 0) {
         code = 0x4E;
         goto report;
     }

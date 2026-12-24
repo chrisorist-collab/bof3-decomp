@@ -1,5 +1,6 @@
 /* The scroll to the party, the return from battle and the camera look. */
 #include "engine/game/00/game_00.h"
+#include "hooks/online.h"
 
 static void Game_CameraLookEnd(void);
 
@@ -25,6 +26,7 @@ MATCH void Game_ReturnFromBattle(void) {
     changed = 0;
     if (g_AreaCameraMoving == 0 && EMI_IsReady() != 0) {
         g_AreaDrawMode = GFX_LAYER_FIELD_SCENE;
+        HOOK_ONLINE_RESTORE_SAVE();
         Party_BattlersBuild(PARTY_ORDER_FIELD);
         Game_BattlePlaceFieldMembers();
         flags            = &g_Battle.outcome.options;
@@ -47,7 +49,7 @@ MATCH void Game_ReturnFromBattle(void) {
         g_Battle.outcome.options = 0;
         g_Battle.encounter       = BATTLE_ENC_RANDOM;
         Area_EncounterRollThreshold(0);
-        Game_UpdatePostBattleProgress();
+        if (!HOOK_ONLINE_BATTLE_USED_GUEST()) Game_UpdatePostBattleProgress();
         changed = 1;
     }
     Game_BattleRunPartyAnims();
@@ -57,6 +59,7 @@ MATCH void Game_ReturnFromBattle(void) {
         g_GameMode          = GAME_MODE_FIELD;
         g_GameEntrySubstate = 0;
         g_GameRequest       = GAME_REQUEST_IDLE;
+        HOOK_ONLINE_BATTLE_RETURN();
     }
 }
 

@@ -1,10 +1,18 @@
 /* The name entry steps. */
 #include "start_08.h"
+#include "hooks/online.h"
 
 /* Start-overlay state byte and the prompt/effect hooks this state runs. */
 
 /* func_801E4670 */
 MATCH void Menu_NameEntryInit(void) {
+#ifdef BOF3_GODOT_ONLINE
+    if (Online_SetupStage() == SETUP_NAME) {
+        int slot;
+        for (slot = 0; slot < CHARACTER_NAME_LENGTH; ++slot) g_NameEntryDraft[slot] = 0xFF;
+        g_NameEntryDimmed = 0;
+    } else
+#endif
     Party_InitDefaults();
     g_NameEntryBuffer    = g_NameEntryDraft;
     g_AreaDrawFlags      = AREA_DRAW_SORTED_RECORDS;
@@ -36,6 +44,9 @@ MATCH void Menu_NameEntryPick(void) {
     s32 input;
 
     Menu_DrawNameEntryScreen();
+#ifdef BOF3_GODOT_ONLINE
+    Online_SetupInput();
+#endif
     input = INPUT_REPEATED(g_PadStates[0].pressed, (INPUT_DIRECTIONAL | PADL1 | PADL2 | PADR1 | PADR2));
     cell  = &g_NameEntryGrid[g_NameEntryGridPage][(s8)g_NameEntryGridRow][(s8)g_NameEntryGridCol];
     if (input & PADLup) {
@@ -105,6 +116,12 @@ MATCH void Menu_NameEntryPick(void) {
             case NAME_ENTRY_QUIT:
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
                 g_MenuCampStep      = 0;
+#ifdef BOF3_GODOT_ONLINE
+                if (Online_SetupStage() == SETUP_NAME) {
+                    Online_SetupChoose(Online_SetupCharacter(), SETUP_SELECT);
+                    return;
+                }
+#endif
                 g_GameEntrySubstate = 1;
                 break;
             case NAME_ENTRY_START:
@@ -162,7 +179,11 @@ MATCH void Menu_NameEntryPick(void) {
             }
             if (count == 0) {
                 for (slot = 0; slot < 5; slot++) {
+                    #ifdef BOF3_GODOT_ONLINE
+                    g_NameEntryDraft[slot] = g_SaveData.characters[g_CharSlot[Online_SetupCharacter()]].name[slot];
+#else
                     g_NameEntryDraft[slot] = g_SaveData.characters[0].name[slot];
+#endif
                 }
             } else if (count < 5) {
                 for (slot = 4; slot >= 0; slot--) {
@@ -173,7 +194,11 @@ MATCH void Menu_NameEntryPick(void) {
                 }
             }
             for (slot = 0; slot < 5; slot++) {
+#ifdef BOF3_GODOT_ONLINE
+                g_SaveData.characters[g_CharSlot[Online_SetupCharacter()]].name[slot] = g_NameEntryDraft[slot];
+#else
                 g_SaveData.characters[0].name[slot] = g_NameEntryDraft[slot];
+#endif
             }
             UI_ModeSet(UI_MODE_FADE_OUT);
             g_MenuCampStep += 1;
@@ -186,6 +211,9 @@ MATCH void Menu_NameEntryEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
         g_MenuCampStep      = 0;
         g_GameEntrySubstate = 4;
+#ifdef BOF3_GODOT_ONLINE
+        if (Online_SetupStage() == SETUP_NAME) Online_SetupChoose(Online_SetupCharacter(), SETUP_CONFIG);
+#endif
     } else {
         Menu_DrawNameEntryScreen();
     }

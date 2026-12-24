@@ -9,5 +9,5 @@ segments:
     subsegments:
       - [0x0, .rodata, area144_13]
       - [0x4, c, area144_13]
-      - [0x1180, .data, overlay_data]
+      - [0x1180, .data, area144_13]
   - [0x1D64]

@@ -74,3 +74,61 @@ WorldMapMessageRow g_AreaYraalBeforeNueWorldMapMessages[WORLD_MAP_MESSAGE_ROWS] 
     {{7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8}},
     {{14, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9}},
     {{19, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10}}};
+
+/* D_801F4F64 */
+PORT(const)
+Callback g_AreaYraalBeforeNueCellStepHandlers[WORLD_MAP_CELL_STEP_COUNT] = {
+    Area_SceneInitActor, Area_SelectWorldMapKeyScript, Area_WidenActor, Area_RequestRestartOnEntryChange,
+    Area_ActorZoomOut};
+/* D_801F4F78 */
+PORT(const) Callback g_AreaModeHandlers[WORLD_MAP_MODE_COUNT] = {Area_ActorNextStep, Area_UpdateHUD};
+/* D_801F4F80 */
+PORT(const)
+Callback g_AreaStepHandlers[AREA033_STEP_HANDLER_COUNT] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update,
+                                                           Area_SlideHUDBannerLeft};
+/* D_801F4F90 */
+PORT(const)
+Callback g_AreaSubStepHandlers[WORLD_MAP_HUD_STEP_COUNT] = {Area_SetScreenBottom, Area_HUDBoxSlideIn, Area_HUDBoxHold,
+                                                            Area_HUDBoxSlideOut};
+
+/* D_801F4FA0 */
+u8 g_AreaYraalBeforeNueHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES] ALIGNED(4) = {
+    0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08, 0x08, 0x60, 0x38, 0x10, 0x08, 0x68, 0x80, 0x18,
+    0x00, 0x38, 0x08, 0x18, 0x00, 0x50, 0x08, 0x08, 0x40, 0x50, 0x08, 0x08, 0x48, 0x50, 0x08, 0x08, 0x40, 0x58,
+    0x08, 0x08, 0x48, 0x58, 0x08, 0x08, 0x40, 0x60, 0x08, 0x08, 0x48, 0x60, 0x08, 0x08, 0x40, 0x68, 0x08, 0x08,
+    0x48, 0x68, 0x08, 0x08, 0x50, 0x50, 0x08, 0x08, 0x58, 0x50, 0x08, 0x08, 0x50, 0x58, 0x08, 0x08, 0x58, 0x58,
+    0x08, 0x08, 0x50, 0x60, 0x08, 0x08, 0x58, 0x60, 0x08, 0x08, 0x50, 0x68, 0x08, 0x08, 0x58, 0x68,
+};
+/* D_801F4FF8 */
+WorldMapMarker g_AreaYraalBeforeNueHUDMarkers[AREA_HUD_MARKER_COUNT] ALIGNED(4) = {
+    {0x0010, 6,  0x00},
+    {0x0080, 8,  0x00},
+    {0x0020, 10, 0x00},
+    {0x0040, 12, 0x00},
+    {0x0008, 14, 0x00},
+    {0x0004, 18, 0x00},
+};
+
+/* D_801F5010 */
+PORT(const)
+Callback g_AreaFlockModeHandlers[AREA033_FLOCK_MODE_COUNT] = {Area_ActorSpawnFlock, Area_ActorStartFlying,
+                                                              Area_ActorFly};
+
+/* D_801F501C */
+Vec2U16 g_FlockVelocity[FLOCK_FACING_COUNT] ALIGNED(4) = {
+    {0,     57344},
+    {57344, 0    },
+    {0,     8192 },
+    {8192,  0    }
+};
+/* D_801F502C */
+FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] ALIGNED(4) = {
+    {0x00, 0x00},
+    {0x00, 0x01},
+    {0x01, 0x00},
+    {0x01, 0x01}
+};
+/* D_801F5034 */
+PORT(const)
+Callback g_AreaMode2ModeHandlers[AREA033_MODE2_HANDLER_COUNT] ALIGNED(4) = {Area_StartCellActor,
+                                                                            Area_StepStreamSetDrawMode};

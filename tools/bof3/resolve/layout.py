@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import hashlib
-import os
+import posixpath
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -153,7 +153,7 @@ def source_stem(src_dir: str, name: str) -> str:
     """
     if "/" in name and not name.startswith("."):
         return f"src/{name}"
-    return os.path.normpath(f"{src_dir}/{name}")
+    return posixpath.normpath(f"{src_dir}/{name}")
 
 
 def outside_sources(document: dict[str, Any]) -> tuple[str, ...]:

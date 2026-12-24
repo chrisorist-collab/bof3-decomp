@@ -16,5 +16,5 @@ segments:
     subsegments:
       - [0x10, .rodata, focus]
       - [0x34, c, focus]
-      - [0x1804, .data, overlay_data]
+      - [0x1804, .data, focus]
   - [0x182C]

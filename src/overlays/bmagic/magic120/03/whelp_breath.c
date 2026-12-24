@@ -1,4 +1,3 @@
-/* magic120: one source file; the bytes show no boundary inside this image. */
 #include "magic120_03.h"
 
 #define BMAGIC_WHELP_BREATH_STREAM_STEP_COUNT 5
@@ -579,6 +578,11 @@ MATCH static void BMagic_WhelpBreathDrawShadeWedge(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
+/* D_801F0CA8 */
+PORT(const)
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_WhelpBreathStreamUpdate,
+                                                                            (Callback)BMagic_UpdateStep};
+
 /* D_801F0CB0 */
 static PORT(const) Callback s_BMagicWhelpBreathStreamStepHandlers[BMAGIC_WHELP_BREATH_STREAM_STEP_COUNT] = {
     BMagic_WhelpBreathStreamStart, BMagic_WhelpBreathStreamGrow, Effect_CountUpTimerCallSelector,
@@ -590,3 +594,15 @@ Callback BMagic_StepHandlers[BMAGIC_STEP_COUNT] = {BMagic_WhelpBreathActorStart,
                                                    BMagic_WhelpBreathActorLoop,  BMagic_WhelpBreathPuffsLoop,
                                                    BMagic_WhelpBreathPuffsEnd,   BMagic_WhelpBreathShadeFadeIn,
                                                    BMagic_WhelpBreathShadeHold,  BMagic_WhelpBreathShadeFadeOut};
+
+/* D_801F0CE4 */
+Vec3S32 g_BMagicWhelpBreathPuffOffsets[BMAGIC_WHELP_BREATH_PUFF_OFFSET_COUNT] ALIGNED(4) = {
+    {0, 0,      12582912},
+    {0, 32768,  0       },
+    {0, -32768, 0       }
+};
+/* D_801F0D08 */
+u8 g_BMagicWhelpBreathShadePhases[BMAGIC_WHELP_BREATH_SHADE_PHASE_COUNT] ALIGNED(4) = {0x30, 0x20, 0x10, 0x00};
+/* D_801F0D0C */
+u8 g_BMagicWhelpBreathPuffAges[BMAGIC_WHELP_BREATH_PUFF_AGE_COUNT] ALIGNED(4)       = {0x00, 0x00, 0x00, 0x00,
+                                                                                       0x00, 0x00, 0x00, 0x00};

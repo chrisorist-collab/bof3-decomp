@@ -17,7 +17,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x64, .data, battle_icon_palette]
+      - [0x64, .data, battle_party]
       - [0xA0, .rodata, battle_party]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_3
@@ -27,7 +27,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0xB8, .data, battle_drop_chances]
+      - [0xB8, .data, battle_damage_numbers]
       - [0x30C, .rodata, battle_damage_numbers]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: main
@@ -37,7 +37,7 @@ segments:
     align: 4
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
-      - [0x320, .data, battle_screen_flash_step_handlers]
+      - [0x320, .data, battle_flow]
       - [0x414, c, battle_flow]
       - [0x1054, c, battle_commands]
       - [0x1B40, c, battle_turns]

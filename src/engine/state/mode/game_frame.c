@@ -1,5 +1,6 @@
 /* The frame run of the scene, menu, ability menu and shisu modes. */
 #include "engine/game/00/game_00.h"
+#include "hooks/online.h"
 
 /* func_80199308 */
 MATCH void Game_RunSceneFrame(void) {

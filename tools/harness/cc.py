@@ -21,7 +21,9 @@ Objects are cached in ~/.cache/bof3-cc/<first two key digits>/<key>.obj, one fil
 holds the dependency paths and the object (BOF3_CC_CACHE_DIR moves it), keyed on the
 preprocessed source, the arguments and the hashes of GCC, maspsx, DMPSX and the assembler, so
 every worktree shares them; the first compiler of a key writes it and the rest wait on a lock
-file that is deleted when the compile ends. BOF3_CC_CACHE=0 turns the cache off; scratch
+file that is deleted when the compile ends. A direct-mode index in `.direct` records each key's
+watched source, headers and include directories, so an unchanged compile skips preprocessing and
+copies the object straight from the cache. BOF3_CC_CACHE=0 turns the cache off; scratch
 measurements (`MATCH_SRC`) set it, so one-off variants never enter the cache.
 
 The cache holds at most BOF3_CC_MAX_ENTRIES entries (default 30000) and BOF3_CC_MAX_BYTES
@@ -37,10 +39,12 @@ import contextlib
 import fcntl
 import glob
 import hashlib
+import json
 import os
 import random
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -291,20 +295,80 @@ def tool_hashes():
         os.environ.get("PSX_AS")
         or f"{ROOT}/toolchains/psn00b_toolchain/bin/mipsel-none-elf-as"
     )
-    paths = [GCC, f"{GCC_DIR}/cc1", f"{GCC_DIR}/cpp", real_as, MASPSX, __file__]
+    paths = [
+        GCC,
+        f"{GCC_DIR}/cc1",
+        f"{GCC_DIR}/cpp",
+        real_as,
+        MASPSX,
+        __file__,
+        # cc.py imports ids at startup and dmpsx during translation; both only import the
+        # standard library, so this is the full local import closure.
+        f"{_TOOLS}/harness/__init__.py",
+        f"{_TOOLS}/harness/dmpsx.py",
+        f"{_TOOLS}/bof3/__init__.py",
+        f"{_TOOLS}/bof3/resolve/__init__.py",
+        f"{_TOOLS}/bof3/resolve/ids.py",
+    ]
     paths += sorted(glob.glob(f"{ROOT}/third_party/maspsx/maspsx/*.py"))
     paths += sorted(glob.glob(f"{ROOT}/tools/psxdecomp/*.py"))
-    return [file_hash(path) for path in paths if os.path.isfile(path)]
+    memo_path = os.path.join(CACHE_DIR, ".tools.json")
+    try:
+        with open(memo_path, encoding="utf-8") as handle:
+            records = json.load(handle)
+    except (OSError, ValueError):
+        records = {}
+    if not isinstance(records, dict):
+        records = {}
+    dirty = False
+    hashes = []
+    for path in paths:
+        if not os.path.isfile(path):
+            continue
+        try:
+            info = os.stat(path)
+        except OSError:
+            continue
+        signature = [info.st_size, info.st_mtime_ns, info.st_ctime_ns, info.st_ino]
+        record = records.get(path)
+        if (
+            isinstance(record, dict)
+            and record.get("signature") == signature
+            and isinstance(record.get("hash"), str)
+        ):
+            digest = record["hash"]
+        else:
+            digest = file_hash(path)
+            records[path] = {"signature": signature, "hash": digest}
+            dirty = True
+        hashes.append(digest)
+    if dirty:
+        try:
+            os.makedirs(CACHE_DIR, exist_ok=True)
+            temporary = f"{memo_path}.{os.getpid()}.tmp"
+            with open(temporary, "w", encoding="utf-8") as handle:
+                json.dump(records, handle, sort_keys=True)
+            os.replace(temporary, memo_path)
+        except OSError:
+            pass
+    return hashes
 
 
-def cache_key(plan, gcc_args, env):
-    """Return the cache key of a compile, or None when the cache cannot vouch for it."""
-    pre = run([GCC, *gcc_args, "-E", plan["source"]], env=env, stdout=subprocess.PIPE)
-    if pre.returncode:
-        return None
-    text = pre.stdout
-    search = [ROOT] + [item[2:] for item in plan["as"] if item.startswith("-I")]
-    parts = [
+DIRECT_VERSION = 1
+DIRECT_DIR = ".direct"
+DIRECT_ENV = (
+    "CPATH",
+    "C_INCLUDE_PATH",
+    "CPLUS_INCLUDE_PATH",
+    "OBJC_INCLUDE_PATH",
+    "GCC_EXEC_PREFIX",
+    "COMPILER_PATH",
+)
+
+
+def _key_parts(plan, gcc_args):
+    """Return the argument strings that identify a compile apart from its preprocessed text."""
+    return [
         plan["version"],
         str(plan["div"]),
         plan["source"],
@@ -312,6 +376,16 @@ def cache_key(plan, gcc_args, env):
         "--",
         *plan["as"],
     ]
+
+
+def cache_key(plan, gcc_args, env, tools=None, watch=None):
+    """Return the cache key of a compile, or None when the cache cannot vouch for it."""
+    pre = run([GCC, *gcc_args, "-E", plan["source"]], env=env, stdout=subprocess.PIPE)
+    if pre.returncode:
+        return None
+    text = pre.stdout
+    search = [ROOT] + [item[2:] for item in plan["as"] if item.startswith("-I")]
+    parts = _key_parts(plan, gcc_args)
     key = hashlib.sha1(text)
     for name in sorted(set(inline_includes(text.decode("utf-8", "replace")))):
         found = next(
@@ -320,27 +394,159 @@ def cache_key(plan, gcc_args, env):
         if found is None:
             return None
         key.update(f"{name}\0{file_hash(found)}\0".encode())
-    for part in [*parts, *tool_hashes()]:
+        if watch is not None:
+            watch.append(found)
+    for part in [*parts, *(tool_hashes() if tools is None else tools)]:
         key.update(part.replace(ROOT, "<root>").encode() + b"\0")
     return key.hexdigest()
 
 
+def _watch_rel(path):
+    """Return a path relative to ROOT when possible so worktrees share direct entries."""
+    absolute = os.path.abspath(path)
+    try:
+        relative = os.path.relpath(absolute, ROOT)
+    except ValueError:
+        return absolute
+    if relative == os.pardir or relative.startswith(os.pardir + os.sep):
+        return absolute
+    return relative
+
+
+def _watch_abs(relative):
+    return relative if os.path.isabs(relative) else os.path.join(ROOT, relative)
+
+
+def _path_sig(path, kind):
+    """Return the size and mtime of a file or directory, or None when absent or wrong kind."""
+    try:
+        info = os.stat(path)
+    except OSError:
+        return None
+    if kind == "d" and not stat.S_ISDIR(info.st_mode):
+        return None
+    if kind == "f" and not stat.S_ISREG(info.st_mode):
+        return None
+    return [info.st_size, info.st_mtime_ns]
+
+
+def _include_dirs(gcc_args, source):
+    """Return the directories GCC searches for includes, including the source directory."""
+    dirs = [os.path.dirname(os.path.abspath(source)) or "."]
+    items = iter(gcc_args)
+    for arg in items:
+        if arg in ("-I", "-isystem", "-iquote", "-idirafter"):
+            value = next(items, None)
+            if value is not None:
+                dirs.append(value)
+        elif arg.startswith("-I") and len(arg) > 2:
+            dirs.append(arg[2:])
+        elif arg.startswith("-isystem") and len(arg) > len("-isystem"):
+            dirs.append(arg[len("-isystem") :])
+    return dirs
+
+
+def direct_key(plan, gcc_args, tools, env):
+    """Return the direct-mode key of a compile from its arguments and tools alone."""
+    digest = hashlib.sha1()
+    digest.update(f"direct-{DIRECT_VERSION}\0".encode())
+    for part in [*_key_parts(plan, gcc_args), *tools]:
+        digest.update(part.replace(ROOT, "<root>").encode() + b"\0")
+    for name in DIRECT_ENV:
+        digest.update(f"{name}={env.get(name, '')}\0".encode())
+    return digest.hexdigest()
+
+
+def direct_path(key):
+    return os.path.join(CACHE_DIR, DIRECT_DIR, key)
+
+
+def take_direct(plan, key, build_dir):
+    """Copy a cached object through the direct index when every watched input is unchanged."""
+    try:
+        with open(direct_path(key), encoding="utf-8") as handle:
+            entry = json.load(handle)
+    except (OSError, ValueError):
+        return False
+    if (
+        not isinstance(entry, dict)
+        or entry.get("version") != DIRECT_VERSION
+        or not isinstance(entry.get("key"), str)
+        or len(entry["key"]) != 40
+        or not isinstance(entry.get("watch"), list)
+    ):
+        return False
+    for item in entry["watch"]:
+        if not isinstance(item, list) or len(item) != 3:
+            return False
+        relative, kind, signature = item
+        if not isinstance(relative, str) or kind not in ("f", "d"):
+            return False
+        if _path_sig(_watch_abs(relative), kind) != signature:
+            return False
+    stored = os.path.join(CACHE_DIR, entry["key"][:2], f"{entry['key']}.obj")
+    if take_cached(plan, stored, build_dir) is None:
+        return False
+    with contextlib.suppress(OSError):
+        os.utime(direct_path(key))
+    return True
+
+
+def store_direct(key, object_key, plan, gcc_args, deps, inline):
+    """Record the object key and every file or directory that decides the preprocessed key."""
+    paths = []
+    seen = set()
+
+    def add(path, kind):
+        relative = _watch_rel(path)
+        marker = (relative, kind)
+        if marker in seen:
+            return
+        seen.add(marker)
+        paths.append([relative, kind, _path_sig(_watch_abs(relative), kind)])
+
+    add(plan["source"], "f")
+    for dep in deps or []:
+        add(dep, "f")
+        parent = os.path.dirname(dep)
+        if parent:
+            add(parent, "d")
+    for path in inline:
+        add(path, "f")
+    for directory in _include_dirs(gcc_args, plan["source"]):
+        add(directory, "d")
+    folder = os.path.dirname(direct_path(key))
+    try:
+        os.makedirs(folder, exist_ok=True)
+        temporary = f"{direct_path(key)}.{os.getpid()}.tmp"
+        with open(temporary, "w", encoding="utf-8") as handle:
+            json.dump(
+                {"version": DIRECT_VERSION, "key": object_key, "watch": paths},
+                handle,
+                sort_keys=True,
+            )
+        os.replace(temporary, direct_path(key))
+    except OSError:
+        pass
+
+
 def take_cached(plan, stored, build_dir):
-    """Copy the cached object to the output and rewrite the depfile; false on a miss."""
+    """Copy the cached object to the output and rewrite the depfile; None on a miss."""
     try:
         with open(stored, "rb") as handle:
             head, data = handle.read().split(b"\n", 1)
         size = int(head)
     except (FileNotFoundError, ValueError):
-        return False
+        return None
     os.makedirs(os.path.dirname(plan["output"]) or ".", exist_ok=True)
     with open(plan["output"], "wb") as out:
         out.write(data[size:])
+    deps = data[:size].decode().splitlines()
     if plan["depfile"]:
-        write_depfile(plan, data[:size].decode().splitlines(), build_dir)
+        write_depfile(plan, deps, build_dir)
     with contextlib.suppress(OSError):
         os.utime(stored)  # the prune evicts the entry used longest ago
-    return True
+    return deps
 
 
 def store_cached(stored, plan, deps):
@@ -377,9 +583,17 @@ def locked(path):
 
 def cached_compile(plan, gcc_args, env, tmp, build_dir):
     """Compile through the shared object cache; return the exit status."""
-    key = None
-    if os.environ.get("BOF3_CC_CACHE") != "0":
-        key = cache_key(plan, gcc_args, env)
+    if os.environ.get("BOF3_CC_CACHE") == "0":
+        status, deps = compile_one(plan, gcc_args, env, tmp)
+        if status == 0 and plan["depfile"]:
+            write_depfile(plan, deps, build_dir)
+        return status
+    tools = tool_hashes()
+    direct = direct_key(plan, gcc_args, tools, env)
+    if take_direct(plan, direct, build_dir):
+        return 0
+    inline = []
+    key = cache_key(plan, gcc_args, env, tools, inline)
     if key is None:
         status, deps = compile_one(plan, gcc_args, env, tmp)
         if status == 0 and plan["depfile"]:
@@ -388,15 +602,23 @@ def cached_compile(plan, gcc_args, env, tmp, build_dir):
     # One subdirectory per two hex digits: a flat directory of millions of entries fills ext4's index.
     folder = os.path.join(CACHE_DIR, key[:2])
     stored = os.path.join(folder, f"{key}.obj")
-    if take_cached(plan, stored, build_dir):
+    cached = take_cached(plan, stored, build_dir)
+    if cached is not None:
+        if cached or plan["depfile"] is not None:
+            store_direct(direct, key, plan, gcc_args, cached, inline)
         return 0
     os.makedirs(folder, exist_ok=True)
     with locked(os.path.join(folder, f"{key}.lock")):
-        if take_cached(plan, stored, build_dir):
+        cached = take_cached(plan, stored, build_dir)
+        if cached is not None:
+            if cached or plan["depfile"] is not None:
+                store_direct(direct, key, plan, gcc_args, cached, inline)
             return 0
         status, deps = compile_one(plan, gcc_args, env, tmp)
         if status == 0:
             store_cached(stored, plan, deps)
+            if deps is not None and (deps or plan["depfile"] is not None):
+                store_direct(direct, key, plan, gcc_args, deps, inline)
             if plan["depfile"]:
                 write_depfile(plan, deps, build_dir)
     if status == 0 and random.randrange(PRUNE_ONE_IN) == 0:
@@ -405,7 +627,7 @@ def cached_compile(plan, gcc_args, env, tmp, build_dir):
     return status
 
 
-KEY_SUBDIRS = ("plain", "rows", "c32", "hazards")
+KEY_SUBDIRS = ("psx-plain", "host-c32", "host-c64", DIRECT_DIR)
 
 
 def _folders():
@@ -426,7 +648,7 @@ def _scan(folder, deadline):
     A file is stray when it is not an entry: an object or depfile of the old two-file layout,
     or a lock or temporary file older than STALE."""
     entries, strays, now = [], 0, time.time()
-    with os.scandir(folder) as items:
+    with contextlib.suppress(FileNotFoundError), os.scandir(folder) as items:
         for item in items:
             if time.monotonic() > deadline:
                 return entries, strays, False
@@ -493,18 +715,22 @@ def prune(deadline=float("inf")):
 
 def stats():
     """Return the cache's entries, bytes and inodes (every file and folder in it)."""
+    if not os.path.isdir(CACHE_DIR):
+        return f"0 entries, 0 bytes, 0 keys, 0 inodes in {CACHE_DIR}"
     objects, key_folders = _folders()
     key_set = set(key_folders)
     entries = size = keys = inodes = 0
     for folder in [CACHE_DIR, *objects, *key_folders]:
-        with os.scandir(folder) as items:
+        with contextlib.suppress(FileNotFoundError), os.scandir(folder) as items:
             for item in items:
                 inodes += 1
                 if folder in key_set:
                     keys += 1
                 elif ENTRY.match(item.name):
                     entries, size = entries + 1, size + item.stat().st_size
-    return f"{entries} entries, {size} bytes, {keys} plain keys, {inodes} inodes in {CACHE_DIR}"
+    return (
+        f"{entries} entries, {size} bytes, {keys} keys, {inodes} inodes in {CACHE_DIR}"
+    )
 
 
 def compiler_env(tmp: str) -> dict[str, str]:

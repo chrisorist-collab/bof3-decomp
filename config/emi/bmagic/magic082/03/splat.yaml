@@ -15,12 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x1C, c, steroids]
-      - [0x3B4, c, effect_brighten_palette]
-      - [0x14DC, c, bmagic_buff_spike_spin]
-      - [0x1660, c, bmagic_buff_spike_orbit]
-      - [0x17E0, c, bmagic_buff_spike_draw]
-      - [0x1E84, c, bmagic_set_x_fixed]
-      - [0x209C, .data, bmagic_set_x_fixed]
-      - [0x2114, .data, effect_brighten_palette]
-      - [0x2128, .data, overlay_data]
+      - [0x209C, .data, steroids]
   - [0x2140]

@@ -1,5 +1,6 @@
 /* The ailment actors and the battler ghosts. */
 #include "battle_03.h"
+#include "platform/seams.h"
 
 static void Battle_CopyBattlerGhost(void);
 
@@ -144,6 +145,7 @@ MATCH void Battle_UpdateBattlerGhost(void) {
     Callback handlers[BATTLE_GHOST_MODE_COUNT];
 
     handlers[0] = Battle_CopyBattlerGhost;
+    Seam_GuardIndexVoid(SELF(PartyMember)->header.mode, 1);
     handlers[SELF(PartyMember)->header.mode]();
 }
 

@@ -9,9 +9,6 @@ segments:
     subsegments:
       - [0x0, .rodata, overlay_header]
       - [0x4, c, area152_13]
-      - [0x324, c, world_map_start_scene]
-      - [0x3B0, c, area_screen]
-      - [0x1388, c, area_flock]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code

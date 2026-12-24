@@ -1,5 +1,6 @@
 /* The encounter build, pick, roll and placement of party and enemies. */
 #include "engine/game/00/game_00.h"
+#include "platform/seams.h"
 
 #define ENCOUNTER_REACH_PAD_BYTES 0x20
 
@@ -136,8 +137,9 @@ MATCH static bool Area_EncounterPlaceParty(void) {
     for (; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
         s_PartySlotOrder[i] = i;
         slot->active        = 0;
-        if ((g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][i]] == 2) ||
-            (g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][i]] == 6)) {
+        if (SEAM_EXPR(1, i < count && g_SaveData.party.order[PARTY_ORDER_BATTLE][i] < CHAR_ID_SLOT_COUNT) &&
+            ((g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][i]] == 2) ||
+             (g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][i]] == 6))) {
             slot->key = 1;
         } else {
             slot->key = 0;

@@ -1,6 +1,13 @@
 cmake_minimum_required(VERSION 3.24)
 project(bof3-decomp VERSION 0.1.0 LANGUAGES NONE)
 
+# The optional Godot host is an independent build directory, without retail generators.
+option(BUILD_GODOT_EXTENSION "Configure the standalone Godot host extension" OFF)
+if(BUILD_GODOT_EXTENSION)
+  add_subdirectory(godot)
+  return()
+endif()
+
 # A stale parent or cache would silently select the standalone SDK and interpreter.
 get_cmake_property(_obsolete_options VARIABLES)
 list(FILTER _obsolete_options INCLUDE REGEX "^REBOF3_")
@@ -115,6 +122,11 @@ endif()
 # The C sources of every image, from the committed layouts alone: no disc, no compiler. A
 # consumer that compiles the game's C reads this instead of a compile database.
 if(DECOMP_PYTHON)
+  # The configure-time generators: edits must trigger reconfigure.
+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    "${TOOLS}/build/emit_units.py"
+    "${TOOLS}/build/emit_images.py"
+  )
   execute_process(
     COMMAND "${DECOMP_PYTHON}" "${TOOLS}/build/emit_units.py" --output "${BLD}/units.tsv"
     WORKING_DIRECTORY "${ROOT}"
@@ -137,13 +149,19 @@ endif()
 include("${ROOT}/cmake/native.cmake")
 include(CheckLanguage)
 check_language(C)
+option(BOF3_DECOMP_CCACHE "Use ccache as the host C compiler launcher" ON)
+if(BOF3_DECOMP_CCACHE AND NOT CMAKE_C_COMPILER_LAUNCHER)
+  find_program(BOF3_DECOMP_CCACHE_PROGRAM NAMES ccache)
+  if(BOF3_DECOMP_CCACHE_PROGRAM)
+    set(CMAKE_C_COMPILER_LAUNCHER "${BOF3_DECOMP_CCACHE_PROGRAM}")
+  endif()
+endif()
 if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
   enable_language(C)
 endif()
 _decomp_native_targets()
 
 # Compiler flags and header probes (available whenever the compiler is installed, even disc-free).
-set(HEADERS_LIST "")
 if(HAVE_COMPILER)
   # Run as a script: `python -m` would put the working directory, the build directory,
   # first on the import path, and its modification time changes with every object.
@@ -378,11 +396,13 @@ if(HAVE_GAME)
     "${TOOLS}/bof3/link/inputs.py"
   )
 
+  set(SYMS_OUTPUTS "")
+  set(SYMS_DEPS "${SYMS_TOOL_DEPS}")
+  set(SYMS_TARGETS "")
   set(IMAGE_BINS "")
   set(ENGINE_BINS "")
   set(OVERLAY_BINS "")
   set(CHECKSUMS "")
-  set(ARCHIVE_EMIS "")
 
   foreach(image IN LISTS UNIT_IMAGES)
     set(flat "${UNIT_FLAT_${image}}")
@@ -396,17 +416,11 @@ if(HAVE_GAME)
       "${ROOT}/build/asm/${image}/undefined_syms_auto.txt"
       "${ROOT}/build/asm/${image}/undefined_funcs_auto.txt"
     )
-    add_custom_command(
-      OUTPUT "${BLD}/${flat}.syms.ld"
-      COMMAND "${VENV_PYTHON}" "${TOOLS}/build/link_symbols.py" --root "${ROOT}" --build-dir "${BLD}"
-              --target "${image}" --output "${BLD}/${flat}.syms.ld"
-      DEPENDS ${objs} ${sym_maps} ${link_inputs}
-              "${ROOT}/build/ld/${flat}.maps"
-              "${ROOT}/config/${image}/splat.yaml"
-              ${SYMS_TOOL_DEPS}
-      WORKING_DIRECTORY "${ROOT}"
-      VERBATIM
-    )
+    list(APPEND SYMS_OUTPUTS "${BLD}/${flat}.syms.ld")
+    list(APPEND SYMS_TARGETS "${image}")
+    list(APPEND SYMS_DEPS ${objs} ${sym_maps} ${link_inputs}
+      "${ROOT}/build/ld/${flat}.maps"
+      "${ROOT}/config/${image}/splat.yaml")
     set(ld_args "")
     foreach(inp IN LISTS link_inputs)
       list(APPEND ld_args -T "${inp}")
@@ -459,6 +473,17 @@ if(HAVE_GAME)
       VERBATIM
     )
   endforeach()
+
+  if(SYMS_OUTPUTS)
+    add_custom_command(
+      OUTPUT ${SYMS_OUTPUTS}
+      COMMAND "${VENV_PYTHON}" "${TOOLS}/build/link_symbols.py" --root "${ROOT}" --build-dir "${BLD}"
+              --all ${SYMS_TARGETS}
+      DEPENDS ${SYMS_DEPS}
+      WORKING_DIRECTORY "${ROOT}"
+      VERBATIM
+    )
+  endif()
 
   add_custom_target(images ALL DEPENDS ${IMAGE_BINS})
   add_custom_target(engine DEPENDS ${ENGINE_BINS})

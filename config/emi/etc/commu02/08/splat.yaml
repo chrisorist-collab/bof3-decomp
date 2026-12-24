@@ -8,10 +8,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, .data, overlay_header]
-      - [0x4, .data, overlay_data_1]
-      - [0x50, c, casino_high_low]
-      - [0x388, c, bet_row]
-      - [0x76C, c, fairy_casino]
+      - [0x50, c, fairy_casino]
       - [0x838C, c, menu_windows]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_3

@@ -8,8 +8,7 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x0, .rodata, overlay_header]
-      - [0x4, .rodata, area_dolphin]
+      - [0x4, .rodata, area175_13]
       - [0x18, c, area175_13]
-      - [0x4CC, c, area_dolphin]
-      - [0x19EC, .data, area_dolphin]
+      - [0x19EC, .data, area175_13]
   - [0x2790]
