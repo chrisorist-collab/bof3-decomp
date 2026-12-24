@@ -8,5 +8,11 @@ if not defined VS (
 call "%VS%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64
 if errorlevel 1 exit /b 1
 set "PATH=%VS%\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;%VS%\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;%PATH%"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Build-Windows.ps1" %*
+where pwsh.exe >nul 2>&1
+if not errorlevel 1 (
+ pwsh.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Build-Windows.ps1" %*
+) else (
+ set "PSModulePath=%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules;%ProgramFiles%\WindowsPowerShell\Modules"
+ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Build-Windows.ps1" %*
+)
 exit /b %errorlevel%
