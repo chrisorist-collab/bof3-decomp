@@ -23,6 +23,9 @@ extern const Offset2 g_FormationPartyOffsets[FORMATION_COUNT * PARTY_SLOT_COUNT]
 /* The scheduler and the provider exchange copies at VBlank boundaries. */
 static Bof3OnlineOutput online;
 static Bof3OnlineInput inbound;
+static SaveData debug_travel_save;
+static int debug_travel_destination=-1;
+static int debug_scene_entry=-1;
 static Actor remote_actor;
 static int remote_id, remote_character;
 extern const u8 g_CharFootprintFlags[CHAR_ID_SLOT_COUNT];
@@ -106,13 +109,22 @@ static MOD_HELPER u8* Online_AssetSection(int family, int character) {
 static int enabled;
 #define ONLINE_AREA_BYTES 0x28000
 /* No map file paths or executable data reach this native boundary. */
-static MOD_HELPER int Online_AreaIndex(int id) { return id==0?0:id==9?1:id==23?2:-1; }
+#define ONLINE_CUSTOM_AREA 200
+#define ONLINE_CUSTOM_CARRIER AREA_ID_CEDAR_WOODS_BEFORE_NUE
+static MOD_HELPER int Online_AreaIndex(int id) { return id==0?0:id==9?1:id==23?2:id==ONLINE_CUSTOM_AREA?3:-1; }
+static MOD_HELPER int Online_PhysicalArea(int id) {return id==ONLINE_CUSTOM_AREA?ONLINE_CUSTOM_CARRIER:id;}
 static MOD_HELPER unsigned Online_SetupSize(int id) { return id==0?2180:id==9?328:id==23?304:0; }
-#define ONLINE_MAP_SLOTS 3
+#define ONLINE_MAP_SLOTS 4
 static u8 online_original_area[ONLINE_MAP_SLOTS][ONLINE_AREA_BYTES];
 static u8 online_modified_area[ONLINE_MAP_SLOTS][ONLINE_AREA_BYTES];
-static size_t online_area_size[ONLINE_MAP_SLOTS];
+static size_t online_area_size[ONLINE_MAP_SLOTS], online_area_modified_size[ONLINE_MAP_SLOTS];
 static int online_area_failed, online_area_current = -1, online_area_applied;
+/* Per-cell hosted floor material IDs, never inserted into the native grid or
+ * shared descriptor chains. Only the independently validated auth installer
+ * writes these. The retail tile word still determines ordering and wall links. */
+static u16 online_floor_material[ONLINE_MAP_SLOTS][256*256];
+static u16 online_wall_material[ONLINE_MAP_SLOTS][2][256*256];
+static unsigned online_floor_count[ONLINE_MAP_SLOTS];
 /* Private editor entry only: derive anchor/facing from the original
  * unconditional Nue Cave -> Mount Glaus GameLocale, never Cedar defaults. */
 static MOD_HELPER const GameLocale* Online_PrivateMountEntry(void) {
@@ -129,18 +141,93 @@ static MOD_HELPER const GameLocale* Online_PrivateMountEntry(void) {
     return NULL;
 }
 static unsigned online_setup_counts[ONLINE_MAP_SLOTS], online_setup_sizes[ONLINE_MAP_SLOTS];
-__declspec(dllexport) MOD_HELPER int bof3_online_install_area_v1(int id,const u8* original,const u8* modified,size_t size) {
+#define ONLINE_EXIT_EDITS 128
+typedef struct OnlineExitEdit { u32 row,choice,area,x2,y2,facing; } OnlineExitEdit;
+static OnlineExitEdit online_exit_edits[ONLINE_MAP_SLOTS][ONLINE_EXIT_EDITS];
+static unsigned online_exit_counts[ONLINE_MAP_SLOTS];
+typedef struct OnlineInboundEdit { u32 source,row,original,target,x2,y2,facing,threshold; } OnlineInboundEdit;
+static OnlineInboundEdit online_inbound[ONLINE_EXIT_EDITS];
+static unsigned online_inbound_count;
+static unsigned blank_count;
+static int blank_area_id=-1;
+static int destination;
+static u32 blank_spawn[3];
+static OnlineExitEdit blank_links[ONLINE_EXIT_EDITS];
+/* 4800 bytes for 9600 authored cells, below the 0x1800-byte width arena. */
+static u8 blank_width[(BOF3_CUSTOM_MAX_CELLS+1)/2];
+static size_t blank_width_size;
+static int blank_camera_enabled;
+static u32 blank_camera_bounds[4];
+static int blank_settings_enabled,blank_default_rate,blank_music_cue=-1,blank_rate_seen=-1;
+static unsigned blank_zone_count;
+static u32 blank_zones[16][5];
+typedef struct BlankSign {
+    u32 x,y;
+    u16 condition;
+    u8 lengths[3],lines[3][30];
+} BlankSign;
+static BlankSign blank_signs[32];
+static unsigned blank_sign_count;
+static int blank_sign_prompt=-1,blank_sign_released;
+static int online_exit_pending=-1;
+static int online_exit_threshold=0;
+static u32 online_exit_x,online_exit_y;
+/* Logical IDs are used only at the ONLINE boundary. Native scenario,
+ * archive slots, encounter tables and live SaveData use physical 0..199.
+ * A pending authorized destination wins over the resident carrier identity. */
+static MOD_HELPER int Online_LogicalCurrent(void) {
+    if(g_GameAreaId==ONLINE_CUSTOM_CARRIER&&online_area_current==ONLINE_CUSTOM_AREA&&online_area_applied)return ONLINE_CUSTOM_AREA;
+    return g_GameAreaId;
+}
+static MOD_HELPER int Online_LogicalTarget(int physical) {
+    if(physical!=ONLINE_CUSTOM_CARRIER||!Online_InField())return physical;
+    if(online_exit_pending>=0)return online_exit_pending==ONLINE_CUSTOM_AREA?ONLINE_CUSTOM_AREA:physical;
+    if(online.phase==BOF3_ONLINE_LOADING)return destination==ONLINE_CUSTOM_AREA?ONLINE_CUSTOM_AREA:physical;
+    return online.area==ONLINE_CUSTOM_AREA&&online_area_current==ONLINE_CUSTOM_AREA?ONLINE_CUSTOM_AREA:physical;
+}
+static MOD_HELPER int Online_CustomAreaInstalled(int id) {
+    return id==ONLINE_CUSTOM_AREA&&blank_area_id==id&&blank_count&&online_area_size[3];
+}
+MOD_HELPER int Online_ForceCarrierReload(u16 physical) {
+    return Online_InField()&&physical==ONLINE_CUSTOM_CARRIER&&Online_LogicalTarget(physical)!=online_area_current;
+}
+static MOD_HELPER void Online_ClearExitEdits(void) {
+    blank_count=0;blank_width_size=0;blank_area_id=-1;blank_camera_enabled=0;blank_settings_enabled=0;blank_zone_count=0;blank_music_cue=-1;blank_rate_seen=-1;blank_sign_count=0;blank_sign_prompt=-1;blank_sign_released=0;
+    memset(online_exit_counts,0,sizeof(online_exit_counts));online_inbound_count=0;
+    online_exit_pending=-1;online_exit_threshold=0;
+}
+__declspec(dllexport) MOD_HELPER int bof3_online_install_area_v2(int id,const u8* original,size_t size,const u8* modified,size_t modified_size) {
     int index;
     if(online.phase!=BOF3_ONLINE_AUTH)return 0;
-    if(id==-1){memset(online_area_size,0,sizeof(online_area_size));memset(online_setup_counts,0,sizeof(online_setup_counts));memset(online_setup_sizes,0,sizeof(online_setup_sizes));online_area_failed=0;online_area_current=-1;online_area_applied=0;return 1;}
-    if(Online_AreaIndex(id)<0||!original||!modified||size<0x30||size>ONLINE_AREA_BYTES)return 0;
+    if(id==-1){memset(online_floor_count,0,sizeof(online_floor_count));memset(online_floor_material,0,sizeof(online_floor_material));memset(online_wall_material,0,sizeof(online_wall_material));memset(online_area_size,0,sizeof(online_area_size));memset(online_area_modified_size,0,sizeof(online_area_modified_size));memset(online_setup_counts,0,sizeof(online_setup_counts));memset(online_setup_sizes,0,sizeof(online_setup_sizes));Online_ClearExitEdits();online_area_failed=0;online_area_current=-1;online_area_applied=0;return 1;}
+    if(Online_AreaIndex(id)<0||!original||!modified||size<0x30||size>ONLINE_AREA_BYTES||modified_size<size||modified_size>ONLINE_AREA_BYTES)return 0;
     index=Online_AreaIndex(id);
     memcpy(online_original_area[index],original,size);
-    memcpy(online_modified_area[index],modified,size);
+    memcpy(online_modified_area[index],modified,modified_size);
+    online_area_modified_size[index]=modified_size;
     online_area_size[index]=size;
     return 1;
 }
 
+__declspec(dllexport) MOD_HELPER int bof3_online_install_floor_v1(int area,const u32* edits,size_t count) {
+    const int index=Online_AreaIndex(area);
+    unsigned i,w,h,x,y,material,side,raw;
+    if(online.phase!=BOF3_ONLINE_AUTH||index<0||!online_area_size[index]||!edits||!count||count>(area==ONLINE_CUSTOM_AREA?3*BOF3_CUSTOM_MAX_CELLS:4096))return 0;
+    w=online_modified_area[index][0];h=online_modified_area[index][1];
+    if(w<3||h<3||count>3u*(w-2)*(h-2))return 0;
+    memset(online_floor_material[index],0,sizeof(online_floor_material[index]));
+    memset(online_wall_material[index],0,sizeof(online_wall_material[index]));
+    for(i=0;i<count;++i){
+        u16* dest;
+        x=edits[i*3]&255u;side=edits[i*3]>>8;y=edits[i*3+1];raw=edits[i*3+2];material=raw&0x7ffu;
+        if(x<1||x>=w-1||y<1||y>=h-1||material<1u+128u*index||material>(area==ONLINE_CUSTOM_AREA?2047u:128u+128u*index)||side>2||(raw&~(0x7ffu|0x40004000u|BOF3_WALL_SUPPRESS_FLAG))||(side&&(raw&0x4000u))||((raw&BOF3_WALL_SUPPRESS_FLAG)&&(side!=2||area!=ONLINE_CUSTOM_AREA||(raw&0x40004000u))))return 0;
+        dest=side?&online_wall_material[index][side-1][y*w+x]:&online_floor_material[index][y*w+x];
+        if(*dest)return 0;
+        *dest=(u16)(material|((raw&0x40000000u)?(side?0x4000u:0x8000u):0)|(side?0:(raw&0x4000u))|((raw&BOF3_WALL_SUPPRESS_FLAG)?0x8000u:0));
+    }
+    online_floor_count[index]=(unsigned)count;
+    return 1;
+}
 /* Source-verified setup array bounds in mcneil.c and payload.c. All bytes
  * must agree with the local disc before any edited record can be selected. */
 #define ONLINE_SETUP_BYTES 2180
@@ -155,6 +242,7 @@ __declspec(dllexport) MOD_HELPER int bof3_online_install_setup_v1(int id,const u
     index=Online_AreaIndex(id);
     online_setup_counts[index]=online_setup_sizes[index]=0;
     if(!bytes&&!count)return 1;
+    if(id<0||id>=AREA_COUNT)return 0; // No native setup stream exists for logical AREA200.
     n=Online_SetupSize(id);
     if(bytes!=n || !source || (count&&!edits) || !g_AreaLoads[id] || !((AreaLoad**)g_AreaLoads)[id]->setup_stream ||
        memcmp(((AreaLoad**)g_AreaLoads)[id]->setup_stream,source,n))return 0;
@@ -172,6 +260,282 @@ __declspec(dllexport) MOD_HELPER int bof3_online_install_setup_v1(int id,const u
     online_setup_counts[index]=(unsigned)count;
     return 1;
 }
+/* The worker independently derived the expected original link/choice words
+ * from its local disc. Verify the compiled native row before installation.
+ * Stored destinations are semantic half-cell coordinates only. */
+__declspec(dllexport) MOD_HELPER int bof3_online_install_exit_v1(int id,const u32* edits,size_t count) {
+    int index=Online_AreaIndex(id);
+    const AreaLoad* bank;
+    unsigned i,j;
+    if(online.phase!=BOF3_ONLINE_AUTH||index<0||id<0||id>=AREA_COUNT||!online_area_size[index]||!edits||!count||count>ONLINE_EXIT_EDITS)return 0;
+    bank=((AreaLoad**)g_AreaLoads)[id];
+    online_exit_counts[index]=0;
+    if(!bank||!bank->exits)return 0;
+    for(i=0;i<count;++i){
+        const u32* e=edits+13*i;
+        const GameLocale* link;
+        unsigned facing;
+        if(e[0]>bank->last_exit||Online_AreaIndex(e[2])<0||e[3]<2||e[3]>509||e[4]<2||e[4]>509||e[5]>7)return 0;
+        link=&((const GameLocale*)bank->exits)[e[0]];
+        if(memcmp(link,e+7,sizeof(*link)))return 0;
+        facing=link->type;
+        if(link->key==0xffff){
+            const GameLocaleChoice* choice;
+            if(!bank->exit_counts||!bank->exit_lists||e[6]!=bank->exit_counts[link->index]||e[1]>e[6])return 0;
+            choice=&((const GameLocaleChoice**)bank->exit_lists)[link->index][e[1]];
+            if(memcmp(choice,e+10,sizeof(*choice)))return 0;
+            facing=choice->facing;
+        }else if(e[1]!=0xffffffffu)return 0;
+        if(facing>7)return 0;
+        for(j=0;j<i;++j)if(online_exit_edits[index][j].row==e[0]&&online_exit_edits[index][j].choice==e[1])return 0;
+        online_exit_edits[index][i]=(OnlineExitEdit){e[0],e[1],e[2],e[3],e[4],e[5]};
+    }
+    online_exit_counts[index]=(unsigned)count;
+    return 1;
+}
+
+/* The worker independently verified the native source row from the local
+ * archive and the effective destination. Keep separate from hosted slots. */
+__declspec(dllexport) MOD_HELPER int bof3_online_install_inbound_v1(const u32* edits,size_t count) {
+    unsigned i,j;
+    if(online.phase!=BOF3_ONLINE_AUTH||!edits||!count||count>ONLINE_EXIT_EDITS||!Online_CustomAreaInstalled(ONLINE_CUSTOM_AREA))return 0;
+    online_inbound_count=0;
+    for(i=0;i<count;++i){
+        const u32* e=edits+8*i;
+        int index=Online_AreaIndex(e[0]);
+        if(e[0]>=AREA_COUNT||e[1]>255||e[2]>=AREA_COUNT||e[3]!=ONLINE_CUSTOM_AREA||
+           (index>=0&&online_area_size[index])||e[4]<2||e[4]>509||e[5]<2||e[5]>509||e[6]>7||e[7]>1)return 0;
+        for(j=0;j<i;++j)if(online_inbound[j].source==e[0]&&online_inbound[j].row==e[1])return 0;
+        online_inbound[i]=(OnlineInboundEdit){e[0],e[1],e[2],e[3],e[4],e[5],e[6],e[7]};
+    }
+    online_inbound_count=(unsigned)count;
+    return 1;
+}
+
+__declspec(dllexport) MOD_HELPER int bof3_online_install_blank_v1(int id,const u32* spawn,const u32* links,size_t count,const u8* width,size_t size) {
+    unsigned i,j,pending=0xffffffffu,alternatives=0;
+    const int index=Online_AreaIndex(id);
+    if(online.phase!=BOF3_ONLINE_AUTH||(id!=9&&id!=ONLINE_CUSTOM_AREA)||(blank_count&&blank_area_id!=id)||index<0||!online_area_size[index]||!spawn||!links||!width||
+       !count||count>ONLINE_EXIT_EDITS||size!=((size_t)online_modified_area[index][0]*online_modified_area[index][1]+1)/2||size>sizeof(blank_width)||spawn[2]>7)return 0;
+    memcpy(blank_spawn,spawn,sizeof(blank_spawn));
+    memset(blank_width,0,sizeof(blank_width));
+    memcpy(blank_width,width,size);blank_width_size=size;
+    for(i=0;i<count;i++){
+        const u32* e=links+6*i;
+        unsigned x=e[0]&255u,encoded=e[0]>>8,cell=(e[1]<<8)|x,tag;
+        if(x<1||x>=online_modified_area[index][0]-1u||e[1]<1||e[1]>=online_modified_area[index][1]-1u||(e[2]>=AREA_COUNT&&e[2]!=ONLINE_CUSTOM_AREA)||(e[5]&~0x137u)||((e[5]&0x30u)&&id!=ONLINE_CUSTOM_AREA)||((e[5]&0x100u)&&((e[2]>=AREA_COUNT&&!(id==ONLINE_CUSTOM_AREA&&e[2]==ONLINE_CUSTOM_AREA))||(!(e[5]&1)&&!(id==ONLINE_CUSTOM_AREA&&e[2]<AREA_COUNT)))))return 0;
+        if(pending!=0xffffffffu&&pending!=cell)return 0;
+        for(j=0;j<i;++j)if((blank_links[j].row&255u)==x&&blank_links[j].choice==e[1]&&
+            ((blank_links[j].row>>8)==0||blank_links[j].row==e[0]))return 0;
+        if(encoded){
+            tag=encoded-1;
+            if(tag>=0x4000u||((tag>>8)&31)>=20||(tag&255)>=64||++alternatives>8)return 0;
+            pending=cell;
+        }else{pending=0xffffffffu;alternatives=0;}
+        blank_links[i]=(OnlineExitEdit){e[0],e[1],e[2],e[3],e[4],e[5]};
+    }
+    if(pending!=0xffffffffu)return 0;
+    blank_count=(unsigned)count;blank_area_id=id;
+    return 1;
+}
+__declspec(dllexport) MOD_HELPER int bof3_online_install_blank_settings_v1(int id,const u32* config,size_t words) {
+    unsigned i,j,count,music;
+    int cue=-1,index=Online_AreaIndex(id);
+    if(online.phase!=BOF3_ONLINE_AUTH||id!=blank_area_id||index<0||!blank_count||!config||words<2||(words-2)%5||words>82||config[0]>6)return 0;
+    music=config[1];
+    if(music!=0xffffffffu){
+        const EncounterZone* original;
+        if(music!=1&&music!=9&&music!=10&&music!=23)return 0;
+        original=(const EncounterZone*)g_EncounterZones[music];
+        if(original->pick||original->seed>=BGM_TRACK_COUNT)return 0;
+        cue=original->seed;
+    }
+    count=(unsigned)(words-2)/5;
+    for(i=0;i<count;++i){
+        const u32* z=config+2+5*i;
+        if(!z[0]||!z[1]||z[0]>z[2]||z[1]>z[3]||z[2]>=online_modified_area[index][0]-1u||z[3]>=online_modified_area[index][1]-1u||z[4]>6)return 0;
+        for(j=0;j<i;++j){
+            const u32* t=config+2+5*j;
+            if(z[0]<=t[2]&&z[2]>=t[0]&&z[1]<=t[3]&&z[3]>=t[1])return 0;
+        }
+    }
+    for(i=0;i<count;++i)memcpy(blank_zones[i],config+2+5*i,5*sizeof(u32));
+    blank_default_rate=(int)config[0];blank_music_cue=cue;blank_zone_count=count;blank_rate_seen=-1;blank_settings_enabled=1;
+    return 1;
+}
+/* DrawOTag presents the previously built frame after the boot-loop serial
+ * increments. This also works for cached floor primitives, not just quads
+ * constructed on every tick. */
+__declspec(dllexport) MOD_HELPER u32 bof3_online_palette_tick_v1(void) {
+    return g_FrameCount ? (u32)g_FrameCount-1u : 0u;
+}
+__declspec(dllexport) MOD_HELPER int bof3_online_install_blank_signs_v1(int id,const u8* records,size_t bytes) {
+    unsigned count,i,j;
+    const int index=Online_AreaIndex(id);
+    if(online.phase!=BOF3_ONLINE_AUTH||id!=blank_area_id||index<0||!blank_count||!records||!bytes||bytes%108||bytes>32*108)return 0;
+    count=(unsigned)bytes/108;
+    memset(blank_signs,0,sizeof(blank_signs));
+    for(i=0;i<count;++i){
+        const u8* r=records+108*i;
+        BlankSign* sign=&blank_signs[i];
+        u32 len,condition;
+        unsigned line=0,col=0,visible=0;
+        memcpy(&sign->x,r,4);memcpy(&sign->y,r+4,4);memcpy(&len,r+8,4);memcpy(&condition,r+104,4);
+        if(condition>0x4002u)return 0;
+        sign->condition=condition?(u16)(condition-1u):0x4001u;
+        if(sign->condition!=0x4000u&&sign->condition!=0x4001u&&
+           (sign->condition>=0x4000u||((sign->condition>>8)&31)>=20||(sign->condition&255)>=64))return 0;
+        if(!sign->x||sign->x>=online_modified_area[index][0]-1u||!sign->y||sign->y>=online_modified_area[index][1]-1u||!len||len>92)return 0;
+        for(j=0;j<i;++j)if(blank_signs[j].x==sign->x&&blank_signs[j].y==sign->y)return 0;
+        for(j=0;j<len;++j){
+            u8 ch=r[12+j],glyph=ch;
+            if(ch==10){if(!visible||line>=2)return 0;sign->lengths[line++]=(u8)col;col=0;visible=0;continue;}
+            if(col>=30||ch<32||ch>126||!strchr("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 ?!.,-:'()",ch))return 0;
+            if(ch!=32)visible=1;
+            switch(ch){
+                case ' ':glyph=STRING_SPACE;break;
+                case '?':glyph=STRING_QUESTION;break;
+                case '!':glyph=STRING_EXCLAMATION;break;
+                case '.':glyph=STRING_PERIOD;break;
+                case ',':glyph=STRING_COMMA;break;
+                case '-':glyph=STRING_HYPHEN;break;
+                case ':':glyph=STRING_FULLWIDTH_COLON;break;
+                case 39:glyph=STRING_APOSTROPHE;break;
+                case '(':glyph=STRING_LPAREN;break;
+                case ')':glyph=STRING_RPAREN;break;
+            }
+            sign->lines[line][col++]=glyph;
+        }
+        if(!visible)return 0;
+        sign->lengths[line]=(u8)col;
+        for(j=len;j<92;++j)if(r[12+j])return 0;
+    }
+    blank_sign_count=count;blank_sign_prompt=-1;blank_sign_released=0;
+    return 1;
+}
+MOD_HELPER int Online_BlankActive(void) {
+    return blank_count&&Online_InField()&&g_GameAreaId==Online_PhysicalArea(blank_area_id)&&online_area_current==blank_area_id&&online_area_applied;
+}
+MOD_HELPER void Online_SourceEffectReceipt(const u8* record) {
+    static u32 seen[128];static unsigned count;
+    const uintptr_t address=(uintptr_t)record,base=(uintptr_t)AREA_MAP_BYTES;
+    if(blank_area_id!=ONLINE_CUSTOM_AREA||!Online_BlankActive()||!getenv("BOF3_M5_AREA_AUDIT")||address<base||address-base>=0x28000u)return;
+    const u32 offset=(u32)(address-base);unsigned i;
+    for(i=0;i<count;++i)if(seen[i]==offset)return;
+    if(count>=128)return;
+    seen[count++]=offset;
+    printf("M5_SOURCE_EFFECT_DRAW offset=%u op=%u count=%u color=%u\n",(unsigned)offset,(unsigned)record[3],(unsigned)record[2],record[3]==33?0u:(unsigned)(record[4]|(record[5]<<8)));fflush(stdout);
+}
+__declspec(dllexport) MOD_HELPER int bof3_online_install_camera_v1(int id,const u32* bounds,size_t words) {
+    const int index=Online_AreaIndex(id);
+    if(online.phase!=BOF3_ONLINE_AUTH||id!=blank_area_id||index<0||!blank_count||!bounds||words!=4||
+       !bounds[0]||!bounds[1]||bounds[0]>bounds[2]||bounds[1]>bounds[3]||
+       bounds[2]>=online_modified_area[index][0]-1u||bounds[3]>=online_modified_area[index][1]-1u)return 0;
+    memcpy(blank_camera_bounds,bounds,sizeof(blank_camera_bounds));blank_camera_enabled=1;return 1;
+}
+MOD_HELPER int Online_CameraTarget(s32* x,s32* y,int init) {
+    s32 lx,ly,hx,hy;
+    if(!blank_camera_enabled||!Online_BlankActive()||(!init&&g_GameMode==GAME_MODE_BATTLE))return 0;
+    lx=(s32)blank_camera_bounds[0]<<16;ly=(s32)blank_camera_bounds[1]<<16;
+    hx=(s32)blank_camera_bounds[2]<<16;hy=(s32)blank_camera_bounds[3]<<16;
+    if(*x<lx)*x=lx;else if(*x>hx)*x=hx;
+    if(*y<ly)*y=ly;else if(*y>hy)*y=hy;
+    return 1;
+}
+MOD_HELPER int Online_CameraHeight(s16* height) {
+    s32 x=(0x7fff-(s32)g_AreaCameraX)*256,y=(0x8000-(s32)g_AreaCameraY)*256;
+    if(!Online_CameraTarget(&x,&y,0))return 0;
+    *height=Area_HeightSample(x,y);return 1;
+}
+MOD_HELPER void Online_CameraReceipt(void) {
+    static s32 last_px=-1,last_py=-1,last_x=-1,last_y=-1;
+    s32 x=(0x7fff-(s32)g_AreaCameraX)*256,y=(0x8000-(s32)g_AreaCameraY)*256;
+    s32 target_x=g_AreaScrollTargetX,target_y=g_AreaScrollTargetY;
+    if(!getenv("BOF3_M5_CAMERA_AUDIT")||!Online_BlankActive()||g_GameMode==GAME_MODE_BATTLE)return;
+    Online_CameraTarget(&target_x,&target_y,0);
+    if(last_px==g_AreaScrollTargetX&&last_py==g_AreaScrollTargetY&&last_x==x&&last_y==y)return;
+    last_px=g_AreaScrollTargetX;last_py=g_AreaScrollTargetY;last_x=x;last_y=y;
+    printf("M5_CAMERA_CENTER target=%d,%d limited=%d,%d center=%d,%d height=%d\n",
+           last_px,last_py,target_x,target_y,x,y,(int)g_AreaCameraHeight);
+    fflush(stdout);
+}
+MOD_HELPER int Online_BlankEncounterRate(s32 x,s32 y) {
+    unsigned i;
+    if(!Online_BlankActive()){blank_rate_seen=-1;return -1;}
+    if(!blank_settings_enabled)return g_EncounterZones[9][0].rate;
+    for(i=0;i<blank_zone_count;++i){
+        const u32* z=blank_zones[i];
+        if((u32)x>=z[0]&&(u32)x<=z[2]&&(u32)y>=z[1]&&(u32)y<=z[3])return (int)z[4];
+    }
+    return blank_default_rate;
+}
+MOD_HELPER int Online_BlankEncounterChanged(s32 rate) {
+    if(!blank_settings_enabled||rate<0||rate==blank_rate_seen)return 0;
+    blank_rate_seen=rate;
+    printf("M5_ENCOUNTER_RATE %d\n",rate);
+    return 1;
+}
+MOD_HELPER int Online_BlankMusic(s32 area) {
+    if(!Online_InField()||!blank_count||Online_LogicalTarget(area)!=blank_area_id)return -1;
+    if(!blank_settings_enabled||blank_music_cue<0)return g_EncounterZones[9][0].seed;
+    if(blank_music_cue>=0)printf("M5_FIELD_CUE_REFERENCE %d\n",blank_music_cue);
+    return blank_music_cue;
+}
+MOD_HELPER int Online_BlankLink(s32 x,s32 y) {
+    unsigned i;
+    if(!Online_BlankActive())return 0;
+    for(i=0;i<blank_count;++i){
+        const OnlineExitEdit* e=&blank_links[i];
+        if((e->row&255u)!=(u32)x||e->choice!=(u32)y)continue;
+        if((e->row>>8)&&!Area_TestCondition((s32)((e->row>>8)-1)))continue;
+        g_GameEntryAreaId=(u16)Online_PhysicalArea(e->area);
+        g_GameEntryPosX=e->x2<<15;g_GameEntryPosY=e->y2<<15;g_GameEntryFacing=(u8)(e->facing&0x37u);
+        online_exit_threshold=(e->facing&0x100u)!=0;
+        online_exit_pending=(int)e->area;online_exit_x=g_GameEntryPosX;online_exit_y=g_GameEntryPosY;
+        printf("M5_BLANK_LINK source=%d x=%d y=%d target=%u x2=%u y2=%u\n",blank_area_id,x,y,e->area,e->x2,e->y2);fflush(stdout);
+        return 1;
+    }
+    return 0;
+}
+/* Called only after the native scanner selected the original trigger and
+ * first matching flag branch (or its actual fallback). Change its destination,
+ * not trigger matching, script conditions, entry music or request sequencing. */
+MOD_HELPER void Online_OverrideAreaExit(int row,int choice) {
+    const int logical=Online_LogicalCurrent(),index=Online_AreaIndex(logical);
+    unsigned i;
+    if(online.phase!=BOF3_ONLINE_READY)return;
+    for(i=0;i<online_inbound_count;++i){
+        const OnlineInboundEdit* e=&online_inbound[i];
+        if(e->source!=(u32)logical||e->row!=(u32)row||choice!=-1)continue;
+        /* Only redirect the actual resolved original entry; never shadow
+         * another source row, flag branch, scenario or offline travel. */
+        if(g_GameEntryAreaId!=e->original||g_GameEntryPosX!=(e->x2<<15)||g_GameEntryPosY!=(e->y2<<15)||g_GameEntryFacing!=e->facing)return;
+        g_GameEntryAreaId=(u16)Online_PhysicalArea(e->target);
+        online_exit_pending=(int)e->target;online_exit_threshold=(int)e->threshold;
+        online_exit_x=g_GameEntryPosX;online_exit_y=g_GameEntryPosY;
+        if(getenv("BOF3_M5_AREA_AUDIT")){
+            printf("M5_INBOUND_LINK source=%u row=%d original=%u target=%u x2=%u y2=%u facing=%u\n",e->source,row,e->original,e->target,e->x2,e->y2,e->facing);fflush(stdout);
+        }
+        return;
+    }
+    if(index<0||!online_area_applied||online_area_current!=logical)return;
+    for(i=0;i<online_exit_counts[index];++i){
+        const OnlineExitEdit* e=&online_exit_edits[index][i];
+        if(e->row!=(u32)row||e->choice!=(u32)choice)continue;
+        g_GameEntryAreaId=(u16)Online_PhysicalArea(e->area);
+        g_GameEntryPosX=e->x2<<15;
+        g_GameEntryPosY=e->y2<<15;
+        g_GameEntryFacing=(u8)e->facing;
+        online_exit_threshold=0;
+        online_exit_pending=(int)e->area;online_exit_x=g_GameEntryPosX;online_exit_y=g_GameEntryPosY;
+        if(getenv("BOF3_M5_AREA_AUDIT")){
+            printf("M5_EXIT_OVERRIDE source=%u row=%d branch=%d target=%u x2=%u y2=%u facing=%u\n",
+                   (unsigned)g_GameAreaId,row,choice,(unsigned)e->area,(unsigned)e->x2,(unsigned)e->y2,(unsigned)e->facing);
+            fflush(stdout);
+        }
+        return;
+    }
+}
 MOD_HELPER void Online_SetupStreamBegin(const u8* script) {
     unsigned id=g_GameAreaId;
     online_setup_active=NULL;online_setup_active_size=0;
@@ -182,7 +546,7 @@ MOD_HELPER void Online_SetupStreamBegin(const u8* script) {
 }
 MOD_HELPER void Online_SetupStreamEnd(void) {online_setup_active=NULL;online_setup_active_size=0;}
 MOD_HELPER u8* Online_OverrideSetupRecord(u8* script,u8* scratch) {
-    int index=Online_AreaIndex(g_GameAreaId); unsigned i,offset,type,n,xfield,yfield;
+    int index=Online_AreaIndex(Online_LogicalCurrent()); unsigned i,offset,type,n,xfield,yfield;
     uintptr_t p=(uintptr_t)script,b=(uintptr_t)online_setup_active;
     if(index<0||!b||p<b||p-b>=online_setup_active_size)return script;
     offset=(unsigned)(p-b);type=script[0]>>4;
@@ -216,7 +580,6 @@ MOD_HELPER void Online_SetupRecordDone(const u8* original,const u8* actual,int s
 static int setup_stage, setup_character, setup_release, setup_preview_loading;
 static int reset_requested;
 static int32_t spawn_x, spawn_y;
-static int destination;
 static int travel_authorized;
 static int prompt_peer;
 static int prompt_battle;
@@ -526,7 +889,10 @@ static MOD_HELPER int AuthMenu(void) {
         int result=inbound.auth_result;inbound.auth_result=0;
         auth_pending=0;online.auth_op=0;
         memset(auth_password,0,sizeof(auth_password));memset(online.auth_secret,0,sizeof(online.auth_secret));
-        if(result==1) {
+        if(result==1 || result==3 || result==4) {
+            const int desired=result==4?ONLINE_CUSTOM_AREA:result==3?AREA_ID_CEDAR_WOODS_BEFORE_NUE:AREA_ID_MCNEIL;
+            if((result==3||result==4)&&(!blank_count||blank_area_id!=desired)){strncpy((char*)auth_message,"Authored starting area unavailable.",sizeof(auth_message)-1);return 1;}
+            destination=desired;
             AuthClear();setup_stage=SETUP_SELECT;setup_character=CHAR_ID_RYU_YOUNG;setup_release=1;
             online.phase=BOF3_ONLINE_SETUP;UI_ModeSet(UI_MODE_FADE_OUT);g_MenuCampStep++;return 1;
         }
@@ -601,8 +967,12 @@ __declspec(dllexport) MOD_HELPER void bof3_game_online_v10(const Bof3OnlineInput
     inbound.peer_character = input->peer_character;
     inbound.debug_open = input->debug_open;
     if (online.phase == BOF3_ONLINE_READY || online.phase == BOF3_ONLINE_SPAWN_FAILED) {
-        if (input->command == BOF3_ONLINE_TRAVEL && (input->slot == AREA_ID_MCNEIL ||
-            input->slot == AREA_ID_CEDAR_WOODS_BEFORE_NUE ||
+        if (input->command == BOF3_ONLINE_SCRIPT_TRAVEL &&
+            (input->slot == AREA_ID_MCNEIL || input->slot == AREA_ID_CEDAR_WOODS_BEFORE_NUE || Online_CustomAreaInstalled(input->slot))) {
+            memcpy(&debug_travel_save,input->resume_data,sizeof(debug_travel_save));
+            debug_travel_destination=input->slot;
+        } else if (input->command == BOF3_ONLINE_TRAVEL && (input->slot == AREA_ID_MCNEIL ||
+            input->slot == AREA_ID_CEDAR_WOODS_BEFORE_NUE || Online_CustomAreaInstalled(input->slot) ||
             (input->slot==AREA_ID_MOUNT_GLAUS && Online_PrivateMountEntry()))) {
             StartTravel(input->slot);
         } else if (input->command == BOF3_ONLINE_JOIN_CLOSED) {
@@ -650,7 +1020,8 @@ __declspec(dllexport) MOD_HELPER void bof3_game_online_v10(const Bof3OnlineInput
     if (online.phase == BOF3_ONLINE_READY && g_GameMode != GAME_MODE_FIELD) {
         online.self.motion = 0;
         online.activity = replica_running ? BOF3_ONLINE_GUEST :
-            g_GameMode == GAME_MODE_BATTLE ? BOF3_ONLINE_BATTLE : BOF3_ONLINE_BUSY;
+            g_GameMode == GAME_MODE_BATTLE ? BOF3_ONLINE_BATTLE :
+            (g_GameMode == GAME_MODE_MESSAGE || g_GameMode == GAME_MODE_SCENE_CAMERA) ? BOF3_ONLINE_SCRIPT : BOF3_ONLINE_BUSY;
         online.peer_drawn = 0;
         online.marker_drawn = 0;
         if (g_GameMode != GAME_MODE_CAMERA_LOOK) remote_id = 0;
@@ -692,7 +1063,8 @@ MOD_HELPER void Online_Frontend(void) {
         online.phase = BOF3_ONLINE_RETURNING;
     }
     reset_requested = 0;
-    memset(online_area_size,0,sizeof(online_area_size));memset(online_setup_counts,0,sizeof(online_setup_counts));memset(online_setup_sizes,0,sizeof(online_setup_sizes));
+    debug_travel_destination=debug_scene_entry=-1;
+    memset(online_area_size,0,sizeof(online_area_size));memset(online_setup_counts,0,sizeof(online_setup_counts));memset(online_setup_sizes,0,sizeof(online_setup_sizes));Online_ClearExitEdits();
     online_area_failed=0;online_area_current=-1;online_area_applied=0;
     setup_stage = setup_character = setup_release = setup_preview_loading = 0;
     remote_id = 0;
@@ -802,7 +1174,7 @@ MOD_HELPER int Online_MenuPick(void) {
         online.phase=BOF3_ONLINE_AUTH;
     } else {
         online.phase = BOF3_ONLINE_OFFLINE;
-        memset(online_area_size,0,sizeof(online_area_size));memset(online_setup_counts,0,sizeof(online_setup_counts));memset(online_setup_sizes,0,sizeof(online_setup_sizes));
+        memset(online_area_size,0,sizeof(online_area_size));memset(online_setup_counts,0,sizeof(online_setup_counts));memset(online_setup_sizes,0,sizeof(online_setup_sizes));Online_ClearExitEdits();
         online_area_failed=0;online_area_current=-1;online_area_applied=0;
         UI_ModeSet(UI_MODE_FADE_OUT);
         g_MenuCampStep++;
@@ -827,6 +1199,7 @@ MOD_HELPER int Online_MenuEnd(void) {
         memcpy(g_ScriptVars,g_SaveData.script_vars,sizeof(g_SaveData.script_vars));
         memcpy(g_InputMasks,g_SaveData.input_masks,sizeof(g_SaveData.input_masks));
         destination=g_SaveData.area_id;
+        g_SaveData.area_id=(u16)Online_PhysicalArea(destination);
         resume_x=g_SaveData.entry_x;resume_y=g_SaveData.entry_y;resume_spawn=1;
         setup_character=g_SaveData.party.order[0][0];
         if(!g_SaveData.characters[g_CharSlot[setup_character]].hp){g_SaveData.characters[g_CharSlot[setup_character]].hp=1;g_SaveData.characters[g_CharSlot[setup_character]].status&=~STATUS_KO;}
@@ -837,10 +1210,16 @@ MOD_HELPER int Online_MenuEnd(void) {
         SYS_ThreadReplace(Game_UpdateMain);return 1;
     }
     g_SaveData.snd_bgm_id = BGM_NONE;
-    g_SaveData.area_id = AREA_ID_MCNEIL;
-    g_SaveData.entry_x = TO_COORD(21);
-    g_SaveData.entry_y = TO_COORD(19);
-    g_SaveData.entry_facing = FACING_DOWN_RIGHT;
+    g_SaveData.area_id = (u16)Online_PhysicalArea(destination);
+    if(destination==blank_area_id && blank_count){
+        g_SaveData.entry_x=blank_spawn[0]<<15;
+        g_SaveData.entry_y=blank_spawn[1]<<15;
+        g_SaveData.entry_facing=(u8)blank_spawn[2];
+    }else{
+        g_SaveData.entry_x = TO_COORD(21);
+        g_SaveData.entry_y = TO_COORD(19);
+        g_SaveData.entry_facing = FACING_DOWN_RIGHT;
+    }
     g_PartySize = 0;
     for (order = 0; order < 2; order++) {
         for (i = 0; i < PARTY_SLOT_COUNT; i++) g_SaveData.party.order[order][i] = GAME_NONE;
@@ -962,6 +1341,9 @@ static MOD_HELPER void StartTravel(int area) {
     int y = area == AREA_ID_MCNEIL ? 19 : 24;
     u32 entry_x=TO_COORD(x),entry_y=TO_COORD(y);
     u8 facing=FACING_DOWN_RIGHT;
+    if(area==blank_area_id&&blank_count){
+        entry_x=blank_spawn[0]<<15;entry_y=blank_spawn[1]<<15;facing=(u8)blank_spawn[2];
+    }
     if(area==AREA_ID_MOUNT_GLAUS){
         const GameLocale* link=Online_PrivateMountEntry();
         if(!link)return;
@@ -975,8 +1357,90 @@ static MOD_HELPER void StartTravel(int area) {
     online.activity = BOF3_ONLINE_BUSY;
     online.peer_drawn = online.marker_drawn = 0;
     inbound.peer_id = 0;
-    Game_RequestAreaChange((u16)area, entry_x, entry_y, facing);
+    Game_RequestAreaChange((u16)Online_PhysicalArea(area), entry_x, entry_y, facing);
     if (g_GameMode == GAME_MODE_AREA_LOAD) g_GameRequest = GAME_REQUEST_AREA_CHANGE;
+}
+
+/* A deliberate development escape uses the acknowledged account checkpoint,
+ * not partially executed scene state. Only the main game dispatch boundary
+ * may replace the outgoing scene; never interrupt an EMI load or actor callback. */
+MOD_HELPER void Online_DebugTravelBoundary(void) {
+    int area=debug_travel_destination;
+    int prior_scenario;
+    if(area<0)return;
+    debug_travel_destination=-1;
+    if(online.phase!=BOF3_ONLINE_READY || battle_saved || replica_running) return;
+    prior_scenario=g_ScenarioState.scenario_id;
+    online.phase=BOF3_ONLINE_LOADING;
+    online.activity=BOF3_ONLINE_BUSY;
+    online.peer_drawn=online.marker_drawn=0;
+    inbound.peer_id=remote_id=0;
+    online.prompt=prompt_peer=0;
+    field_committed=0;
+    travel_authorized=1;
+    destination=area;
+    debug_scene_entry=area;
+    Actor_ClearAll();
+    UI_PanelResetTasks();
+    memset(&g_UIMessageState,0,sizeof(g_UIMessageState));
+    g_Game.flags=0;
+    g_Game.walk_flags=0;
+    g_AreaWalkFlags=0;
+    g_Game.gather.active=0;
+    g_SaveData=debug_travel_save;
+    g_SaveData.area_id=(u16)Online_PhysicalArea(g_SaveData.area_id);
+    g_ScenarioState=g_SaveData.scene_state;
+    g_SceneFlags=(u32*)g_SaveData.scene_flag_rows[(u8)g_ScenarioState.scenario_id];
+    memcpy(g_ScriptVars,g_SaveData.script_vars,sizeof(g_SaveData.script_vars));
+    memcpy(g_InputMasks,g_SaveData.input_masks,sizeof(g_SaveData.input_masks));
+    /* The checkpoint may itself contain a continuation with the lock bit clear.
+     * Scene_RunMinePrologue (SCENA00 step 2, substep 1), for example, re-arms
+     * the lock and hides the party after a message. Use the game's own
+     * return-to-idle operation, not a successful-story flag or a fake event. */
+    SCENARIO_RETURN_TO_START();
+    g_ScenarioState.timer=0;
+    g_ScenarioState.staged_actor_slot=0;
+    g_ScenarioState.flags_01 &= ~(SCENARIO_STATE_CAMERA_MOVING|SCENARIO_STATE_CHAPTER_ADVANCE);
+    Game_ClearScriptActive();
+    memset(g_ScriptVars,0,sizeof(g_SaveData.script_vars));
+    memcpy(g_SaveData.script_vars,g_ScriptVars,sizeof(g_SaveData.script_vars));
+    g_SaveData.scene_state=g_ScenarioState;
+    /* Scene_ResetEventState would also overwrite persistent event flags.
+     * Retire only the active event task and its timer/selection instead. */
+    g_SaveData.scene_step=SCENE_STEP_UPDATE_EVENT;
+    g_SaveData.scene_event.mode=SCENE_EVENT_NONE;
+    g_SaveData.scene_event.step=0;
+    g_SaveData.scene_event.selection=0;
+    g_SaveData.scene_event_timer=0;
+    if(prior_scenario!=g_ScenarioState.scenario_id){
+        Scene_LoadOverlay();
+        while(!EMI_IsReady()) SYS_ThreadWait(1u);
+    }
+    LoadOnlineFieldArchive(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK);
+    g_SaveData.area_id=(u16)Online_PhysicalArea(area);
+    if(area==blank_area_id&&blank_count){
+        g_SaveData.entry_x=blank_spawn[0]<<15;g_SaveData.entry_y=blank_spawn[1]<<15;
+        g_SaveData.entry_facing=(u8)blank_spawn[2];
+    }else{
+        g_SaveData.entry_x=TO_COORD(area==AREA_ID_MCNEIL?21:43);
+        g_SaveData.entry_y=TO_COORD(area==AREA_ID_MCNEIL?19:24);
+        g_SaveData.entry_facing=FACING_DOWN_RIGHT;
+    }
+    g_SaveData.snd_bgm_id=BGM_NONE;
+    g_GameEntrySubstate=0;
+    g_GameMode=GAME_MODE_NEW_GAME;
+    printf("ONLINE_SCRIPT_ESCAPE area=%d scenario=%d\n",area,g_ScenarioState.scenario_id);
+}
+
+/* The explicit F1 escape intentionally bypasses the destination chapter's
+ * entry-trigger dispatch once, while retaining native map setup and actors.
+ * Subsequent field frames and normal exits use native scenario dispatch. */
+MOD_HELPER int Online_DebugScenarioEntry(void) {
+    if(Online_BlankActive()){debug_scene_entry=-1;g_ScenarioState.mode=2;return 1;}
+    if(!Online_InField() || debug_scene_entry!=Online_LogicalCurrent())return 0;
+    debug_scene_entry=-1;
+    g_ScenarioState.mode=2;
+    return 1;
 }
 
 MOD_HELPER void Online_FieldRequest(void) {
@@ -1027,7 +1491,7 @@ MOD_HELPER void Online_FieldRequest(void) {
 
 MOD_HELPER int Online_EncountersBlocked(void) {
     if (!Online_InField()) return 0;
-    return online.phase != BOF3_ONLINE_READY || !field_committed || save_wait_sequence || online.prompt || inbound.debug_open ||
+    return online.phase != BOF3_ONLINE_READY || !field_committed || save_wait_sequence || online.prompt || blank_sign_prompt>=0 || inbound.debug_open ||
            online.activity == BOF3_ONLINE_JOIN_PENDING;
 }
 
@@ -1043,7 +1507,7 @@ static MOD_HELPER int OpenCell(int x, int y) {
      * belongs to the previous scene. Read the newly loaded bundle directly. */
     codes = AREA_MAP_BYTES + g_AreaMapBundle.byte_code_offset * 4;
     type = codes[y * g_AreaMapBundle.width + x] & AREA_CELL_TYPE_MASK;
-    return type == AREA_CELL_OPEN || type == AREA_CELL_WALKABLE_60;
+    return type == AREA_CELL_OPEN || type == AREA_CELL_WALKABLE_60 || (Online_BlankActive()&&type==AREA_CELL_THRESHOLD);
 }
 
 /* Force the chosen source archive, including its executable field-action
@@ -1066,7 +1530,7 @@ static MOD_HELPER int StartBattleReplica(void) {
     for (i = 0; i < PARTY_SLOT_COUNT; ++i)
         if (g_PartyArchiveMembers[checkpoint.host_archive][i] == checkpoint.leader.character_id) host_in_archive = 1;
     if (!host_in_archive) return 0;
-    if (checkpoint.revision <= 0 || checkpoint.area != g_GameAreaId ||
+    if (checkpoint.revision <= 0 || checkpoint.area != Online_LogicalCurrent() ||
         checkpoint.scroll >= 4 ||
         checkpoint.origin.facing >= FACING_COUNT || checkpoint.origin.facing < 0 ||
         !InMap(FIX_INT(checkpoint.origin.x), FIX_INT(checkpoint.origin.y))) return 0;
@@ -1155,6 +1619,11 @@ static MOD_HELPER int FindSpawn(u32* x, u32* y, int after_setup) {
     const int (*anchors)[2] = destination == AREA_ID_MCNEIL ? mcneil : cedar;
     int local[1][2],anchor_count=3;
     int anchor, radius, col, row, dx, dy;
+    if(Online_BlankActive()){
+        *x=spawn_x=(blank_spawn[0]+2u*(unsigned)inbound.slot)<<15;
+        *y=spawn_y=blank_spawn[1]<<15;
+        return 1;
+    }
     if(destination==AREA_ID_MOUNT_GLAUS){
         const GameLocale* link=Online_PrivateMountEntry();
         if(!link){online.phase=BOF3_ONLINE_SPAWN_FAILED;return 0;}
@@ -1192,10 +1661,50 @@ static MOD_HELPER int FindSpawn(u32* x, u32* y, int after_setup) {
     return 0;
 }
 
-MOD_HELPER int Online_SelectSpawn(u32* x, u32* y) {
-    if(Online_InField()&&Online_AreaIndex(g_GameAreaId)>=0&&online_area_size[Online_AreaIndex(g_GameAreaId)]&&
-       (online_area_current!=g_GameAreaId||!online_area_applied))online_area_failed=1;
+MOD_HELPER int Online_SelectSpawn(u32* x, u32* y, u8* facing) {
+    const int logical=Online_LogicalTarget(g_GameAreaId),index=Online_AreaIndex(logical);
+    if(Online_InField()&&index>=0&&online_area_size[index]&&
+       (online_area_current!=logical||!online_area_applied))online_area_failed=1;
     if(online_area_failed){fprintf(stderr,"M5_AREA_ENTRY_REFUSED slot=%u\n",(unsigned)g_GameAreaId);reset_requested=1;return 0;}
+    if(Online_BlankActive()){
+        // The original EMI width row has completed by this boundary; restore
+        // the authored table on every entry, including battle field reload.
+        memcpy(MEM_PTR(u8,PSX_ARENA_AREA_HEIGHT),blank_width,blank_width_size);
+        if(online_exit_pending==blank_area_id)return 1;
+        if(resume_spawn){
+            if(OpenCell(FIX_INT(resume_x),FIX_INT(resume_y))&&Area_CheckReach(resume_x,resume_y,0)){
+                *x=spawn_x=resume_x;*y=spawn_y=resume_y;return 1;
+            }
+            // Reach-zero rejects specific integer positions with width classes
+            // 2..4 even when native movement can stand there. Recover to the
+            // closest native-reachable half-cell, rather than losing location.
+            // Restrict the search to the saved cell and its direct adjacent
+            // cells; a blocked saved cell never jumps through an authored wall.
+            if(OpenCell(FIX_INT(resume_x),FIX_INT(resume_y))){
+                const s32 cx=(s32)resume_x,cy=(s32)resume_y;
+                const s32 hx=cx>>15,hy=cy>>15;
+                s32 best_x=0,best_y=0,best=0x7fffffff;
+                int dy,dx;
+                for(dy=-2;dy<=2;++dy)for(dx=-2;dx<=2;++dx){
+                    const s32 nx=(hx+dx)*0x8000,ny=(hy+dy)*0x8000;
+                    const s32 tx=FIX_INT(nx),ty=FIX_INT(ny),sx=FIX_INT(cx),sy=FIX_INT(cy);
+                    const s32 distance=abs(nx-cx)+abs(ny-cy);
+                    if(distance>=best||distance>0x10000||!OpenCell(tx,ty)||!Area_CheckReach(nx,ny,0))continue;
+                    if((tx!=sx||ty!=sy)&&!Area_CanStepBetween(sx,sy,tx,ty))continue;
+                    best=distance;best_x=nx;best_y=ny;
+                }
+                if(best!=0x7fffffff){
+                    printf("M5_BLANK_RESUME_NEAR saved=%d,%d recovered=%d,%d\n",cx,cy,best_x,best_y);
+                    *x=spawn_x=resume_x=(u32)best_x;*y=spawn_y=resume_y=(u32)best_y;return 1;
+                }
+            }
+        }
+        if(online.phase!=BOF3_ONLINE_LOADING&&OpenCell(FIX_INT(*x),FIX_INT(*y))&&Area_CheckReach(*x,*y,0))return 1;
+        resume_spawn=0;
+        *facing=(u8)blank_spawn[2];
+        g_AreaWalkFlags&=~AREA_WALK_MAP_LOADING;
+        return FindSpawn(x,y,0);
+    }
     if (online.phase != BOF3_ONLINE_LOADING) return 1;
     if(resume_spawn){
         int radius,dx,dy,cx=FIX_INT(resume_x),cy=FIX_INT(resume_y);
@@ -1214,13 +1723,14 @@ MOD_HELPER int Online_SelectSpawn(u32* x, u32* y) {
  * authored solids still present after native flag/setup patches; no retail
  * nibble or executable record is rewritten. */
 MOD_HELPER int Online_CustomSolidAt(s32 x,s32 y) {
-    int index=Online_AreaIndex(g_GameAreaId),w=g_AreaMapBundle.width,h=g_AreaMapBundle.height,code,i;
-    if(!Online_InField()||!online_area_applied||online_area_current!=g_GameAreaId||
+    int logical=Online_LogicalCurrent(),index=Online_AreaIndex(logical),w=g_AreaMapBundle.width,h=g_AreaMapBundle.height,code,i;
+    if(!Online_InField()||!online_area_applied||online_area_current!=logical||
        index<0||!online_area_size[index]||
        x<0||y<0||x>=w||y>=h)return 0;
     code=g_AreaMapBundle.byte_code_offset*4;
     i=code+y*w+x;
-    if(i<0||i>=(int)online_area_size[index])return 0;
+    if(i<0||i>=(int)online_area_modified_size[index])return 0;
+    if(Online_BlankActive()){const unsigned type=AREA_MAP_BYTES[i]&AREA_CELL_TYPE_MASK;return type==AREA_CELL_SOLID||type==AREA_CELL_COUNTER;}
     return online_original_area[index][i]==0&&online_modified_area[index][i]==AREA_CELL_SOLID&&
            (AREA_MAP_BYTES[i]&AREA_CELL_TYPE_MASK)==AREA_CELL_SOLID;
 }
@@ -1249,17 +1759,41 @@ MOD_HELPER int Online_CustomStepBlocked(s32 x0,s32 y0,s32 x1,s32 y1) {
 /* Verify the actual native post-setup consumer, not merely the archive copy.
  * The separate resident width/reach table is reported, not guessed/rebuilt. */
 static MOD_HELPER void Online_AreaGeometryReceipt(void) {
-    int index=Online_AreaIndex(g_GameAreaId), i, w=g_AreaMapBundle.width, h=g_AreaMapBundle.height;
+    int index=Online_AreaIndex(Online_LogicalCurrent()), i, w=g_AreaMapBundle.width, h=g_AreaMapBundle.height;
     int code=g_AreaMapBundle.byte_code_offset*4, printed=0;
     const u8* a;
     const u8* b;
     if(!getenv("BOF3_M5_AREA_AUDIT")||!Online_InField()||
        index<0||!online_area_size[index]||!online_area_applied)return;
     a=online_original_area[index]; b=online_modified_area[index];
-    if(w!=a[0]||h!=a[1]||code+w*h>(int)online_area_size[index])return;
+    if(w!=b[0]||h!=b[1]||code+w*h>(int)online_area_modified_size[index])return;
+    if(Online_BlankActive()){
+        const u8* widths=MEM_PTR(u8,PSX_ARENA_AREA_HEIGHT);
+        const u8* map=AREA_MAP_BYTES;
+        const u16* grid=(const u16*)(map+4*g_AreaMapBundle.grid_offset);
+        unsigned steep=0,steep_pass=0,small=0,small_pass=0,hash=2166136261u;
+        int x,y,side;
+        for(i=0;i<(int)blank_width_size;i++){hash^=widths[i];hash*=16777619u;}
+        for(y=1;y<h-1;y++)for(x=1;x<w-1;x++){
+            int at=y*w+x;
+            if(!grid[at]||(map[code+at]!=0&&map[code+at]!=0xc0))continue;
+            for(side=0;side<2;side++){
+                int other=at+(side?w:1),nx=x+!side,ny=y+side;
+                int a1,a2,b1,b2,d1,d2,diff;
+                const s8* a=(const s8*)(map+0x30+4*at);
+                const s8* b=(const s8*)(map+0x30+4*other);
+                if(!grid[other]||(map[code+other]!=0&&map[code+other]!=0xc0))continue;
+                a1=a[side?2:1];a2=a[3];b1=b[0];b2=b[side?1:2];
+                d1=abs(a1-b1);d2=abs(a2-b2);diff=d1>d2?d1:d2;
+                if(diff>2){steep++;steep_pass+=!!Area_CanStepBetween(x,y,nx,ny);}
+                else if(diff){small++;small_pass+=!!Area_CanStepBetween(x,y,nx,ny);}
+            }
+        }
+        printf("M5_NATIVE_STEP_WIDTH w=%d h=%d bytes=%u fnv1a=%08x steep=%u steep_pass=%u small=%u small_pass=%u\n",w,h,(unsigned)blank_width_size,hash,steep,steep_pass,small,small_pass);
+    }
     for(i=0;i<w*h&&printed<32;i++){
         int x=i%w,y=i/w;
-        if(a[code+i]==b[code+i]&&!memcmp(a+0x30+4*i,b+0x30+4*i,4))continue;
+        if(a[0]==b[0]&&a[1]==b[1]&&a[code+i]==b[code+i]&&!memcmp(a+0x30+4*i,b+0x30+4*i,4))continue;
         printf("M5_NATIVE_CELL area=%u x=%d y=%d code=%u blocked=%u width=%u height=%d corners_match=%d reach=%d step=%d\n",
                (unsigned)g_GameAreaId,x,y,(unsigned)Area_CellGetCode(x,y),
                (unsigned)Area_CellIsBlocked(x,y),(unsigned)Area_GetWidth(x,y),
@@ -1271,8 +1805,93 @@ static MOD_HELPER void Online_AreaGeometryReceipt(void) {
     }
     fflush(stdout);
 }
+/* Exact original link provenance was checked before install. The original
+ * native C0 threshold may not itself have a reach-zero width class, but
+ * must still be a rendered C0 footprint with a native-reachable open
+ * cell in the original entry direction. This never changes ordinary spawns. */
+static MOD_HELPER int Online_SourceThresholdArrival(u32 x,u32 y,u8 facing) {
+    const u8* codes=AREA_MAP_BYTES+g_AreaMapBundle.byte_code_offset*4;
+    const u16* grid=(const u16*)(AREA_MAP_BYTES+g_AreaMapBundle.grid_offset*4);
+    int w=g_AreaMapBundle.width,h=g_AreaMapBundle.height,cx,cy,k;
+    int x2=x>>15,y2=y>>15;
+    unsigned f,escapes=0;
+    if(facing>7||(!(facing&1)&&Online_LogicalCurrent()==ONLINE_CUSTOM_AREA)||x2<2||y2<2||x2>2*(w-2)||y2>2*(h-2))return 0;
+    for(cy=y2/2;cy<=(y2+1)/2;++cy)for(cx=x2/2;cx<=(x2+1)/2;++cx){
+        k=cy*w+cx;if(codes[k]!=AREA_CELL_THRESHOLD||!grid[k])return 0;
+    }
+    for(f=1;f<8;f+=2){
+        s32 nx=(s32)x+g_FacingCellSteps[f].x*65536;
+        s32 ny=(s32)y+g_FacingCellSteps[f].y*65536;
+        int open=1;
+        if((facing&1)&&f!=facing)continue;
+        if(nx<65536||ny<65536||nx>(w-2)*65536||ny>(h-2)*65536)continue;
+        x2=nx>>15;y2=ny>>15;
+        for(cy=y2/2;cy<=(y2+1)/2;++cy)for(cx=x2/2;cx<=(x2+1)/2;++cx){
+            k=cy*w+cx;if(codes[k]!=AREA_CELL_OPEN||!grid[k])open=0;
+        }
+        if(!open && (facing&1) && Online_LogicalCurrent()==ONLINE_CUSTOM_AREA){
+            /* Exact source self-entry chains are validated before the blank
+             * map is installed. Recheck the actual native C0/open corridor. */
+            int step,valid=1,reachable=0;
+            for(step=1;step<=6&&!reachable&&valid;++step){
+                const s32 ax=(s32)x+g_FacingCellSteps[f].x*step*32768;
+                const s32 ay=(s32)y+g_FacingCellSteps[f].y*step*32768;
+                int ax2=ax>>15,ay2=ay>>15,ordinary=1;
+                if(ax2<2||ay2<2||ax2>2*(w-2)||ay2>2*(h-2))break;
+                for(cy=ay2/2;cy<=(ay2+1)/2;++cy)for(cx=ax2/2;cx<=(ax2+1)/2;++cx){
+                    k=cy*w+cx;
+                    if(!grid[k]||(codes[k]!=AREA_CELL_OPEN&&codes[k]!=AREA_CELL_THRESHOLD))valid=0;
+                    if(codes[k]!=AREA_CELL_OPEN)ordinary=0;
+                }
+                if(valid&&ordinary){reachable=Area_CheckReach(ax,ay,0)!=0;break;}
+            }
+            if(reachable)++escapes;
+        }
+        if(open){
+            int reachable=Area_CheckReach(nx,ny,0)!=0;
+            /* A verified original narrow threshold can require another
+             * cell of unobstructed travel along its entry direction. */
+            if(!reachable){
+                int d;
+                for(d=1;d<=2&&!reachable;++d){
+                    const s32 ax=nx+g_FacingCellSteps[f].x*d*32768,ay=ny+g_FacingCellSteps[f].y*d*32768;
+                    int ax2=ax>>15,ay2=ay>>15,aligned=1;
+                    if(ax2<2||ay2<2||ax2>2*(w-2)||ay2>2*(h-2))break;
+                    for(cy=ay2/2;cy<=(ay2+1)/2;++cy)for(cx=ax2/2;cx<=(ax2+1)/2;++cx){
+                        k=cy*w+cx;if(codes[k]!=AREA_CELL_OPEN||!grid[k])aligned=0;
+                    }
+                    if(!aligned)break;
+                    if(Area_CheckReach(ax,ay,0))reachable=1;
+                }
+            }
+            if(reachable)++escapes;
+        }
+    }
+    return escapes>=1; /* At least one actual native escape; exact source tuple was independently proved. */
+}
 MOD_HELPER int Online_CheckSpawn(u32* x, u32* y, u8 facing) {
     Online_AreaGeometryReceipt();
+    const int verified_threshold=online_exit_threshold&&online_exit_pending==Online_LogicalCurrent()&&*x==online_exit_x&&*y==online_exit_y;
+    if(Online_BlankActive()&&!verified_threshold&&(!OpenCell(FIX_INT(*x),FIX_INT(*y))||!Area_CheckReach(*x,*y,0))){
+        fprintf(stderr,"M5_BLANK_SPAWN_REFUSED x=%u y=%u\n",*x,*y);
+        online.phase=BOF3_ONLINE_SPAWN_FAILED;reset_requested=1;return 0;
+    }
+    /* The native setup and callback can change the resident collision/reach
+     * table after the source bundle was validated. Check the actual arrival. */
+    if(online_exit_pending>=0){
+        int target=online_exit_pending,threshold=online_exit_threshold;
+        int reach=Area_CheckReach((s32)*x,(s32)*y,0);
+        online_exit_pending=-1;online_exit_threshold=0;
+        if(target!=Online_LogicalCurrent()||*x!=online_exit_x||*y!=online_exit_y||
+           (threshold?!Online_SourceThresholdArrival(*x,*y,facing):(!OpenCell(FIX_INT(*x),FIX_INT(*y))||!reach))){
+            fprintf(stderr,"M5_EXIT_DESTINATION_REFUSED target=%d area=%u x=%u y=%u\n",target,(unsigned)g_GameAreaId,(unsigned)*x,(unsigned)*y);
+            online.phase=BOF3_ONLINE_SPAWN_FAILED;reset_requested=1;
+            return 0;
+        }
+        if(getenv("BOF3_M5_AREA_AUDIT")){
+            printf("M5_EXIT_ARRIVAL area=%u x2=%u y2=%u reach=%d source_threshold=%d\n",(unsigned)g_GameAreaId,(unsigned)(*x>>15),(unsigned)(*y>>15),reach,threshold);fflush(stdout);
+        }
+    }
     int exact=resume_spawn && OpenCell(FIX_INT(resume_x),FIX_INT(resume_y));
     if (online.phase != BOF3_ONLINE_LOADING) return 1;
     if(exact){
@@ -1433,6 +2052,46 @@ static MOD_HELPER void DrawJoinPrompt(void) {
     UI_CursorDraw(g_MenuYesNoCursor ? 81 : 142, 183, 0);
 }
 
+static MOD_HELPER int FindBlankSign(void) {
+    const Actor* leader=(const Actor*)&g_Game.members[0];
+    const Offset2* step=&g_FacingStepOffsets[leader->direction&7];
+    unsigned i;
+    if(!Online_BlankActive())return -1;
+    for(i=0;i<blank_sign_count;++i){
+        s32 dx=(s32)(blank_signs[i].x<<16)-leader->pos.x.fixed;
+        s32 dy=(s32)(blank_signs[i].y<<16)-leader->pos.y.fixed;
+        if(Area_TestCondition((s32)blank_signs[i].condition)&&abs(dx-2*step->x)<=32768&&abs(dy-2*step->y)<=32768)return (int)i;
+    }
+    /* Native Area_FindInteractTarget extends the probe by one half-step
+     * for the exact 0x30 counter class in a cardinal facing. Only explicit
+     * ONLINE authored text, never a donor NPC or scenario, can answer it. */
+    if(leader->direction&1u){
+        s32 x=leader->pos.x.fixed+2*step->x,y=leader->pos.y.fixed+2*step->y;
+        if(FIX_INT(x)>0&&FIX_INT(y)>0&&FIX_INT(x)<g_AreaMapBundle.width-1&&FIX_INT(y)<g_AreaMapBundle.height-1&&
+           (Area_CellGetCode(FIX_INT(x),FIX_INT(y))&BYTE_MASK)==AREA_CELL_COUNTER){
+            for(i=0;i<blank_sign_count;++i){
+                const s32 tx=(s32)(blank_signs[i].x<<16),ty=(s32)(blank_signs[i].y<<16);
+                if(Area_TestCondition((s32)blank_signs[i].condition)&&
+                   abs(tx-leader->pos.x.fixed-3*step->x)<=32768&&abs(ty-leader->pos.y.fixed-3*step->y)<=32768&&
+                   abs((s32)Area_HeightSample(tx,ty)-COORD_INT(leader->pos.z))<0x101){
+                    printf("M5_COUNTER_INTERACT %d,%d -> %u,%u\n",FIX_INT(x),FIX_INT(y),blank_signs[i].x,blank_signs[i].y);
+                    return (int)i;
+                }
+            }
+        }
+    }
+    return -1;
+}
+static MOD_HELPER void DrawBlankSign(void) {
+    unsigned i;
+    BlankSign* sign;
+    if(blank_sign_prompt<0||(unsigned)blank_sign_prompt>=blank_sign_count)return;
+    sign=&blank_signs[blank_sign_prompt];
+    /* Native panel width is u8; keep all 30 glyphs inside 255 pixels. */
+    UI_WindowDrawPanelBox(32,145,255,76);
+    for(i=0;i<3;++i)if(sign->lengths[i])UI_TextDraw(40,155+16*(s16)i,UI_TEXT_NORMAL,sign->lengths[i],sign->lines[i]);
+    UI_TextDraw(258,207,UI_TEXT_NORMAL,2,(u8*)"OK");
+}
 MOD_HELPER void Online_BeforeField(void) {
     u16 pressed, choices;
     if (online.phase != BOF3_ONLINE_READY) return;
@@ -1441,6 +2100,20 @@ MOD_HELPER void Online_BeforeField(void) {
     pressed = g_PadStates[0].pressed;
     choices = g_InputMasks[MENU_INPUT_CONFIRM] | g_InputMasks[MENU_INPUT_CANCEL] |
               g_InputMasks[FIELD_INPUT_PERSONAL_ACTION];
+    if(blank_sign_prompt>=0&&(!Online_BlankActive()||inbound.debug_open||travel_authorized))blank_sign_prompt=-1;
+    if(blank_sign_prompt<0&&!online.prompt&&!inbound.debug_open&&!travel_authorized&&online.activity==BOF3_ONLINE_FREE&&(pressed&g_InputMasks[MENU_INPUT_CONFIRM])){
+        int sign=FindBlankSign();
+        if(sign>=0){blank_sign_prompt=sign;blank_sign_released=0;online.activity=BOF3_ONLINE_BUSY;printf("M5_SIGN_OPEN %u,%u\n",blank_signs[sign].x,blank_signs[sign].y);}
+    }
+    if(blank_sign_prompt>=0){
+        if(!(g_PadStates[0].held&choices))blank_sign_released=1;
+        if(blank_sign_released&&(pressed&(g_InputMasks[MENU_INPUT_CONFIRM]|g_InputMasks[MENU_INPUT_CANCEL]))){
+            blank_sign_prompt=-1;online.activity=BOF3_ONLINE_FREE;printf("M5_SIGN_CLOSE\n");
+        }
+        field_pad=g_PadStates[0].held;field_pad_suppressed=1;
+        g_PadStates[0].pressed=g_PadStates[0].held=0;g_Game.input=g_GameInput=0;
+        return;
+    }
     if (!online.prompt && !inbound.debug_open && online.activity == BOF3_ONLINE_FREE &&
         (pressed & g_InputMasks[FIELD_INPUT_PERSONAL_ACTION]) && CanOfferJoin((Actor*)&g_Game.members[0])) {
         online.prompt = 1;
@@ -1696,7 +2369,7 @@ static MOD_HELPER void CaptureBattleCheckpoint(void) {
     int i;
     memset(&checkpoint, 0, sizeof(checkpoint));
     checkpoint.revision = battle_revision;
-    checkpoint.area = g_GameAreaId;
+    checkpoint.area = Online_LogicalCurrent();
     checkpoint.origin = battle_origin;
     checkpoint.placement = encounter_placement;
     memcpy(checkpoint.roster, encounter_roster, sizeof(checkpoint.roster));
@@ -2344,6 +3017,81 @@ MOD_HELPER int Online_BattleEmiReady(int ready) {
 /* Native type-zero map payload boundary. The validated in-memory replacement
  * is scoped to an admitted ONLINE world; the optional receipt exposes only
  * sizes and a non-asset hash. */
+MOD_HELPER int Online_BorrowedFloor(s32 column,s32 row,void* primitive,s32* flags) {
+    const int index=Online_AreaIndex(online_area_current);
+    POLY_FT4* prim=(POLY_FT4*)primitive;
+    unsigned w,h,id;
+    if(index<0||!Online_InField()||!online_area_applied||!online_floor_count[index])return 0;
+    w=online_modified_area[index][0];h=online_modified_area[index][1];
+    if(column<1||row<1||(unsigned)column>=w-1||(unsigned)row>=h-1)return 0;
+    const unsigned ref=online_floor_material[index][row*w+column];
+    id=ref&0x7ffu;
+    if(!id)return 0;
+    *flags=(s32)(ref&0xc000u);
+    if(getenv("BOF3_M5_AREA_AUDIT")){
+        static unsigned seen_order;
+        unsigned bit=1u<<((ref>>14)&3u);
+        if(!(seen_order&bit)){
+            printf("M5_BORROW_FLOOR_ORDER id=%u flags=%04x\n",id,(unsigned)*flags);
+            fflush(stdout);seen_order|=bit;
+        }
+    }
+    prim->clut=(u16)(0x8000u|id);
+    prim->tpage=0x8000u;
+    prim->r0=prim->g0=prim->b0=0x80;
+    SetSemiTrans(prim,0);
+    setUV4(prim,0,0,0,0,0,0,0,0);
+    return 1;
+}
+MOD_HELPER int Online_BorrowedWall(s32 column,s32 row,s32 side,void* primitive,s32* word) {
+    int index=Online_AreaIndex(online_area_current);
+    POLY_FT4* prim=(POLY_FT4*)primitive;
+    unsigned w,h,ref;
+    if(index<0||!Online_InField()||!online_area_applied||!online_floor_count[index]||side<1||side>2)return 0;
+    w=online_modified_area[index][0];h=online_modified_area[index][1];
+    if(column<1||row<1||(unsigned)column>=w-1||(unsigned)row>=h-1)return 0;
+    ref=online_wall_material[index][side-1][row*w+column];
+    if(!ref)return 0;
+    if(side==2&&(ref&0x8000u)){
+        if(getenv("BOF3_M5_AREA_AUDIT"))printf("M5_SUPPRESSED_EAST area=%d cell=%d,%d material=%u\n",online_area_current,column,row,ref&0x7ffu);
+        return 2;
+    }
+    *word=(ref&0x4000u)?0x40000000:0;
+    prim->clut=(u16)(0x8000u|(ref&0x7ffu));
+    prim->tpage=0x8000u;
+    prim->r0=prim->g0=prim->b0=0x80;
+    SetSemiTrans(prim,0);
+    setUV4(prim,0,0,0,0,0,0,0,0);
+    return 1;
+}
+MOD_HELPER int Online_BorrowedQuad(const u32* word, void* primitive) {
+    const int index=Online_AreaIndex(online_area_current);
+    const u8* base=MEM_PTR(u8, MAP_BUNDLE_BASE);
+    POLY_FT4* prim=(POLY_FT4*)primitive;
+    const uptr off=(uptr)word-(uptr)base;
+    const u32 value=*word;
+    unsigned id;
+    if(index<0||!Online_InField()||!online_area_applied||
+       off<online_area_size[index]||off+4>online_area_modified_size[index]||
+       (value&~(0x40004000u|0x7ffu))!=0x2b800800u)return 0;
+    id=value&0x7ffu;
+    if(id<1u+128u*index||id>(online_area_current==ONLINE_CUSTOM_AREA?2047u:128u+128u*index))return 0;
+    // High bits are hosted-only sentinels consumed before the native GPU
+    // parser. Original primitive position, GTE projection and ordering stay native.
+    prim->clut=(u16)(0x8000u|id);
+    prim->tpage=0x8000u;
+    prim->r0=prim->g0=prim->b0=0x80;
+    SetSemiTrans(prim,0);
+    setUV4(prim,0,0,0,0,0,0,0,0);
+    return 1;
+}
+MOD_HELPER int Online_BorrowedPlant(const u32* word, void* primitive) {
+    POLY_FT4 sentinel={0};
+    POLY_FT4* prim=(POLY_FT4*)primitive;
+    if(!Online_BorrowedQuad(word,&sentinel))return 0;
+    prim->clut=sentinel.clut;prim->tpage=sentinel.tpage;
+    return 1;
+}
 MOD_HELPER void Online_AreaCopyReceipt(void) {
     u8* bytes;
     int id,index;
@@ -2355,7 +3103,7 @@ MOD_HELPER void Online_AreaCopyReceipt(void) {
     if (size <= g_EmiStream.step * EMI_SECTOR_SIZE ||
         size > (g_EmiStream.step + 1u) * EMI_SECTOR_SIZE) return;
     bytes = MEM_PTR(u8, MAP_BUNDLE_BASE);
-    id=g_EmiRequestedSlotId-EMI_SLOT_AREA;
+    id=Online_LogicalTarget(g_EmiRequestedSlotId-EMI_SLOT_AREA);
     index=Online_AreaIndex(id);
     online_area_current=id;online_area_applied=0;
     if(Online_InField()&&index>=0&&online_area_size[index]){
@@ -2364,14 +3112,15 @@ MOD_HELPER void Online_AreaCopyReceipt(void) {
             fprintf(stderr,"M5_AREA_MISMATCH slot=%d; refusing entry\n",id);
             return;
         }
-        memcpy(bytes,online_modified_area[index],size);
+        memcpy(bytes,online_modified_area[index],online_area_modified_size[index]);
+        size=(u32)online_area_modified_size[index];
         online_area_applied=1;
         printf("M5_AREA_OVERRIDE slot=%d bytes=%u\n",id,(unsigned)size);
     }
     if(!getenv("BOF3_M5_AREA_AUDIT"))return;
     for (i = 0; i < size; ++i) hash = (hash ^ bytes[i]) * 16777619u;
     printf("M5_NATIVE_AREA slot=%u size=%u width=%u height=%u fnv1a=%08x\n",
-           (unsigned)(g_EmiRequestedSlotId - EMI_SLOT_AREA), (unsigned)size,
+           (unsigned)id, (unsigned)size,
            (unsigned)bytes[0], (unsigned)bytes[1], (unsigned)hash);
     fflush(stdout);
 }
@@ -2607,8 +3356,9 @@ static MOD_HELPER void EncodeOnlineSave(SaveData* source,int kind,int round,int 
     if(id<0 || id>CHAR_ID_PECO || data.party.order[0][1]!=GAME_NONE || data.party.order[0][2]!=GAME_NONE) return;
     if(!kind){
         data.scene_state=g_ScenarioState;memcpy(data.script_vars,g_ScriptVars,sizeof(data.script_vars));memcpy(data.input_masks,g_InputMasks,sizeof(data.input_masks));
-        data.area_id=g_GameAreaId;data.entry_x=online.self.x;data.entry_y=online.self.y;data.entry_facing=(u8)online.self.facing;
+        data.area_id=(u16)Online_LogicalCurrent();data.entry_x=online.self.x;data.entry_y=online.self.y;data.entry_facing=(u8)online.self.facing;
     }
+    if(data.area_id==ONLINE_CUSTOM_CARRIER&&Online_LogicalCurrent()==ONLINE_CUSTOM_AREA)data.area_id=ONLINE_CUSTOM_AREA;
     leader=&data.characters[g_CharSlot[id]];
     memcpy(data.summary.name,leader->name,CHARACTER_NAME_LENGTH);
     memcpy(data.summary.party_order,data.party.order[0],PARTY_SLOT_COUNT);
@@ -2645,7 +3395,7 @@ MOD_HELPER void Online_FieldFrame(void) {
     leader = (const Actor*)&g_Game.members[0];
     if (online.phase == BOF3_ONLINE_LOADING) {
         if (travel_authorized && g_GameRequest == GAME_REQUEST_AREA_CHANGE) return;
-        if (g_GameAreaId != destination ||
+        if (Online_LogicalCurrent() != destination ||
             !OpenCell(FIX_INT(leader->pos.x.fixed), FIX_INT(leader->pos.y.fixed))) {
             online.phase = BOF3_ONLINE_SPAWN_FAILED;
             return;
@@ -2658,14 +3408,15 @@ MOD_HELPER void Online_FieldFrame(void) {
         online.self.x = leader->pos.x.fixed;
         online.self.y = leader->pos.y.fixed;
         online.phase = BOF3_ONLINE_READY;
-        online.area = g_GameAreaId;
+        online.area = Online_LogicalCurrent();
         online.activity = BOF3_ONLINE_FREE;
         travel_authorized = 0;
     }
-    if (online.area != g_GameAreaId) {
-        online.area = g_GameAreaId;
+    if (online.area != Online_LogicalCurrent()) {
+        online.area = Online_LogicalCurrent();
         inbound.peer_id = remote_id = 0;
         online.prompt = 0;
+        blank_sign_prompt=-1;
     }
     moving = online.self.x != leader->pos.x.fixed || online.self.y != leader->pos.y.fixed;
     online.self.x = leader->pos.x.fixed;
@@ -2673,16 +3424,17 @@ MOD_HELPER void Online_FieldFrame(void) {
     online.self.z = leader->pos.z.fixed;
     online.self.facing = leader->direction & FACING_MASK;
     online.self.motion = moving ? ((g_Game.input & g_InputMasks[FIELD_INPUT_RUN]) ? 2 : 1) : 0;
-    if (!online.prompt && online.activity != BOF3_ONLINE_JOIN_PENDING &&
+    if (!online.prompt && blank_sign_prompt<0 && online.activity != BOF3_ONLINE_JOIN_PENDING &&
         online.activity != BOF3_ONLINE_GUEST) {
-        /* Debug may inspect a busy task, but only free field inspection can
-         * authorize travel. Keep the server-visible states distinct. */
-        online.activity = GAME_SCRIPT_ACTIVE() || leader->header.mode > 1 ||
+        /* Script ownership is distinct from an ordinary menu or movement lock.
+         * It never publishes a field save, even while the F1 panel is open. */
+        online.activity = GAME_SCRIPT_ACTIVE() ? BOF3_ONLINE_SCRIPT : leader->header.mode > 1 ||
             ((g_Game.flags | g_Game.walk_flags) & AREA_WALK_BUSY_ALL)
             ? BOF3_ONLINE_BUSY : inbound.debug_open ? BOF3_ONLINE_DEBUG : BOF3_ONLINE_FREE;
     }
     QueueRemote(leader);
     if (online.prompt) DrawJoinPrompt();
+    if(blank_sign_prompt>=0)DrawBlankSign();
     if(online.activity==BOF3_ONLINE_FREE || online.activity==BOF3_ONLINE_DEBUG)if(!save_wait_sequence)EncodeOnlineSave(&g_SaveData,0,0,0);
     memcpy(online.field_profile, &g_Game.members[0].chr, sizeof(Character));
     memcpy(online.field_profile + sizeof(Character) / sizeof(int32_t), &g_SaveData.found_genes, sizeof(u32));

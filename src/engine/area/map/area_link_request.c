@@ -1,5 +1,6 @@
 /* The area link request at a cell and the checks that follow it. */
 #include "engine/game/00/game_00.h"
+#include "hooks/online.h"
 
 /* Finds the area link at a map cell and makes its destination the pending area change; true when none. */
 /* func_801A0048 */
@@ -12,6 +13,13 @@ MATCH bool Area_RequestLinkAtCell(s32 cell_x, s32 cell_y) {
     AreaLoad*         bank;
     u32               x;
     u32               y;
+#ifdef BOF3_GODOT_ONLINE
+    s32               exit_row, exit_choice;
+    if (Online_BlankActive()) {
+        if (!Online_BlankLink(cell_x,cell_y)) return true;
+        goto selected;
+    }
+#endif
 
     n = ((AreaLoad**)g_AreaLoads)[g_GameAreaId]->last_exit;
     for (; n >= 0; n--) {
@@ -26,6 +34,10 @@ MATCH bool Area_RequestLinkAtCell(s32 cell_x, s32 cell_y) {
             }
             continue;
         found:
+#ifdef BOF3_GODOT_ONLINE
+            exit_row=n;
+            exit_choice=-1;
+#endif
             if (link->key == 0xFFFF) {
                 bank   = ((AreaLoad**)g_AreaLoads)[g_GameAreaId];
                 choice = ((GameLocaleChoice**)bank->exit_lists)[link->index];
@@ -35,6 +47,9 @@ MATCH bool Area_RequestLinkAtCell(s32 cell_x, s32 cell_y) {
                         break;
                     }
                 }
+#ifdef BOF3_GODOT_ONLINE
+                exit_choice=n; /* count itself is the native fallback */
+#endif
                 x                 = choice->x;
                 g_GameEntryAreaId = choice->area_id;
                 y                 = choice->y;
@@ -47,6 +62,12 @@ MATCH bool Area_RequestLinkAtCell(s32 cell_x, s32 cell_y) {
                 g_GameEntryPosY   = (link->alt << 8) & 0xFF8000;
                 g_GameEntryFacing = link->type;
             }
+#ifdef BOF3_GODOT_ONLINE
+            Online_OverrideAreaExit(exit_row,exit_choice);
+#endif
+#ifdef BOF3_GODOT_ONLINE
+        selected:
+#endif
             g_ScratchPad.cells.bytes[1] = (g_GameEntryFacing >> 4) & 7;
             g_GameEntryFacing &= 0x8F;
             Area_PickEntryRequestType();
@@ -76,6 +97,9 @@ MATCH void Area_PickEntryRequestType(void) {
 
 /* func_801A0348 */
 MATCH u8 Area_GetZoneType(s16 map_x, s16 map_y) {
+#ifdef BOF3_GODOT_ONLINE
+    if(Online_BlankActive())return g_EncounterZones[9][0].type;
+#endif
     return ((const EncounterZone*)Area_EncounterFindZoneOf(map_x, map_y, g_GameAreaId))->type;
 }
 
@@ -93,6 +117,12 @@ MATCH void Area_SelectEntryMusic(s16 x, s16 y, u16 type) {
     /* FAKE: unused frame, 8 bytes. */
     FAKE_STACK_PADS(u8, 8);
 
+#ifdef BOF3_GODOT_ONLINE
+    {
+        s32 cue=Online_BlankMusic(type);
+        if(cue>=0){g_GamePrevSelection=(u8)cue;return;}
+    }
+#endif
     if (g_Game.flags & 0x80) {
         result = g_SaveData.snd_bgm_id;
     } else {

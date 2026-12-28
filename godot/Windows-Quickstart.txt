@@ -29,7 +29,7 @@ in the shell before launching.
 The licenses folder contains the component notices.
 
 
-ONLINE current build (protocol 22)
+ONLINE current build (protocol 92)
 --------------------------------
 Use the current matching build for the server and both clients. Existing Milestone 4
 accounts use the same save format. Start the local server from the export
@@ -61,12 +61,375 @@ Exit normally and wait for the save confirmation. If saving fails, Enter
 retries immediately; automatic retries also continue. A crash can lose only
 changes not yet confirmed by the server.
 
-Development F1 travel requires BOF3_ONLINE_PLAYTEST=1 on the server and
-clients. Default exported server denies it. The protocol 19 predecessor was
+For F1 area travel in a Godot debug run, start Start ONLINE Development
+Server.bat instead of Start ONLINE Server.bat. For an exported development
+client, use Play BOF3 (Development).bat. These launchers enable the existing
+BOF3_ONLINE_PLAYTEST=1 option; normal release clients and servers keep F1
+travel disabled. An F1 development warp restores the last acknowledged
+account checkpoint and changes areas; unfinished scene effects and continuation
+are discarded, and the destination chapter entry trigger is skipped once.
+Ordinary native menus and active battles remain protected. The protocol 19 predecessor was
 accepted locally for Milestone 4. See the Milestone 4 closeout for deferred
 coverage.
 
 Standalone map editor: BOF3-Area-Editor-Preview.exe. Choose the user-owned disc.
 AREA000/009/023 support current terrain/actor replacement and private ONLINE playtest.
 Use Native View for actual game cameras. No custom maps in offline gameplay.
-Blank map creation, cross-area art and editable exits remain under development.
+Blank AREA009 creation and authored exits are supported in protocol 26.
+Borrowed floor art and native autotile now work on blank maps; donor palette animation remains under development.
+
+
+AREA editor workspace and composite objects
+------------------------------------------
+The editor opens in the orthographic isometric view. Use the minimap,
+mouse wheel, middle drag and Fit to navigate. The left dock controls
+scene visibility and the selected cell properties; the right palette
+browses textures and part fragments by original AREA, category and ID.
+Scene flag controls affect only the static preview, never a real save.
+Native View is the actual private playtest game view.
+
+Choose a fragment and open Composite builder. Arrange fragments with
+left click, erase with right click, set anchor/facing/elevation and
+optionally Solid footprint. Save reusable .bof3object.json templates.
+Select an interior cell on the map and click Place on map in the builder.
+The placed-object list supports Move here and Remove, with ordinary Undo/Redo.
+Save the reference-only AREA override in a separate mod folder. Current
+native placement accepts same-area and compatible cross-area static fragments
+in AREA000/009/023. In Composite builder choose a donor AREA from the asset
+palette, select fragments, and assemble a template. Mix references from
+different original areas in a single object. Use Place on map or Stamp
+composite. Both 4-bit and 8-bit native source textures, including CLUT and
+UV orientation, resolve from the local disc. No texture or palette bytes
+are saved in the template, map, or shared package. Currently donor animation
+and dynamic palette effects are not inherited; placement uses static art.
+Private ONLINE playtest exercises the original native renderer and collision.
+Both the client and server must use the matching current build. Offline New
+Game/Load Game use only the user's original area files.
+
+The last successfully verified disc folder or image is remembered across
+launches. If it is unavailable, choose media again. Saved .bof3object.json
+templates automatically appear in the asset palette; use the Composites
+category and search. New templates default to the editor's local composites
+folder. Save/Open remembers individual saved files; Library folder adds an
+existing collection for automatic discovery, and Refresh rescans it. Select
+a map cell, choose a saved composite and click Place selected (or double-click
+the asset). Composite builder opens the selected template for editing.
+The library indexes references only; previews are regenerated from the disc.
+
+Direct drawing tools
+--------------------
+Select a swatch under Terrain tiles, choose Paint terrain in the canvas tool
+menu, then click/drag to paint existing compatible floors. Adjust Paint radius
+(0-5). Release the mouse to commit the preview; Undo reverses the whole stroke.
+Restore terrain art restores the original art without changing other edits.
+Choose a saved composite, select Stamp composite, then click its anchor.
+Remove composite removes the group at its anchor. The brush works with the
+currently loaded area's original tile descriptors in AREA000/009/023; cells
+that would change linked wall geometry are skipped. For cross-area painting,
+choose another AREA from the asset palette, select Terrain tiles and paint
+normally. The donor palette stays selected between strokes. V6 documents
+store only donor AREA, source hash, descriptor offset and cell coordinates.
+Existing floor geometry, wall chains and collision are retained. Restore
+terrain art removes borrowed references as well as original tile edits.
+Autotile rules remain local to the current AREA. Borrowed terrain is static;
+native conditional tile/quad effects retain their behavior. Blank-map
+draft authoring is available (see below). Save the reference-only override
+and use Native View for the actual ONLINE result.
+
+Natural paths (autotile)
+------------------------
+In Terrain tiles, select a ground swatch and click Set ground. Select a dirt
+or path swatch and click Set path. Autotile path is selected automatically.
+Click/drag in Top or Iso view, adjusting Paint radius to set the width.
+Original corner/edge textures are chosen around the stroke; natural blending
+depends on the available native tile family. Example McNeil: search 00DF as
+ground, then 024B as path. Cedar Woods: 0003 ground and 001E path.
+Rules previews the 16 masks (+ means path, . means ground). Select a native
+tile in the palette and click a rule to correct it. Missing red transitions
+prevent partial painting. Use Autotile ground to blend the chosen ground back,
+or Restore terrain art for exact original textures. Undo
+reverses an entire stroke. Ground/path and manual corrections are remembered
+for the same original AREA fingerprint. No new art is generated or shipped.
+
+Existing native exits
+---------------------
+Open Exits in the toolbar. Select a source exit or flag branch (including
+fallback). Choose AREA000, AREA009 or AREA023 as the new target; click an
+open cell on the destination preview or enter X/Y in half-cell increments.
+Set Facing and Apply destination. Existing triggers and their original
+scene flag selection stay unchanged. Gold markers show edited exits;
+Restore source or Undo reverses a selected change. V5 AREA override shares
+only reference IDs and destination coordinates; the server and clients
+must use the matching current native builds. The resolver refuses blocked
+destinations in the final effective world. Save, then restart private ONLINE
+playtest. Offline maps and exits always retain original game behavior.
+New triggers on blank AREA009 are supported below; additional replacement slots remain under development.
+
+
+Blank map authoring and ONLINE playtest
+--------------------------------------
+New Blank starts a completely empty 90 x 50 AREA009 canvas. Paint native
+floor-only terrain in Top or Iso view. V8 also allows floor art from other
+areas: choose a donor AREA in the palette and select a Terrain tile, then
+paint directly into empty cells. The native local floor chain supplies
+geometry and ordering; the texture is only a reference. Restore terrain
+art erases both floor and donor reference on blank maps. Local floor paint
+replaces a donor reference without disturbing unrelated borrowed art.
+
+To make a natural path, fill open ground using a native AREA009 floor
+swatch. Use Set ground and Set path, then Autotile path or Autotile ground.
+The brush blends native variants across authored compatible terrain; it
+does not paint void or replace borrowed floors. Missing native variants
+abort the stroke without making partial changes.
+
+Inspect a floor to toggle solidity. Set blank spawn places its green
+marker on open floor; Set blank exit defines a trigger and destination
+in AREA000/009/023. Static composite templates can use donor art. Undo/Redo
+and Save/Open work on V7, V8 and V9. For ONLINE playtest, set a spawn and
+at least one exit. The second player spawns one cell to the right; keep
+open room for both and one neighboring open approach at each exit.
+The compiler derives native thresholds and width data. Playtest launches
+a private server and two clients; create separate test accounts.
+An authored reference-only example is in godot/examples/blank-area.
+V9 allows welded slopes: select a painted cell and edit its four corner
+heights in Inspect, then Apply. For multi-cell plateaus use matching
+corner values. Heights are shared with adjacent cells; select Restore
+height to return selected vertices to zero. Nonzero vertices need floor
+on all four sides; each cell permits at most two units of corner rise.
+Use static solid composites for wall panels. Steep native cliff construction,
+authorable encounter/music/interaction and donor palette animation remain
+under development. Original media and offline saves are not modified;
+V1-V9 remain readable.
+
+Starter Meadow (ONLINE proof world)
+-----------------------------------
+In godot/build/current, run Start ONLINE Server.bat as usual.
+Launch BOF3 from the Godot project or Play BOF3.bat. Choose ONLINE.
+The normal port 7000 server now includes AREA200 with the same ordinary
+account store and certificate. New players start in the custom meadow;
+existing regular accounts retain their saved area, position and progress.
+Follow the natural dirt path over the hill; the eastern exit links to McNeil.
+The separate port 7001 starter launchers are no longer needed for normal play.
+Open worlds/starter/AREA200.EMI in the standalone editor to view/edit
+the reference-only map using your matching disc. The source-controlled
+world is godot/worlds/starter/AREA200.EMI; save changes there and rebuild
+the current package to deploy. Restart the regular ONLINE server and clients
+together after edits, retaining compatible save locations.
+
+Wall and decoration brushes
+---------------------------
+In the asset palette choose Wall links, select a native swatch, choose
+Paint wall, set X/Y axis and 1-3 panels, and drag a one-cell-wide stroke.
+Each anchor creates a native solid wall footprint. Choose Paint
+decoration with a Scene quads swatch for non-solid vertical panels,
+or select a saved composite to stamp repeatedly by dragging.
+Decorative composites retain their authored transforms and solidity.
+Green preview marks anchors; red marks obvious invalid cells.
+A failed native compilation cancels the whole stroke. Existing anchors
+are skipped, and a completed stroke is one Undo/Redo operation.
+The Starter Workshop example is under godot/examples/starter-workshop.
+Use Native View to playtest the workshop privately.
+
+Native billboards and Starter vegetation
+---------------------------------------
+Choose Paint billboard and the Billboards category in the asset palette.
+Choose a static sprite from the current AREA or a compatible donor AREA,
+then click or drag on painted floors. Sprite size comes from its original
+native frame, not a generic rectangle. The brush uses one native camera-
+facing frame, with a non-solid footprint and original texture/palette.
+A completed stroke supports Undo/Redo and Save/Open. Animated or
+conditional billboard editing is still under development.
+
+Starter Meadow now includes native mushroom and potted-tree references.
+The Starter server independently verifies its previous reference-only
+world against the current map. It permits automatic visual-only upgrade
+when the original media, all terrain/collision bytes, setup, spawn and
+exits are identical; the character and backup card bytes remain intact.
+Geometry-changing or unknown world revisions still refuse the old binding.
+The prior small reference-only map is retained under worlds/compatibility.
+
+Encounter zones and field cue selection
+--------------------------------------
+On a blank AREA009 map, open Zones / BGM. Default encounter rate is
+0 (safe/no random encounters) through 6 (frequent); rate 2 is the native
+Cedar Woods cadence. Add rectangular overrides with inclusive cell
+bounds, or use the current selection. Rectangles cannot overlap.
+Use Zones in the view toolbar to show the colored rectangles.
+The enemy formations remain AREA009's native definitions. Select
+Inherit original or a fixed cue from audited source AREA001/009/010/023;
+the game plays its original disc-owned cue through its native loader.
+No audio data is exported or distributed.
+The Starter Camp revision is now deployed by the Starter launchers.
+It protects the starting clearing and eastern gate, while the rest of
+the meadow retains the original encounter cadence and field cue.
+Compatible older Starter account positions are recognized automatically.
+
+Recent documents and recovery
+-----------------------------
+Recent opens your local last documents and discoverable recovery drafts.
+Autosave retains one validated reference-only recovery file per document
+inside its separate mod folder (.bof3-recovery), or the editor's draft
+workspace for a never-saved map. It refreshes at most every 15 seconds
+while dirty. Recovery never deploys or overwrites an original map:
+Recover selected draft opens it as unsaved, then choose Save or Save As.
+Successful Save clears that recoverable entry. Original game files are
+not changed. Ctrl+O opens, Ctrl+S saves, Ctrl+Shift+S opens Save As;
+Ctrl+Z and Ctrl+Y (or Ctrl+Shift+Z) undo/redo.
+
+The Starter server retains only small reference-only predecessor maps
+from Protocol 28 and 30, not old executables or build folders. It verifies
+the previous map and current map against the same disc and requires
+identical position-affecting data. Changes to encounter cadence or
+native source cue do not invalidate a field position. Unknown manifests
+or changes to terrain, collision, spawn, setup and exits still require
+a deliberate recovery/migration. Both current and backup card bytes
+are preserved during the compatible metadata rebind.
+
+Region copy/paste
+-----------------
+Choose Inspect / select, set the rectangle or line selection start, and
+select its endpoint. Copy (Ctrl+C) captures the rendered floors, source
+or donor material references, welded corners, solidity and authored
+composite anchors. Open another blank AREA009 document, select the
+upper-left anchor, and Paste (Ctrl+V). Blank/void source cells are not
+erasure instructions. Original floor-only terrain from other compatible
+AREA archives can also be copied; the editor resolves the local native
+geometry class and borrows its art by reference. Native linked cliffs,
+unsupported collision and story/exit records are not copied implicitly.
+A paste is atomic; outside cells, unsupported height, invalid donors,
+occupied object anchors and blocked spawn positions reject the full
+paste. Undo reverses one paste. Spawn, exits, encounter zones and native
+scenario settings remain those of the destination. The clipboard-world
+example demonstrates a copied raised region and cross-area floors.
+
+Whole native vegetation
+-----------------------
+Choose Native vegetation in the current AREA palette and Paint vegetation.
+Drag or click to plant real native crossed-sprite trees and ferns, rather
+than a flat decorative rectangle. Check Solid plant to make the placement
+anchor a solid collision cell; otherwise the plant is decorative.
+The adjacent record cell must also have painted floor, because the native
+callback samples ground one cell west of its record. The brush presently
+uses the current area's resident vegetation page only. The Starter
+launchers now open the grove revision, with scattered native trees and
+ferns, while earlier compatible Starter positions stay intact.
+
+Native signs
+------------
+Open Signs on an authored blank map. Use the selected painted floor
+cell and type 1-3 lines of up to 30 letters/digits/spaces or supported
+punctuation per line. Each cell can have one sign. A sign may be attached
+to a solid prop, but cannot occupy a spawn or an exit/approach. Face the
+cell and press Confirm in ONLINE play to read the native text panel.
+Confirm or Cancel closes it; movement is held while reading and the
+other player sees the normal ONLINE busy indicator. Signs are authored
+text, not original script bytes, rewards or arbitrary executable code.
+The Starter Grove signs explain the clearing and the McNeil exit.
+
+Animated scene quads: select the Animated scene quads asset category, then Paint decoration; complete source frame sequences play in the isometric editor and native ONLINE game.
+
+Independent native palette-cycle materials animate automatically in the isometric map view and ONLINE playtest when borrowed from qualified original AREA records.
+
+Original props: select an original map cell, select a draw-only record in Properties, then Hide/Restore original scene object. Native collision, scripts and other object conditions are unchanged.
+
+Rotate L / R changes isometric view angle without rotating the map. Fit frames authored terrain; Fit canvas frames the full grid.
+
+Portable mod stacks
+-------------------
+Open Mod stack, choose the parent folder of AREA reference packages,
+enable packages and use Move up/down to set priority (first wins).
+The summary lists shadowed maps and the world digest. Save world-order.json
+in that folder, or Export portable stack into an empty folder to share
+the reference files only. Private ONLINE stack playtest uses isolated
+test accounts. For regular ONLINE play, the current package has
+Start ONLINE Mod Stack Server.bat and Play BOF3 Mod Stack.bat; choose the
+same world-order.json on both computers, with each player's own disc.
+
+Resize blank canvas: click Resize, choose one of six native aspect
+ratios (4500 physical cells), and Apply. Content remains at the same
+coordinates; the operation refuses to crop cells, spawn, objects,
+zones, signs or links. Undo and Redo restore the prior dimensions.
+
+Custom dimensions: Resize now also accepts width and height individually.
+Both must be between 16 and 100 cells, and their product at most 4500.
+The six prior 4500-cell presets remain available. This changes the real
+native geometry, not merely the viewport.
+
+Camera: on a blank AREA, click Camera to choose native camera center
+limits or use the selected region. The cyan outline shows the
+rectangle in the editor. Set both minima and maxima equal for a
+fixed camera. Restore follow removes the constraint. Players can
+still walk outside the rectangle; use native playtest to ensure they
+remain visible on intended routes.
+
+Conditional objects, signs, NPCs and exits
+----------------------------------------
+Select a placed non-solid composite and choose Visibility condition...
+to show it only for an existing native flag state. Signs use the same
+native flag controls. The preview flag switch changes the editor view
+only; it never modifies a real save. In Layers, Setup / NPC preview...
+lets you select the original scenario, cell type, step and other known
+conditions. Green = setup candidate, grey = inactive, orange = unknown.
+These are setup candidates; scripts may later move or hide actors.
+The native preview is the authoritative game view.
+
+For an authored blank exit, first apply its ordinary fallback
+destination, then open the exit dialog and Edit conditional
+alternatives... . Add flag-conditioned destinations and move them
+up/down; first matching branch wins, otherwise the fallback.
+Save, validate and restart the private ONLINE world for testing.
+Protocol 49 supports explicit retail overrides AREA000/009/023 and
+virtual custom AREA200, which uses original AREA009 as its native carrier. The reference-only document is not
+a raw retail PSX archive and must stay outside the original disc folder.
+
+
+Composite sheets (2D):
+Select the donor AREA in the asset palette and choose Composite sheets (2D).
+Browse multi-piece sheets, search by Panel, Surface or Atlas sheet, then choose
+Composite builder for an editable copy, or Place selected for standard placement.
+Save a copy into your own Composites library. Artwork is read on demand from
+original media; no asset pixels are bundled. See AREA-COMPOSITE-CATALOG.md.
+
+Protocol 48 editor workspace:
+The window fills its actual desktop resolution. Use UI 12px-20px to
+adjust and remember font size independently of the map viewport.
+Click Terrain, or choose Terrain autotiles in the palette. Each swatch is
+a material family; selecting it switches to Smart terrain. Click or drag
+to blend original transition parts from the donor AREA. Raw terrain
+(advanced) and manual ground/path rules remain available for diagnosis.
+Raise terrain, Lower terrain and Level terrain sculpt welded heights.
+Draw ramp: select an end height and drag from the lower/start cell to the
+end. Raise mountain (solid) creates nonwalkable mountain sides, feathering
+adjacent walkable slopes. Paint a sufficiently wide patch before sculpting.
+Whole native objects (3D): select a source AREA, choose this category, then
+place a whole object or open it in Composite builder. Source geometry and
+collision footprint rotate with the object. Composite sheets (2D) remain
+separate for flat decoration. See AREA-EDITOR-WORKSPACE.md for limitations.
+
+Protocol 49 custom starter:
+New Blank creates AREA200 by default. Its document uses the verified original
+AREA009 as base_area only; retail Cedar Woods keeps its own area ID and
+archive. The shipped Starter Meadow is now worlds/starter/AREA200.EMI.
+Use normal Start ONLINE Server.bat and Godot or Play BOF3.bat for F1 inspection travel between the starter and retail Cedar Woods. BOF3_ONLINE_RETAIL_ONLY=1 explicitly selects the former unmodified ONLINE world for isolated tests. Existing compatible starter
+accounts migrate the logical AREA009 save identity to AREA200 without losing
+positions/progression. Original media is never edited. The first supported
+custom logical ID is 200; further IDs require separate qualification.
+
+## Reference-driven authoring benchmark
+
+Use Reference in the view toolbar to open the original map read-only.
+Select any source AREA and inspect the actual tile descriptor, collision,
+four corner heights and scene opcodes. Pick exact floor selects the advanced
+native floor brush, without writing to the draft. Paint using ordinary
+canvas tools. Pick pattern selects a 1-8 by 1-8 rectangle of source floors;
+the repeating reference pattern brush retains its phase across strokes.
+Reset phase realigns the first cell. One painted pattern stroke is one
+undo/redo operation. Compare draft reports matching footprint, exact floor
+references, collision and corner heights at matching coordinates. It does
+not certify walls, actors, exits, lighting or gameplay.
+
+The first reconstruction starts with a blank AREA200, dimensions 50x30,
+using AREA160 as its visual reference. It reproduces the ground footprint
+and exact donor materials through the editor; vertical walls, elevation
+discontinuities, original triggers and actors remain explicit gaps.
+Do not deploy this intermediate benchmark to the normal ONLINE server.

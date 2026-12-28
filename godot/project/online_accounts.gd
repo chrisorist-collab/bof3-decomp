@@ -99,7 +99,7 @@ func _card(path: String) -> PackedByteArray:
 	return f.get_buffer(Card.SIZE) if f and f.get_length()==Card.SIZE else PackedByteArray()
 
 const RETAIL_WORLD:="0000000000000000000000000000000000000000000000000000000000000000"
-func load_card(id: String,world:String=RETAIL_WORLD) -> Dictionary:
+func load_card(id: String,world:String=RETAIL_WORLD,compatible_previous:Variant="",legacy_starter_previous:Array[String]=[]) -> Dictionary:
 	var m:=_meta(id)
 	if not healthy or m.is_empty():
 		return {"error":"Server storage unavailable."}
@@ -107,9 +107,26 @@ func load_card(id: String,world:String=RETAIL_WORLD) -> Dictionary:
 		if FileAccess.file_exists(_path(id,"current.mcr")) or FileAccess.file_exists(_path(id,"backup.mcr")):
 			return {"error":"Character save metadata invalid."}
 		return {"revision":0,"image":PackedByteArray()}
-	if str(m.get("world",RETAIL_WORLD))!=world:
-		return {"error":"Saved position belongs to another map manifest. Restore that world or contact server owner."}
+	var stored_world:=str(m.get("world",RETAIL_WORLD))
 	var card:=_card(_path(id,"current.mcr"))
+	if stored_world!=world:
+		if stored_world in legacy_starter_previous:return _migrate_starter_card(id,m,card,world,legacy_starter_previous)
+		if not ((compatible_previous is String and not compatible_previous.is_empty() and stored_world==compatible_previous) or (compatible_previous is Array and stored_world in compatible_previous)):
+			return {"error":"Saved position belongs to another map manifest. Restore that world or contact server owner."}
+		if not Card.valid(card) or Card.digest(card)!=m.digest:
+			return {"error":"Restore the previous world to recover this save before upgrading."}
+		# A server-verified position-compatible revision changes only the account's
+		# manifest binding. Preserve current and backup card bytes exactly.
+		if str(m.get("backup_world",RETAIL_WORLD))==stored_world:
+			var old_backup:=_card(_path(id,"backup.mcr"))
+			if Card.valid(old_backup) and Card.digest(old_backup)==m.get("backup_digest",""):m.backup_world=world
+		m.world=world
+		m.revision=int(m.revision)+1
+		m.last_result=""
+		if not _write(_path(id,"account.json"),m):
+			return {"error":"Could not update saved world binding."}
+		print("M5_STARTER_WORLD_UPGRADED revision=",m.revision)
+		return {"revision":int(m.revision),"image":card.slice(Card.BLOCK,Card.BLOCK+Card.HEADER+Card.DATA)}
 	if Card.valid(card) and Card.digest(card)==m.digest:
 		return {"revision":int(m.revision),"image":card.slice(Card.BLOCK,Card.BLOCK+Card.HEADER+Card.DATA)}
 	if str(m.get("backup_world",RETAIL_WORLD))!=world:
@@ -200,3 +217,57 @@ func _recover() -> bool:
 			return false
 	# If interrupted before deletion, replaying the identical journal is safe.
 	return DirAccess.remove_absolute(ProjectSettings.globalize_path(journal))==OK
+
+## A logical area migration differs from the old manifest-only rebind.
+## Validate current and backup first; commit the card/checksum and world
+## metadata together through the existing replayable server journal.
+func _migrate_starter_card(id:String,m:Dictionary,old:PackedByteArray,world:String,legacy_previous:Array[String])->Dictionary:
+	if not Card.valid(old) or Card.digest(old)!=m.digest:return {"error":"Restore verified prior starter save before migration."}
+	var next:=Card.remap_starter_card(old)
+	if next.is_empty():return {"error":"Starter save logical identity migration failed."}
+	var backup:=_card(_path(id,"backup.mcr"))
+	if FileAccess.file_exists(_path(id,"backup.mcr")) and backup.is_empty():return {"error":"Starter backup verification failed; originals preserved."}
+	if not backup.is_empty() and (not Card.valid(backup) or Card.digest(backup)!=m.get("backup_digest","")):return {"error":"Starter backup verification failed; originals preserved."}
+	# Before any journal or metadata change, retain one exact verified copy
+	# of the pre-migration account. Retry completes missing snapshot files
+	# only; it never overwrites differing existing bytes.
+	if not _preserve_starter_snapshot(id,old,backup):return {"error":"Could not preserve the prior starter account; migration cancelled."}
+	if not backup.is_empty():
+		if str(m.get("backup_world",RETAIL_WORLD)) in legacy_previous:
+			backup=Card.remap_starter_card(backup)
+			if backup.is_empty():return {"error":"Starter backup migration failed."}
+			m.backup_world=world
+			m.backup_digest=Card.digest(backup)
+	elif not str(m.get("backup_digest","")).is_empty():
+		return {"error":"Starter backup missing; originals preserved."}
+	m.world=world;m.revision=int(m.revision)+1;m.last_result="";m.digest=Card.digest(next)
+	var record:Dictionary={"id":id,"meta":m,"card":Marshalls.raw_to_base64(next),"backup":Marshalls.raw_to_base64(backup) if not backup.is_empty() else ""}
+	if not _write(root.path_join(JOURNAL),{"records":[record]}):return {"error":"Starter ID migration journal unavailable."}
+	healthy=_recover()
+	if not healthy:return {"error":"Starter ID migration pending storage recovery."}
+	print("M5_STARTER_AREA_MIGRATED revision=",m.revision," area=",next.decode_u16(Card.BLOCK+Card.HEADER+0x24))
+	return {"revision":int(m.revision),"image":next.slice(Card.BLOCK,Card.BLOCK+Card.HEADER+Card.DATA)}
+
+func _preserve_starter_snapshot(id:String,card:PackedByteArray,backup:PackedByteArray)->bool:
+	var account_dir:=DirAccess.open(root.path_join(id))
+	if account_dir==null or account_dir.is_link("migration-area200"):return false
+	var folder:=_path(id,"migration-area200")
+	var metadata:=FileAccess.open(_path(id,"account.json"),FileAccess.READ)
+	if metadata==null or metadata.get_length()<1 or metadata.get_length()>4*1024*1024:return false
+	var exact_meta:=metadata.get_buffer(metadata.get_length())
+	metadata.close()
+	var files:Dictionary={"account.json":exact_meta,"current.mcr":card}
+	if not backup.is_empty():files["backup.mcr"]=backup
+	elif FileAccess.file_exists(folder.path_join("backup.mcr")):return false
+	if DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))!=OK:return false
+	var directory:=DirAccess.open(folder)
+	if directory==null:return false
+	for name:String in files:
+		var destination:=folder.path_join(name)
+		var bytes:PackedByteArray=files[name]
+		if directory.is_link(name):return false
+		if FileAccess.file_exists(destination):
+			if FileAccess.get_file_as_bytes(destination)!=bytes:return false
+		elif not native.call("account_write",destination,bytes):return false
+		if FileAccess.get_file_as_bytes(destination)!=bytes:return false
+	return true

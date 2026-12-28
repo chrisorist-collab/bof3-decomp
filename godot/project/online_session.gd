@@ -10,6 +10,9 @@ const Card:=preload("res://online_card.gd")
 const World:=preload("res://online_world.gd")
 var media_path:=""
 var world_preparing:=false
+var blank_start_available:=false
+var blank_start_id:=-1
+var custom_area_installed:=false
 var playtest_travel_started:=false
 
 class TimedPose:
@@ -85,6 +88,8 @@ var forced_defend := false
 var join_request := 0
 var join_cancel := 0
 var travel_pending := false
+var script_travel_pending := false
+var warp_waiting_native := false
 var native_visit_pending := false
 var recovering := false
 var fallback_loading := false
@@ -190,7 +195,7 @@ func update() -> void:
 	if phase == Phase.RETURNING or phase == Phase.OFFLINE:
 		leave()
 		return
-	if (not ready and now >= deadline) or now - last_seen >= Protocol.TIMEOUT_MS:
+	if (not ready and now >= deadline and not (Protocol.playtest_enabled() and snapshot[8]==Protocol.Activity.SCRIPT and revision>0)) or now - last_seen >= Protocol.TIMEOUT_MS:
 		if id == 0:
 			_fail("No response from the local ONLINE server.")
 		elif phase == Phase.LOADING and now >= deadline:
@@ -201,20 +206,27 @@ func update() -> void:
 	if now >= next_heartbeat and server.get_state() == ENetPacketPeer.STATE_CONNECTED:
 		Protocol.send(server, PackedInt32Array([Message.PING]))
 		next_heartbeat = now + Protocol.HEARTBEAT_MS
-	if id and phase == Phase.IN_FIELD and not travel_pending:
+	# A WARP acknowledgement changes the server visit before the native worker
+	# consumes the command. Do not interpret its old area as a new native visit.
+	if warp_waiting_native and phase==Phase.IN_FIELD and snapshot[7]==area:
+		warp_waiting_native=false
+	if id and phase == Phase.IN_FIELD and not travel_pending and not warp_waiting_native:
 		if snapshot[7] != area:
-			if ready and not native_visit_pending:
+			if (ready or (Protocol.playtest_enabled() and revision>0 and snapshot[8]==Protocol.Activity.SCRIPT)) and not native_visit_pending:
 				native_visit_pending = true
 				_clear_remote()
 				Protocol.send(server, PackedInt32Array([Message.AREA_VISIT, visit, snapshot[7]]))
 		elif not native_visit_pending:
+			if not ready and Protocol.playtest_enabled() and snapshot[8]==Protocol.Activity.SCRIPT and revision>0 and activity!=Protocol.Activity.SCRIPT:
+				activity=Protocol.Activity.SCRIPT
+				Protocol.send(server,PackedInt32Array([Message.ACTIVITY,visit,activity]))
 			_save_field(now)
 			if initial_saved:
 				_send_local_pose(snapshot.slice(1, 6), now)
-				if not playtest_travel_started and Protocol.playtest_enabled() and OS.get_environment("BOF3_ONLINE_PLAYTEST")=="1" and not OS.get_environment("BOF3_ONLINE_MODS").is_empty():
+				if not playtest_travel_started and Protocol.playtest_enabled() and OS.get_environment("BOF3_ONLINE_PLAYTEST")=="1" and (not OS.get_environment("BOF3_ONLINE_MODS").is_empty() or not OS.get_environment("BOF3_ONLINE_ORDER_FILE").is_empty()):
 					playtest_travel_started=true
 					var target:=OS.get_environment("BOF3_ONLINE_PLAYTEST_AREA")
-					if target.is_valid_int() and (int(target) in Protocol.AREAS or int(target)==23) and int(target)!=area:
+					if target.is_valid_int() and (int(target) in debug_destinations() or int(target)==23) and int(target)!=area:
 						request_travel(int(target))
 			_update_battle(snapshot, now)
 			_draw_remote(now)
@@ -259,7 +271,7 @@ func _receive(packet: PackedInt32Array, now: int) -> void:
 				id = packet[1]
 				slot = packet[2]
 				deadline = now + Protocol.LOAD_MS
-				status = "Entering McNeil…"
+				status = "Entering %s..." % Protocol.AREAS.get(area,"saved area")
 				bridge.call("online_command", Command.ACCEPT, slot)
 		Message.REJECT:
 			match packet[1]:
@@ -288,6 +300,7 @@ func _receive(packet: PackedInt32Array, now: int) -> void:
 			if packet[1] == remote_id:
 				remote_activity = packet[2]
 		Message.WARP:
+			warp_waiting_native=true
 			initial_saved=false
 			travel_pending = false
 			ready = false
@@ -297,7 +310,12 @@ func _receive(packet: PackedInt32Array, now: int) -> void:
 			visit = packet[2]
 			deadline = now + Protocol.LOAD_MS
 			_clear_remote()
-			bridge.call("online_command", Command.TRAVEL, area)
+			if script_travel_pending:
+				script_travel_pending=false
+				last_native_sequence=maxi(last_native_sequence,bridge.call("online_save_sequence"))
+				bridge.call("online_script_travel",area,last_save_image.slice(0x200))
+			else:
+				bridge.call("online_command", Command.TRAVEL, area)
 			status = "No safe spawn in the selected area. Returning to McNeil." if fallback_loading else "Entering %s…" % Protocol.AREAS.get(area,"Mount Glaus" if area==23 else "saved area")
 		Message.AREA_VISIT:
 			if native_visit_pending and packet[1] == visit + 1:
@@ -309,6 +327,7 @@ func _receive(packet: PackedInt32Array, now: int) -> void:
 				area = packet[2]
 				deadline = now + Protocol.LOAD_MS
 		Message.TRAVEL_DENIED:
+			script_travel_pending=false
 			travel_pending = false
 			status = "Area change unavailable."
 			status_until = now + 3000
@@ -408,9 +427,19 @@ func _send_local_pose(pose: PackedInt32Array, now: int) -> void:
 		next_pose = now + Protocol.POSE_MS
 
 
-func request_travel(destination: int) -> void:
-	if host == null or travel_pending or (destination == area and ready):
+func can_debug_travel(state:PackedInt32Array)->bool:
+	if not id or not Protocol.playtest_enabled() or travel_pending or native_visit_pending or warp_waiting_native or save_pending or own_fight or pending_fight or requested_open or persistence_fight:
+		return false
+	if state[0]!=Phase.IN_FIELD or state[7]!=area: return false
+	if state[8]==Protocol.Activity.SCRIPT:
+		return revision>0 and last_save_image.size()==0x12b0 and activity==Protocol.Activity.SCRIPT
+	return ready and last_save_image.size()==0x12b0 and state[8] in [Protocol.Activity.FREE,Protocol.Activity.DEBUG]
+
+func request_travel(destination: int, scripted:=false) -> void:
+	if host == null or travel_pending or (destination == area and ready and not scripted):
 		return
+	if scripted and (not Protocol.playtest_enabled() or last_save_image.size()!=0x12b0):return
+	script_travel_pending=scripted
 	travel_pending = true
 	Protocol.send(server, PackedInt32Array([Message.TRAVEL, destination]))
 	host.flush()
@@ -669,7 +698,7 @@ func leave() -> void:
 		host = null
 		server = null
 	authenticated=false;hello_sent=false;identity_account="";initial_saved=false;save_pending=false
-	world_preparing=false;playtest_travel_started=false;auth_packet.clear();pending_save.clear();last_save_image.clear();last_save_digest="";revision=0;save_counter=0;persistence_fight=0;last_native_sequence=0
+	world_preparing=false;playtest_travel_started=false;blank_start_available=false;blank_start_id=-1;custom_area_installed=false;auth_packet.clear();pending_save.clear();last_save_image.clear();last_save_digest="";revision=0;save_counter=0;persistence_fight=0;last_native_sequence=0
 	id = 0
 	sequence = 0
 	ready = false
@@ -686,6 +715,8 @@ func leave() -> void:
 	join_cancel = 0
 	_reset_command_round()
 	travel_pending = false
+	script_travel_pending=false
+	warp_waiting_native=false
 	native_visit_pending = false
 	recovering = false
 	fallback_loading = false
@@ -713,9 +744,14 @@ func _poll_auth(now: int) -> void:
 	var secret:=request.slice(41)
 	while not secret.is_empty() and secret[-1]==0: secret.resize(secret.size()-1)
 	if op==3: secret=recents.token(name)
+	World.configure_standard_world()
 	var world:=World.resolve(media_path)
 	if not world.ok:
 		bridge.call("online_auth_result",-1,str(world.error),PackedByteArray());return
+	var maps:Dictionary=world.get("maps",{})
+	custom_area_installed=maps.get(Protocol.CUSTOM_STARTER,{}).has("blank_spawn")
+	blank_start_id=Protocol.CUSTOM_STARTER if custom_area_installed else (9 if maps.get(9,{}).has("blank_spawn") else -1)
+	blank_start_available=blank_start_id>=0
 	auth_packet=Protocol.auth_request(op,name,secret,world.digest)
 	if auth_packet.is_empty():
 		bridge.call("online_auth_result",-1,"Entry too long.",PackedByteArray());return
@@ -735,8 +771,10 @@ func _auth_reply(packet: PackedInt32Array, now: int) -> void:
 		status=b.slice(64,64+clampi(packet[6],0,96)).get_string_from_ascii()
 		bridge.call("online_auth_result",-1,status,PackedByteArray())
 		return
-	if packet[2]<0 or packet[3]<0 or packet[3]>=Protocol.AREA_COUNT or packet[4]<3 or packet[4]>32 or packet[5] not in [0,32] or packet[7] not in [0,0x12b0]:
+	if packet[2]<0 or not _world_area_valid(packet[3]) or packet[4]<3 or packet[4]>32 or packet[5] not in [0,32] or packet[7] not in [0,0x12b0]:
 		_fail("Invalid account response.");return
+	if not packet[7] and packet[3]!=Protocol.AREA and not (packet[3]==blank_start_id and blank_start_available):
+		_fail("Server selected an unavailable authored starting area.");return
 	var name:=b.slice(0,packet[4]).get_string_from_ascii()
 	authenticated=true
 	revision=packet[2]
@@ -745,8 +783,10 @@ func _auth_reply(packet: PackedInt32Array, now: int) -> void:
 	recents.remember(name,b.slice(32,32+packet[5]))
 	status=""
 	deadline=now+Protocol.LOAD_MS
+	if packet[7]:last_save_image=b.slice(160,160+0x12b0)
 	var payload:=b.slice(160+0x200,160+0x12b0) if packet[7] else PackedByteArray()
-	bridge.call("online_auth_result",2 if packet[7] else 1,"",payload)
+	if packet[7] and payload.decode_u16(0x24)!=area:_fail("Saved area identity mismatch.");return
+	bridge.call("online_auth_result",2 if packet[7] else (4 if area==Protocol.CUSTOM_STARTER else (3 if area==9 else 1)),"",payload)
 
 func _save_field(now: int, force:=false) -> void:
 	if save_pending:
@@ -774,3 +814,11 @@ func _save_field(now: int, force:=false) -> void:
 	pending_image=image;pending_digest=digest
 	save_retry_at=now+1500
 	Protocol.send(server,packet)
+
+func _world_area_valid(id:int)->bool:
+	return Protocol.IDs.native(id) or (id==Protocol.CUSTOM_STARTER and custom_area_installed)
+
+func debug_destinations()->Array[int]:
+	var out:Array[int]=[Protocol.AREA,Protocol.CEDAR_WOODS]
+	if custom_area_installed:out.append(Protocol.CUSTOM_STARTER)
+	return out

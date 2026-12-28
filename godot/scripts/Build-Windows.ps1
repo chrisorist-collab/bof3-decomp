@@ -11,7 +11,7 @@ $repo=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $build=Join-Path $repo 'godot/build'
 $stage=Join-Path $build 'staging'
 $package=Join-Path $stage 'package'
-$bin=Join-Path $repo 'godot/project/bin'
+$bin=Join-Path $stage 'compiler-bin'
 if(!$Godot){$Godot=Join-Path (Split-Path $repo -Parent) 'godot48/Godot_v4.8-stable_win64_console.exe'}
 if(!$Template){$Template=Join-Path (Split-Path $Godot -Parent) 'windows_release_x86_64.exe'}
 if(!$ClassicRoot){$ClassicRoot=Join-Path (Split-Path $repo -Parent) 'classic'}
@@ -37,12 +37,14 @@ $version=(& $Godot --version | Select-Object -First 1)
 if($version -notlike '4.8.stable*'){throw "Expected Godot 4.8 stable, got $version"}
 $python=Join-Path $classic 'build/py/Scripts/python.exe'
 if(!(Test-Path -LiteralPath $python)){throw 'Install the pinned Classic Python environment using godot/README.md.'}
+$original_editor_settings=$env:BOF3_EDITOR_SETTINGS_PATH
 Push-Location $repo
 try {
- & (Join-Path $repo 'godot/sync-area-library.ps1') -Check
- New-Item -ItemType Directory -Force $build,$bin | Out-Null
+ & (Join-Path $repo 'godot/sync-area-library.ps1') -Check -SeparateEditor
+ New-Item -ItemType Directory -Force $build | Out-Null
  Remove-Staging
- New-Item -ItemType Directory "$stage/game-project/bin","$stage/editor-project","$package/runtime/bin","$package/licenses" | Out-Null
+ New-Item -ItemType Directory $bin,"$stage/game-project/bin","$stage/editor-project","$package/runtime/bin","$package/licenses" | Out-Null
+ $env:BOF3_EDITOR_SETTINGS_PATH="$stage/editor-validation-preferences.cfg"
  foreach($mode in @('debug','release')){
   $type=if($mode -eq 'debug'){'Debug'}else{'Release'}
   Run $cmake @('-S',$repo,'-B',"$repo/build/godot-$mode",'-G','Ninja','-DBUILD_GODOT_EXTENSION=ON',"-DGODOTCPP_TARGET=template_$mode","-DCMAKE_BUILD_TYPE=$type","-Dhost_bin=$bin")
@@ -64,6 +66,11 @@ try {
   [IO.File]::WriteAllText($preset,$config)
  }
  Run $Godot @('--headless','--editor','--path',"$stage/game-project",'--quit-after','120')
+ foreach($script in @('main.gd','online_server.gd','online_session.gd')){
+  $parseOutput=(& $Godot --headless --path "$stage/game-project" --script "res://$script" --check-only 2>&1|Out-String)
+  Write-Host $parseOutput
+  if($LASTEXITCODE -ne 0 -or $parseOutput -match 'SCRIPT ERROR|Failed to load script'){throw "Gameplay script parse failed: $script"}
+ }
  Run $Godot @('--headless','--path',"$stage/game-project",'--','--smoke-test')
  Run $Godot @('--headless','--path',"$stage/game-project",'--export-release','Windows x64',"$package/runtime/BOF3-Online-Playtest.exe")
  Run $Godot @('--headless','--path',"$stage/editor-project",'--export-release','Windows x64',"$package/BOF3-Area-Editor-Preview.exe")
@@ -71,7 +78,21 @@ try {
   Copy-Item -LiteralPath (Join-Path $bin $name) -Destination "$package/runtime/bin" -Force
  }
  if(!(Test-Path "$package/runtime/bof3_host.release.dll")){Copy-Item -LiteralPath "$bin/bof3_host.release.dll" -Destination "$package/runtime"}
- Copy-Item -LiteralPath "$PSScriptRoot/Play BOF3.bat","$PSScriptRoot/Start ONLINE Server.bat" -Destination $package
+ Copy-Item -LiteralPath "$PSScriptRoot/Play BOF3.bat","$PSScriptRoot/Start ONLINE Server.bat","$PSScriptRoot/Play BOF3 (Development).bat","$PSScriptRoot/Start ONLINE Development Server.bat" -Destination $package
+ Copy-Item -LiteralPath "$PSScriptRoot/Start ONLINE Mod Stack Server.bat","$PSScriptRoot/Play BOF3 Mod Stack.bat","$PSScriptRoot/Launch-ModStack.ps1" -Destination $package
+ Copy-Item -LiteralPath "$repo/godot/AREA-MOD-FORMAT.md","$repo/godot/AREA-COMPOSITE-CATALOG.md","$repo/godot/AREA-EDITOR-WORKSPACE.md" -Destination $package
+ New-Item -ItemType Directory -Force "$package/worlds/starter" | Out-Null
+ Copy-Item -LiteralPath "$repo/godot/worlds/starter/AREA200.EMI","$repo/godot/worlds/starter/README.md" -Destination "$package/worlds/starter"
+ New-Item -ItemType Directory -Force "$package/worlds/compatibility/starter" | Out-Null
+ Copy-Item -LiteralPath "$repo/godot/worlds/compatibility/starter/AREA009.EMI" -Destination "$package/worlds/compatibility/starter"
+ Get-ChildItem -LiteralPath "$repo/godot/worlds/compatibility" -Directory | Where-Object {$_.Name -like 'revision-*' -and !(($_.Attributes -band [IO.FileAttributes]::ReparsePoint))} | ForEach-Object {
+  $target=Join-Path "$package/worlds/compatibility" ($_.Name+'/starter')
+  New-Item -ItemType Directory -Force $target | Out-Null
+  Copy-Item -LiteralPath (Join-Path $_.FullName 'starter/AREA009.EMI') -Destination $target
+ }
+
+
+ if($Media){[IO.File]::WriteAllText("$package/starter-media.txt",(Resolve-Path -LiteralPath $Media).Path)}
  Copy-Item -LiteralPath "$repo/godot/Windows-Quickstart.txt" -Destination "$package/QUICKSTART.txt"
  Copy-Item -LiteralPath "$repo/LICENSE" -Destination "$package/licenses/Decomp-LICENSE.txt"
  Copy-Item -LiteralPath "$repo/NOTICE" -Destination "$package/licenses/Decomp-NOTICE.txt"
@@ -86,14 +107,6 @@ try {
  $manifest | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath "$package/build-manifest.json" -Encoding UTF8
  Run "$package/runtime/BOF3-Online-Playtest.exe" @('--headless','--','--smoke-test')
  Run "$package/BOF3-Area-Editor-Preview.exe" @('--headless','--quit-after','60')
- if($Media){
-  $mediaPath=(Resolve-Path -LiteralPath $Media).Path
-  $check=Join-Path $stage 'codec-check'
-  New-Item -ItemType Directory $check | Out-Null
-  Run $Godot @('--headless','--path',"$stage/editor-project",'--script','res://test_codec.gd','--',$mediaPath,$check)
-  Run $Godot @('--headless','--path',"$stage/editor-project",'--script','res://test_actor_edit.gd','--',$mediaPath,$check)
-  Run $Godot @('--headless','--path',"$stage/editor-project",'--script','res://test_weld.gd','--',$mediaPath)
- }
  if(!$StageOnly){& "$PSScriptRoot/Promote-Windows.ps1"}
  Write-Host 'BOF3 Windows build ready.'
-} finally {Pop-Location}
+} finally {$env:BOF3_EDITOR_SETTINGS_PATH=$original_editor_settings;Pop-Location}

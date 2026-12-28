@@ -13,7 +13,7 @@ function(bof3_add_godot_runtime)
   add_library(bof3_runtime SHARED "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/runtime.cpp")
   target_compile_definitions(bof3_runtime PRIVATE BOF3_VERSION="${PROJECT_VERSION}")
   target_link_libraries(bof3_runtime PRIVATE
-    bof3_classic_config bof3_machine bof3_host bof3_psx bof3_psx_backend)
+    bof3_classic_config bof3_machine bof3_host bof3_psx bof3_psx_backend bcrypt)
   # Mirror Classic's executable exports. The hosted game module must import
   # its services from this DLL instead of from bof3-classic.exe.
   foreach(runtime IN ITEMS bof3_machine bof3_psx bof3_core psyz)

@@ -1,0 +1,507 @@
+{
+  "format": "BOF3-NATIVE-ORGANIC-EDGE-1",
+  "areas": [
+    {
+      "area": 9,
+      "sha": "30577b37a11d3286b087b6567a13114ac7a2916834b39b3a0e510b8dfad8f1c0",
+      "pairs": [
+        [
+          0,
+          4
+        ]
+      ],
+      "receipts": [
+        {
+          "pair": [
+            0,
+            4
+          ],
+          "cases": [
+            {
+              "after": {
+                "edges": 450,
+                "equal": 4,
+                "large": 0,
+                "mean": 0.0210593375224724,
+                "straight": 68
+              },
+              "area": 9,
+              "base": {
+                "edges": 450,
+                "equal": 23,
+                "large": 0,
+                "mean": 0.0218941143592302,
+                "straight": 68
+              },
+              "exact_geometry": true,
+              "missing": 0,
+              "pair": [
+                0,
+                4
+              ],
+              "pass": true,
+              "repeat": 0,
+              "reverse": 0,
+              "variants": 12
+            },
+            {
+              "after": {
+                "edges": 450,
+                "equal": 21,
+                "large": 0,
+                "mean": 0.0243590743524126,
+                "straight": 68
+              },
+              "area": 9,
+              "base": {
+                "edges": 450,
+                "equal": 32,
+                "large": 0,
+                "mean": 0.0249346244177367,
+                "straight": 68
+              },
+              "exact_geometry": true,
+              "missing": 0,
+              "pair": [
+                0,
+                4
+              ],
+              "pass": true,
+              "repeat": 0,
+              "reverse": 1,
+              "variants": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "area": 35,
+      "sha": "6db5bb96edc69784a2a3395c2d31dffbd57f0ca50716992526e00695a990729e",
+      "pairs": [
+        [
+          0,
+          5
+        ]
+      ],
+      "receipts": [
+        {
+          "pair": [
+            0,
+            5
+          ],
+          "cases": [
+            {
+              "after": {
+                "edges": 450,
+                "equal": 0,
+                "large": 0,
+                "mean": 0.0253995586390116,
+                "straight": 68
+              },
+              "area": 35,
+              "base": {
+                "edges": 450,
+                "equal": 28,
+                "large": 0,
+                "mean": 0.0276604248717841,
+                "straight": 68
+              },
+              "exact_geometry": true,
+              "missing": 0,
+              "pair": [
+                0,
+                5
+              ],
+              "pass": true,
+              "repeat": 0,
+              "reverse": 0,
+              "variants": 22
+            },
+            {
+              "after": {
+                "edges": 450,
+                "equal": 3,
+                "large": 0,
+                "mean": 0.0256648227781957,
+                "straight": 68
+              },
+              "area": 35,
+              "base": {
+                "edges": 450,
+                "equal": 24,
+                "large": 0,
+                "mean": 0.0275088273886488,
+                "straight": 68
+              },
+              "exact_geometry": true,
+              "missing": 0,
+              "pair": [
+                0,
+                5
+              ],
+              "pass": true,
+              "repeat": 0,
+              "reverse": 1,
+              "variants": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "area": 67,
+      "sha": "082b1c5c651d9383036b10d1a966558c921b2e4ed1825f3b2b84d82429ecc3f1",
+      "pairs": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "receipts": [
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "cases": [
+            {
+              "after": {
+                "edges": 450,
+                "equal": 3,
+                "large": 2,
+                "mean": 0.0234773519040189,
+                "straight": 68
+              },
+              "area": 67,
+              "base": {
+                "edges": 450,
+                "equal": 68,
+                "large": 2,
+                "mean": 0.0245999041083269,
+                "straight": 68
+              },
+              "exact_geometry": true,
+              "missing": 1,
+              "pair": [
+                0,
+                2
+              ],
+              "pass": true,
+              "repeat": 0,
+              "reverse": 0,
+              "variants": 42
+            },
+            {
+              "after": {
+                "edges": 450,
+                "equal": 0,
+                "large": 4,
+                "mean": 0.0254889882764676,
+                "straight": 68
+              },
+              "area": 67,
+              "base": {
+                "edges": 450,
+                "equal": 68,
+                "large": 4,
+                "mean": 0.0267369670457103,
+                "straight": 68
+              },
+              "exact_geometry": true,
+              "missing": 2,
+              "pair": [
+                0,
+                2
+              ],
+              "pass": true,
+              "repeat": 0,
+              "reverse": 1,
+              "variants": 41
+            }
+          ]
+        },
+        {
+          "pair": [
+            0,
+            4
+          ],
+          "cases": [
+            {
+              "after": {
+                "edges": 450,
+                "equal": 2,
+                "large": 0,
+                "mean": 0.0312701106355675,
+                "straight": 68
+              },
+              "area": 67,
+              "base": {
+                "edges": 450,
+                "equal": 65,
+                "large": 0,
+                "mean": 0.0440359987542467,
+                "straight": 68
+              },
+              "exact_geometry": true,
+              "missing": 0,
+              "pair": [
+                0,
+                4
+              ],
+              "pass": true,
+              "repeat": 0,
+              "reverse": 0,
+              "variants": 46
+            },
+            {
+              "after": {
+                "edges": 450,
+                "equal": 2,
+                "large": 0,
+                "mean": 0.0279479639823047,
+                "straight": 68
+              },
+              "area": 67,
+              "base": {
+                "edges": 450,
+                "equal": 68,
+                "large": 0,
+                "mean": 0.0399051197887495,
+                "straight": 68
+              },
+              "exact_geometry": true,
+              "missing": 0,
+              "pair": [
+                0,
+                4
+              ],
+              "pass": true,
+              "repeat": 0,
+              "reverse": 1,
+              "variants": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "area": 96,
+      "sha": "2adaf556a9756a83b7df49a488a96d88d6ca68207c0d1ab0ad139c7959282a9d",
+      "pairs": [
+        [
+          0,
+          1
+        ]
+      ],
+      "receipts": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "cases": [
+            {
+              "after": {
+                "edges": 450,
+                "equal": 11,
+                "large": 0,
+                "mean": 0.0415892973827034,
+                "straight": 68
+              },
+              "area": 96,
+              "base": {
+                "edges": 450,
+                "equal": 43,
+                "large": 0,
+                "mean": 0.0426670128143289,
+                "straight": 68
+              },
+              "exact_geometry": true,
+              "missing": 0,
+              "pair": [
+                0,
+                1
+              ],
+              "pass": true,
+              "repeat": 0,
+              "reverse": 0,
+              "variants": 22
+            },
+            {
+              "after": {
+                "edges": 450,
+                "equal": 0,
+                "large": 0,
+                "mean": 0.0251533776443615,
+                "straight": 68
+              },
+              "area": 96,
+              "base": {
+                "edges": 450,
+                "equal": 55,
+                "large": 0,
+                "mean": 0.0303926526418784,
+                "straight": 68
+              },
+              "exact_geometry": true,
+              "missing": 0,
+              "pair": [
+                0,
+                1
+              ],
+              "pass": true,
+              "repeat": 0,
+              "reverse": 1,
+              "variants": 38
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "area": 178,
+      "sha": "053edb62eaaea14d5d3e3c1af1a0b4aeec3f446d2480a31d79928a99471f45a3",
+      "pairs": [
+        [
+          5,
+          10
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "receipts": [
+        {
+          "pair": [
+            5,
+            10
+          ],
+          "cases": [
+            {
+              "after": {
+                "edges": 450,
+                "equal": 1,
+                "large": 0,
+                "mean": 0.0211062959775639,
+                "straight": 68
+              },
+              "area": 178,
+              "base": {
+                "edges": 450,
+                "equal": 68,
+                "large": 0,
+                "mean": 0.0231819107122202,
+                "straight": 68
+              },
+              "exact_geometry": true,
+              "missing": 0,
+              "pair": [
+                5,
+                10
+              ],
+              "pass": true,
+              "repeat": 0,
+              "reverse": 0,
+              "variants": 46
+            },
+            {
+              "after": {
+                "edges": 450,
+                "equal": 0,
+                "large": 0,
+                "mean": 0.02406058264353,
+                "straight": 68
+              },
+              "area": 178,
+              "base": {
+                "edges": 450,
+                "equal": 54,
+                "large": 0,
+                "mean": 0.0263461139014301,
+                "straight": 68
+              },
+              "exact_geometry": true,
+              "missing": 0,
+              "pair": [
+                5,
+                10
+              ],
+              "pass": true,
+              "repeat": 0,
+              "reverse": 1,
+              "variants": 40
+            }
+          ]
+        },
+        {
+          "pair": [
+            10,
+            11
+          ],
+          "cases": [
+            {
+              "after": {
+                "edges": 450,
+                "equal": 36,
+                "large": 10,
+                "mean": 0.0232981420118487,
+                "straight": 68
+              },
+              "area": 178,
+              "base": {
+                "edges": 450,
+                "equal": 39,
+                "large": 10,
+                "mean": 0.023298394767464,
+                "straight": 68
+              },
+              "exact_geometry": true,
+              "missing": 5,
+              "pair": [
+                10,
+                11
+              ],
+              "pass": true,
+              "repeat": 0,
+              "reverse": 0,
+              "variants": 2
+            },
+            {
+              "after": {
+                "edges": 450,
+                "equal": 49,
+                "large": 2,
+                "mean": 0.0231202308076727,
+                "straight": 68
+              },
+              "area": 178,
+              "base": {
+                "edges": 450,
+                "equal": 66,
+                "large": 2,
+                "mean": 0.0234372340282425,
+                "straight": 68
+              },
+              "exact_geometry": true,
+              "missing": 7,
+              "pair": [
+                10,
+                11
+              ],
+              "pass": true,
+              "repeat": 0,
+              "reverse": 1,
+              "variants": 10
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

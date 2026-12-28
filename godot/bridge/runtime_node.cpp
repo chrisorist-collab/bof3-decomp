@@ -32,6 +32,7 @@ void BOF3RuntimeNode::_bind_methods() {
   ClassDB::bind_method(D_METHOD("request_stop"), &BOF3RuntimeNode::request_stop);
   ClassDB::bind_method(D_METHOD("set_pad_buttons", "buttons"), &BOF3RuntimeNode::set_pad_buttons);
   ClassDB::bind_method(D_METHOD("online_snapshot"), &BOF3RuntimeNode::online_snapshot);
+  ClassDB::bind_method(D_METHOD("online_script_travel", "slot", "payload"), &BOF3RuntimeNode::online_script_travel);
   ClassDB::bind_method(D_METHOD("online_command", "command", "slot"), &BOF3RuntimeNode::online_command);
   ClassDB::bind_method(D_METHOD("online_debug", "open"), &BOF3RuntimeNode::online_debug);
   ClassDB::bind_method(D_METHOD("online_round_resolve", "round", "choices"), &BOF3RuntimeNode::online_round_resolve);
@@ -257,7 +258,7 @@ PackedInt32Array BOF3RuntimeNode::online_snapshot() {
 bool BOF3RuntimeNode::online_prepare_world(const PackedByteArray &bytes) {
 #ifdef _WIN32
   const std::lock_guard<std::mutex> lock(online_mutex);
-  if(online_output.phase!=BOF3_ONLINE_AUTH||world_pending||bytes.size()>6*0x28000+8192)return false;
+  if(online_output.phase!=BOF3_ONLINE_AUTH||world_pending||bytes.size()>BOF3_ONLINE_WORLD_MAX_BYTES)return false;
   world_request=bytes;world_pending=true;world_status=0;
   return true;
 #else
@@ -341,6 +342,16 @@ void BOF3RuntimeNode::online_command(int64_t command, int64_t slot) {
   const std::lock_guard<std::mutex> lock(online_mutex);
   online_input.command = static_cast<int32_t>(command);
   online_input.slot = static_cast<int32_t>(slot);
+#endif
+}
+
+void BOF3RuntimeNode::online_script_travel(int64_t slot, const PackedByteArray &payload) {
+#ifdef _WIN32
+  if (slot < 0 || slot > 200 || payload.size()!=BOF3_ONLINE_SAVE_DATA) return;
+  const std::lock_guard<std::mutex> lock(online_mutex);
+  memcpy(online_input.resume_data,payload.ptr(),BOF3_ONLINE_SAVE_DATA);
+  online_input.command=BOF3_ONLINE_SCRIPT_TRAVEL;
+  online_input.slot=static_cast<int32_t>(slot);
 #endif
 }
 

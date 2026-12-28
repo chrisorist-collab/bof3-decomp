@@ -14,7 +14,7 @@ func _init()->void:
 func publish(frame:Image,ready:bool,snapshot:PackedInt32Array)->void:
 	if destination.is_empty() or frame==null or not ready or snapshot.size()<9:return
 	if snapshot[0]!=Protocol.Phase.IN_FIELD or snapshot[7]!=int(OS.get_environment("BOF3_ONLINE_PLAYTEST_AREA")):return
-	if snapshot[8] not in [Protocol.Activity.FREE,Protocol.Activity.BUSY,Protocol.Activity.DEBUG]:return
+	if snapshot[8] not in [Protocol.Activity.FREE,Protocol.Activity.BUSY,Protocol.Activity.DEBUG,Protocol.Activity.SCRIPT]:return
 	var now:=Time.get_ticks_msec()
 	if now<next_frame:return
 	next_frame=now+300

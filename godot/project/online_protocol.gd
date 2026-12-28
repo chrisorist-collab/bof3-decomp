@@ -6,8 +6,10 @@ static func port() -> int:
 	var override:=OS.get_environment("BOF3_ONLINE_PORT")
 	var value:=int(override)
 	return value if value>=1024 and value<=65535 else PORT
-const VERSION := 22
-const AREA_COUNT := 200
+const IDs:=preload("res://area_identity.gd")
+const VERSION := 92
+const AREA_COUNT := IDs.NATIVE_COUNT
+const CUSTOM_STARTER:=IDs.CUSTOM_STARTER
 const AREA := 0
 const SPAWN_PROFILE := 1
 const SLOTS := 2
@@ -26,7 +28,7 @@ enum Message {
 enum Rejection { VERSION, FULL, LOAD_TIMEOUT }
 enum Phase { OFFLINE, CONNECTING, LOADING, IN_FIELD, SPAWN_FAILED, MENU, RETURNING, SETUP, AUTH }
 enum Command { NONE, ACCEPT, CANCEL, TRAVEL, JOIN_CLOSED, JOIN_OFFER, JOIN_COMMIT, BATTLE_OUTCOME = 8 }
-enum Activity { FREE, BUSY, BATTLE, JOIN_PENDING, GUEST, DEBUG }
+enum Activity { FREE, BUSY, BATTLE, JOIN_PENDING, GUEST, DEBUG, SCRIPT }
 enum CloseReason { CANCELLED, ENDED, TIMEOUT, VICTORY, ESCAPE, DEFEAT, DISCONNECTED, REJECTED }
 const CEDAR_WOODS := 9
 const SNAPSHOT_WORDS := 50
@@ -38,7 +40,7 @@ const CHECKPOINT_WORDS := 960
 const TRACE_BATCH := 128
 const TRACE_LIMIT := 512
 const SYNC_TIMEOUT_MS := 10000
-const AREAS := {AREA: "McNeil", CEDAR_WOODS: "Cedar Woods before Nue"}
+const AREAS := {AREA: "McNeil", CEDAR_WOODS: "Cedar Woods before Nue", CUSTOM_STARTER: "Starter Meadow (custom)"}
 const WORD_COUNTS := [4, 3, 12, 12, 9, 1, 2, 1, 2, 3, 2, 3, 1, 2, 4,
 		9 + PROFILE_WORDS, 2 + PROFILE_WORDS, SNAPSHOT_WORDS + 2, 3, 3, 3, 3 + CHOICE_WORDS, CHECKPOINT_WORDS + 2, 0,
 		4, 4, 4 + CHOICE_WORDS * 2, 3, 53, 1244, 1202, 4]

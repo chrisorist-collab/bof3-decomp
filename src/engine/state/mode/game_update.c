@@ -54,6 +54,7 @@ MATCH void Game_UpdateMain(void) {
     UI_PanelResetTasks();
 
     while (1) {
+        HOOK_ONLINE_DEBUG_TRAVEL_BOUNDARY();
         callbacks = g_GameModeHandlers;
         callbacks[g_GameMode]();
         Game_UpdateClock();

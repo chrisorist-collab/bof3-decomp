@@ -6,6 +6,10 @@ const Accounts := preload("res://online_accounts.gd")
 const TLS := preload("res://online_tls.gd")
 const World := preload("res://online_world.gd")
 var world_digest:=World.RETAIL
+var start_area:=Protocol.AREA
+var compatible_previous:Array[String]=[]
+var legacy_starter_previous:Array[String]=[]
+var installed_maps:Dictionary={}
 var private_mount_preview:=false
 
 class Player:
@@ -53,10 +57,30 @@ var fights: Dictionary[int, Fight] = {}
 
 
 func _ready() -> void:
-	var resolved:=World.resolve(OS.get_environment("BOF3_ONLINE_MEDIA"))
+	World.configure_standard_world()
+	var media:=World.server_media()
+	var resolved:=World.resolve(media)
 	if not resolved.ok:
 		push_error("ONLINE world: "+str(resolved.error));get_tree().quit(1);return
 	world_digest=resolved.digest
+	installed_maps=resolved.get("maps",{})
+	var requested:=OS.get_environment("BOF3_ONLINE_START_AREA").strip_edges()
+	if not requested.is_empty():
+		if not requested.is_valid_int() or int(requested) not in [9,Protocol.CUSTOM_STARTER] or not installed_maps.get(int(requested),{}).has("blank_spawn"):
+			push_error("ONLINE start area requires a validated authored blank map.");get_tree().quit(1);return
+		start_area=int(requested)
+	var previous_root:=OS.get_environment("BOF3_ONLINE_STARTER_PREVIOUS_ROOT").strip_edges()
+	if not previous_root.is_empty() and start_area in [9,Protocol.CUSTOM_STARTER] and OS.get_environment("BOF3_ONLINE_MODS")=="starter":
+		compatible_previous=World.compatible_starter_revisions(previous_root,resolved,media)
+		for revision in compatible_previous:print("M5_STARTER_COMPATIBLE_REVISION ",revision)
+		if start_area==Protocol.CUSTOM_STARTER:
+			legacy_starter_previous=World.legacy_starter_revisions(previous_root,resolved,media)
+			for revision in legacy_starter_previous:print("M5_STARTER_LOGICAL_ID_MIGRATION ",revision)
+		if compatible_previous.is_empty() and legacy_starter_previous.is_empty():print("M5_STARTER_PREVIOUS_NOT_COMPATIBLE; saved world checks remain strict")
+	if World.retail_compatible(resolved):
+		compatible_previous.append(World.RETAIL)
+		print("M5_RETAIL_WORLD_COMPATIBLE existing retail positions unchanged")
+	print("ONLINE_START_AREA ",start_area)
 	private_mount_preview=OS.get_environment("BOF3_ONLINE_PLAYTEST")=="1" and OS.get_environment("BOF3_ONLINE_PLAYTEST_AREA")=="23" and resolved.get("maps",{}).has(23)
 	print("M5_WORLD ",world_digest)
 	var security: Node=ClassDB.instantiate("BOF3RuntimeNode")
@@ -103,7 +127,7 @@ func _process(_delta: float) -> void:
 		if now - player.last_seen >= Protocol.TIMEOUT_MS:
 			_remove(peer)
 			peer.peer_disconnect(0)
-		elif player.slot >= 0 and player.latest.is_empty() and now >= player.ready_deadline:
+		elif player.slot >= 0 and player.latest.is_empty() and now >= player.ready_deadline and not (Protocol.playtest_enabled() and player.activity==Protocol.Activity.SCRIPT and player.revision>0):
 			_reject(peer, Protocol.Rejection.LOAD_TIMEOUT)
 		elif now >= next_heartbeat:
 			Protocol.send(peer, PackedInt32Array([Message.PING]))
@@ -150,13 +174,14 @@ func _receive(peer: ENetPacketPeer, packet: PackedInt32Array, now: int) -> void:
 				player.latest = packet
 				_relay(peer, packet)
 		Message.ACTIVITY:
-			if not player.latest.is_empty() and packet[1] == player.visit and packet[2] in Protocol.Activity.values():
+			if player.slot>=0 and packet[1] == player.visit and packet[2] in Protocol.Activity.values() and (not player.latest.is_empty() or (Protocol.playtest_enabled() and packet[2]==Protocol.Activity.SCRIPT and player.revision>0)):
 				player.activity = packet[2]
 				_relay(peer, PackedInt32Array([Message.ACTIVITY, player.id, player.activity]))
 		Message.TRAVEL:
-			if (Protocol.playtest_enabled() and not player.latest.is_empty() and not player.fight
-					and not player.save_fight and player.activity in [Protocol.Activity.FREE, Protocol.Activity.DEBUG]
-					and (Protocol.AREAS.has(packet[1]) or (private_mount_preview and packet[1]==23))):
+			if (Protocol.playtest_enabled() and player.slot>=0 and not player.fight and not player.save_fight
+					and ((not player.latest.is_empty() and player.activity in [Protocol.Activity.FREE,Protocol.Activity.DEBUG]
+					and _debug_destination(packet[1],false))
+					or (player.revision>0 and player.activity==Protocol.Activity.SCRIPT and _debug_destination(packet[1],true)))):
 				_warp(peer, packet[1], now)
 			elif (player.latest.is_empty() and player.area != Protocol.AREA
 					and packet[1] == Protocol.AREA):
@@ -164,7 +189,7 @@ func _receive(peer: ENetPacketPeer, packet: PackedInt32Array, now: int) -> void:
 			else:
 				Protocol.send(peer, PackedInt32Array([Message.TRAVEL_DENIED]))
 		Message.AREA_VISIT:
-			if (player.slot >= 0 and packet[1] == player.visit and packet[2] in range(Protocol.AREA_COUNT)
+			if (player.slot >= 0 and packet[1] == player.visit and _valid_area(packet[2])
 					and packet[2] != player.area):
 				if player.fight:
 					if fights[player.fight].owner == peer:
@@ -253,6 +278,12 @@ func _admit(peer: ENetPacketPeer, hello: PackedInt32Array, now: int) -> void:
 	_reject(peer, Protocol.Rejection.FULL)
 
 
+func _valid_area(id:int)->bool:
+	return Protocol.IDs.valid_world_area(id,installed_maps)
+
+func _debug_destination(id:int,scripted:bool)->bool:
+	return (Protocol.AREAS.has(id) and _valid_area(id)) or (not scripted and private_mount_preview and id==23)
+
 func _same_area(a: Player, b: Player) -> bool:
 	return not a.latest.is_empty() and not b.latest.is_empty() and a.area == b.area
 
@@ -302,6 +333,7 @@ func _change_visit(peer: ENetPacketPeer, area: int, now: int) -> void:
 	var player := players[peer]
 	_relay(peer, PackedInt32Array([Message.LEFT, player.id]))
 	player.latest.clear()
+	player.activity=Protocol.Activity.BUSY
 	player.area = area
 	player.visit += 1
 	player.ready_deadline = now + Protocol.LOAD_MS
@@ -491,13 +523,16 @@ func _auth(peer: ENetPacketPeer, player: Player, packet: PackedInt32Array, now: 
 			if other.account==result.id:
 				result={"error":"Account already signed in."};break
 	if not result.has("error"):
-		var saved:=accounts.load_card(result.id,world_digest)
+		var saved:=accounts.load_card(result.id,world_digest,compatible_previous,legacy_starter_previous)
 		if saved.has("error"): result=saved
 		else:
 			player.account=result.id
 			player.revision=saved.revision
 			var image: PackedByteArray=saved.image
-			player.area=image.decode_u16(0x200+0x24) if not image.is_empty() else Protocol.AREA
+			player.area=image.decode_u16(0x200+0x24) if not image.is_empty() else start_area
+			if not _valid_area(player.area):
+				player.account="";player.revision=0
+				Protocol.send(peer,Protocol.auth_reply(0,0,0,"",PackedByteArray(),"Saved map is not active in this world.",PackedByteArray()));return
 			player.save_id=Crypto.new().generate_random_bytes(16).hex_encode()
 			var token:=accounts.issue_token(result.id)
 			Protocol.send(peer,Protocol.auth_reply(1,player.revision,player.area,result.username,token,"",image))

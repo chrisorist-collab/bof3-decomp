@@ -1,0 +1,389 @@
+{
+  "areas": [
+    {
+      "area": 0,
+      "pairs": [
+        {
+          "families": [
+            1,
+            0
+          ]
+        }
+      ],
+      "source_sha256": "b6f710875a6da38f66f2aba0d57bc3de6e1abcd51a7a5410264da008d82fd333"
+    },
+    {
+      "area": 7,
+      "pairs": [
+        {
+          "families": [
+            2,
+            4
+          ]
+        }
+      ],
+      "source_sha256": "19a3db832673c3a622a38734a109de8698cb55b11af38ad4683eead10591b25b"
+    },
+    {
+      "area": 13,
+      "pairs": [
+        {
+          "families": [
+            1,
+            9
+          ]
+        }
+      ],
+      "source_sha256": "b61b4218eaa4fb07e38487f8e3143b527edb134c7ad14a1b2c7b63f6e768d4ac"
+    },
+    {
+      "area": 15,
+      "pairs": [
+        {
+          "families": [
+            0,
+            4
+          ]
+        }
+      ],
+      "source_sha256": "d2be096e7352df46791f8d58cd031452dde445092a9a1a60a98e4d9493bcce13"
+    },
+    {
+      "area": 17,
+      "pairs": [
+        {
+          "families": [
+            0,
+            4
+          ]
+        }
+      ],
+      "source_sha256": "37ad8c96fc5d06d8164c50badbf669dff783aa932052fa59d0f18a5a20c613a7"
+    },
+    {
+      "area": 24,
+      "pairs": [
+        {
+          "families": [
+            1,
+            0
+          ]
+        }
+      ],
+      "source_sha256": "9949f83cc9dc7d091ba98a2921ee62478f5352837d067a50cac12f75fb94b10d"
+    },
+    {
+      "area": 37,
+      "pairs": [
+        {
+          "families": [
+            1,
+            0
+          ]
+        },
+        {
+          "families": [
+            0,
+            1
+          ]
+        }
+      ],
+      "source_sha256": "a0e48daaa179b243449e668213a1eccfe08ec2dc2e945934017a4f628d13ab0f"
+    },
+    {
+      "area": 42,
+      "source_sha256": "4ca03be12ddc2f38be1ae225ee61c952b38722295cad09e0c2cc4e3074ebd8d0",
+      "pairs": [
+        {
+          "families": [
+            0,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "area": 46,
+      "pairs": [
+        {
+          "families": [
+            0,
+            2
+          ]
+        }
+      ],
+      "source_sha256": "639ac5746632c1af2f3516ab82c0079e3dbb27034e2e85e3422ef685803bf6f2"
+    },
+    {
+      "area": 49,
+      "pairs": [
+        {
+          "families": [
+            2,
+            3
+          ]
+        }
+      ],
+      "source_sha256": "72c9c7e7bb5f8b1589b37ddff619b659fdf6a2d9c7548616445fa5fcb4d5565a"
+    },
+    {
+      "area": 54,
+      "pairs": [
+        {
+          "families": [
+            2,
+            0
+          ]
+        },
+        {
+          "families": [
+            0,
+            2
+          ]
+        }
+      ],
+      "source_sha256": "ed45c2781bfcc7f65e239f9b4cd22cb695ac08dd42124b2aca0cb871ff679ab1"
+    },
+    {
+      "area": 65,
+      "pairs": [
+        {
+          "families": [
+            2,
+            10
+          ]
+        },
+        {
+          "families": [
+            10,
+            2
+          ]
+        }
+      ],
+      "source_sha256": "603c6078001bc83808f1bff3e699040f9e1c1643a2917f8d72146ac337fb85f6"
+    },
+    {
+      "area": 67,
+      "pairs": [
+        {
+          "families": [
+            0,
+            4
+          ]
+        },
+        {
+          "families": [
+            4,
+            0
+          ]
+        }
+      ],
+      "source_sha256": "082b1c5c651d9383036b10d1a966558c921b2e4ed1825f3b2b84d82429ecc3f1"
+    },
+    {
+      "area": 100,
+      "pairs": [
+        {
+          "families": [
+            1,
+            9
+          ]
+        },
+        {
+          "families": [
+            9,
+            1
+          ]
+        }
+      ],
+      "source_sha256": "0e92e9edd8c2458b8fba73458b545b4f82460d138456b27960dc58093506b8d6"
+    },
+    {
+      "area": 101,
+      "pairs": [
+        {
+          "families": [
+            1,
+            5
+          ]
+        },
+        {
+          "families": [
+            5,
+            1
+          ]
+        }
+      ],
+      "source_sha256": "d61239f248974e78cd664e2cc0a4599b9a12deff294ed3406529b22b78654012"
+    },
+    {
+      "area": 114,
+      "pairs": [
+        {
+          "families": [
+            1,
+            5
+          ]
+        },
+        {
+          "families": [
+            5,
+            1
+          ]
+        }
+      ],
+      "source_sha256": "83e376bbc6084a1b4a484578d3b914aa72e96e9b976bf4c8a52a4f73a23047ba"
+    },
+    {
+      "area": 120,
+      "pairs": [
+        {
+          "families": [
+            3,
+            4
+          ]
+        },
+        {
+          "families": [
+            4,
+            3
+          ]
+        }
+      ],
+      "source_sha256": "a2a87a89cbd8edf5f34dec1fc46a41c5fd10a6941df4af44e1b41350cc58c831"
+    },
+    {
+      "area": 121,
+      "pairs": [
+        {
+          "families": [
+            0,
+            5
+          ]
+        }
+      ],
+      "source_sha256": "52fda262fb426418b8621d3cbedcbdbaa53ed1c5b92306beedad5a0ebde4ebe0"
+    },
+    {
+      "area": 130,
+      "pairs": [
+        {
+          "families": [
+            9,
+            2
+          ]
+        }
+      ],
+      "source_sha256": "caa6477b0de26fd6d695677b5c00d2e8488366a4888399c2c1f68497c055984c"
+    },
+    {
+      "area": 145,
+      "pairs": [
+        {
+          "families": [
+            0,
+            2
+          ]
+        }
+      ],
+      "source_sha256": "59abe442d46527ad8ff8629e6894e008d42fea0acb171889a170b09f71e62b5a"
+    },
+    {
+      "area": 150,
+      "pairs": [
+        {
+          "families": [
+            1,
+            10
+          ]
+        },
+        {
+          "families": [
+            3,
+            5
+          ]
+        }
+      ],
+      "source_sha256": "613fe071b2ac28e0b19edd37521c1a0db34ec1df5cd25bbae84fa87d262b6cd9"
+    },
+    {
+      "area": 176,
+      "pairs": [
+        {
+          "families": [
+            9,
+            6
+          ]
+        }
+      ],
+      "source_sha256": "63ab55c2e28f75e582ab534da76e5f5426390da0219c924787edb335b94627eb"
+    },
+    {
+      "area": 177,
+      "pairs": [
+        {
+          "families": [
+            17,
+            12
+          ]
+        }
+      ],
+      "source_sha256": "cf076d1a0cf67ef5e8d8beefc1d0d8887731a77c528b3c375356a060df94b7a5"
+    },
+    {
+      "area": 178,
+      "pairs": [
+        {
+          "families": [
+            10,
+            5
+          ]
+        }
+      ],
+      "source_sha256": "053edb62eaaea14d5d3e3c1af1a0b4aeec3f446d2480a31d79928a99471f45a3"
+    },
+    {
+      "area": 179,
+      "pairs": [
+        {
+          "families": [
+            13,
+            6
+          ]
+        },
+        {
+          "families": [
+            4,
+            6
+          ]
+        }
+      ],
+      "source_sha256": "e2358bd1516cfb9e7a58d821416b11e362fe536e67ef444edf63851235c57060"
+    },
+    {
+      "area": 180,
+      "pairs": [
+        {
+          "families": [
+            4,
+            8
+          ]
+        }
+      ],
+      "source_sha256": "becd5defd0125ee5ba92594e262c2eeb70f6affd773f95ad1f081dc42573e7ac"
+    },
+    {
+      "area": 181,
+      "pairs": [
+        {
+          "families": [
+            4,
+            8
+          ]
+        }
+      ],
+      "source_sha256": "7632b427adf1b9f7d554d1495e7e068a65cea996c1666b16706f31d82df9f822"
+    }
+  ],
+  "format": "BOF3-NATIVE-CORNER-RECIPE-PAIRS-1"
+}

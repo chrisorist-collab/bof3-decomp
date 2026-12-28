@@ -1,0 +1,26 @@
+{
+  "format": "BOF3-NATIVE-FIELD-VARIATION-1",
+  "areas": [
+    {
+      "area": 67,
+      "sha": "082b1c5c651d9383036b10d1a966558c921b2e4ed1825f3b2b84d82429ecc3f1",
+      "family": 0,
+      "evidence_area": 67,
+      "evidence_sha": "082b1c5c651d9383036b10d1a966558c921b2e4ed1825f3b2b84d82429ecc3f1"
+    },
+    {
+      "area": 96,
+      "sha": "2adaf556a9756a83b7df49a488a96d88d6ca68207c0d1ab0ad139c7959282a9d",
+      "family": 0,
+      "evidence_area": 96,
+      "evidence_sha": "2adaf556a9756a83b7df49a488a96d88d6ca68207c0d1ab0ad139c7959282a9d"
+    },
+    {
+      "area": 9,
+      "sha": "30577b37a11d3286b087b6567a13114ac7a2916834b39b3a0e510b8dfad8f1c0",
+      "family": 0,
+      "evidence_area": 96,
+      "evidence_sha": "2adaf556a9756a83b7df49a488a96d88d6ca68207c0d1ab0ad139c7959282a9d"
+    }
+  ]
+}

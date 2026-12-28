@@ -1,5 +1,6 @@
 extends RefCounted
 # PSX one-block MCR layout; SaveData offsets asserted in include/menu/save_data.h.
+const IDs:=preload("res://area_identity.gd")
 const SIZE := 0x20000
 const BLOCK := 0x2000
 const HEADER := 0x200
@@ -42,7 +43,7 @@ static func valid_payload(data: PackedByteArray) -> bool:
 	if leader < 0 or data[LEADER+1] != 255 or data[LEADER+2] != 255 or data[LEADER+3] != data[LEADER] or data[LEADER+4] != 255 or data[LEADER+5] != 255:
 		return false
 	if data[0]>=20 or (data[0x74c]&127)>=20: return false
-	if data.decode_u16(0x24) >= 200 or data.decode_u32(0x28) >= 256*65536 or data.decode_u32(0x2c) >= 256*65536 or data[0x27] > 7:
+	if not IDs.valid(data.decode_u16(0x24)) or data.decode_u32(0x28) >= 256*65536 or data.decode_u32(0x2c) >= 256*65536 or data[0x27] > 7:
 		return false
 	if not data[leader+6] in range(1, 100) or data[SUMMARY+8] != data[leader+6] or data.decode_u32(SUMMARY+16) != data.decode_u32(leader+8):
 		return false
@@ -134,3 +135,15 @@ static func guest_no_loot(previous: PackedByteArray, next: PackedByteArray) -> b
 	for key in current:
 		if int(current[key])>int(old.get(key,0)): return false
 	return true
+
+## Server-only logical area migration; all other card bytes are preserved,
+## including character progress, inventory, runtime state, and saved coordinates.
+static func remap_starter_card(card:PackedByteArray)->PackedByteArray:
+	if not valid(card):return PackedByteArray()
+	var out:=card.duplicate()
+	var data_offset:=BLOCK+HEADER
+	if out.decode_u16(data_offset+0x24)!=IDs.STARTER_CARRIER:return out
+	out.encode_u16(data_offset+0x24,IDs.CUSTOM_STARTER)
+	out.encode_u16(data_offset+0x70,0)
+	out.encode_u16(data_offset+0x70,checksum(out,data_offset,DATA))
+	return out if valid(out) else PackedByteArray()

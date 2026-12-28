@@ -4,3 +4,12 @@
 /project/bin/
 /project/override.cfg
 /area-editor/.godot/
+
+# Local development-only work and media hints; never publish generated output.
+/examples/
+/worlds/examples/
+/starter-media.txt
+/project/test_*
+/area-editor/test_*
+/area-editor/audit_*
+/area-editor/catalog_*

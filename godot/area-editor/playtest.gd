@@ -12,8 +12,10 @@ static func snapshot(root:String,media:String,doc:Dictionary,source:Dictionary)-
 	var package:=root.path_join("mods/working")
 	if DirAccess.make_dir_recursive_absolute(package)!=OK:
 		return Codec.fail("Cannot create private playtest workspace.")
-	var saved:=Codec.save_document(package.path_join("AREA%03d.EMI"%source.area),media,doc,source)
+	var saved:=Codec.save_document(package.path_join("AREA%03d.EMI"%int(doc.target_area)),media,doc,source)
 	if not saved.ok: return saved
+	var checked:=preload("res://area_manifest.gd").resolve(root.path_join("mods"),["working"],media)
+	if not checked.ok:return checked
 	return {"ok":true,"root":root,"package":package}
 
 func active()->bool:
@@ -38,18 +40,33 @@ func launch(tree:SceneTree,game:String,root:String,media:String,doc:Dictionary,s
 	if not FileAccess.file_exists(game): return Codec.fail("The matching native ONLINE playtest build is missing.")
 	var result:=snapshot(root,media,doc,source)
 	if not result.ok: return result
+	return await _launch_snapshot(tree,game,root,media,"working","",int(doc.target_area),int(doc.target_area) if int(doc.target_area)==Codec.Blank.CUSTOM_SLOT else 0,headless_clients)
+
+func launch_stack(tree:SceneTree,game:String,root:String,media:String,mods_root:String,order:Array,preview_area:int,start_blank:bool,headless_clients:bool=false)->Dictionary:
+	if active():return Codec.fail("Close or stop the existing private playtest first.")
+	if not FileAccess.file_exists(game):return Codec.fail("Matching native ONLINE playtest build is missing.")
+	var result:=preload("res://world_order.gd").export_stack(mods_root,order,media,root.path_join("mods"))
+	if not result.ok:return result
+	var blank_id:=Codec.Blank.CUSTOM_SLOT if result.maps.get(Codec.Blank.CUSTOM_SLOT,{}).has("blank_spawn") else 9
+	if start_blank and not result.maps.get(blank_id,{}).has("blank_spawn"):return Codec.fail("No validated authored blank map is active.")
+	return await _launch_snapshot(tree,game,root,media,"",str(result.path),preview_area,blank_id if start_blank else 0,headless_clients)
+
+func _launch_snapshot(tree:SceneTree,game:String,root:String,media:String,package_order:String,order_file:String,preview_area:int,start_area:int,headless_clients:bool)->Dictionary:
 	location=root
 	var port:=randi_range(30000,49000)
 	var env:Dictionary={
 		"BOF3_ONLINE_MODS_ROOT":root.path_join("mods"),
-		"BOF3_ONLINE_MODS":"working",
+		"BOF3_ONLINE_MODS":package_order,
+		"BOF3_ONLINE_ORDER_FILE":order_file,
+		"BOF3_ONLINE_START_AREA":str(start_area) if start_area in [9,Codec.Blank.CUSTOM_SLOT] else "",
+		"BOF3_ONLINE_STARTER_PREVIOUS_ROOT":"",
 		"BOF3_ONLINE_MEDIA":media,
 		"BOF3_ONLINE_ACCOUNT_DIR":root.path_join("accounts"),
 		"BOF3_ONLINE_CERT":root.path_join("accounts/server.crt"),
 		"BOF3_ONLINE_DISABLE_RECALL":"1",
 		"BOF3_ONLINE_RECENT_FILE":root.path_join("recent.json"),
 		"BOF3_ONLINE_PLAYTEST":"1",
-		"BOF3_ONLINE_PLAYTEST_AREA":str(source.area),
+		"BOF3_ONLINE_PLAYTEST_AREA":str(preview_area),
 		"BOF3_ONLINE_PORT":str(port),
 	}
 	server_pid=_spawn(game,PackedStringArray(["--headless","--","--online-server"]),env)

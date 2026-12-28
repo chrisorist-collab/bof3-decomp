@@ -2,6 +2,13 @@
 
 #include <stdint.h>
 
+/* Corpus maximum playable grid dimensions and cell budget. */
+#define BOF3_CUSTOM_MAX_AXIS 250u
+/* Internal installation flag, never accepted directly from world wire. */
+#define BOF3_WALL_SUPPRESS_FLAG 0x20000000u
+#define BOF3_CUSTOM_MAX_CELLS 9600u
+#define BOF3_ONLINE_WORLD_MAX_BYTES (8u*0x28000u+32768u+(3u*4096u+3u*BOF3_CUSTOM_MAX_CELLS)*12u+BOF3_CUSTOM_MAX_CELLS*16u)
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -27,7 +34,8 @@ enum Bof3OnlineCommand {
   BOF3_ONLINE_JOIN_OFFER,
   BOF3_ONLINE_JOIN_COMMIT,
   BOF3_ONLINE_REPLAY_START,
-  BOF3_ONLINE_BATTLE_OUTCOME
+  BOF3_ONLINE_BATTLE_OUTCOME,
+  BOF3_ONLINE_SCRIPT_TRAVEL
 };
 
 enum Bof3OnlineActivity {
@@ -36,7 +44,8 @@ enum Bof3OnlineActivity {
   BOF3_ONLINE_BATTLE,
   BOF3_ONLINE_JOIN_PENDING,
   BOF3_ONLINE_GUEST,
-  BOF3_ONLINE_DEBUG
+  BOF3_ONLINE_DEBUG,
+  BOF3_ONLINE_SCRIPT
 };
 
 #define BOF3_ONLINE_BATTLE_WORDS 53

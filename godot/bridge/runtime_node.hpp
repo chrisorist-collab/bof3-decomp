@@ -64,6 +64,7 @@ public:
   void set_pad_buttons(int64_t buttons);
   PackedInt32Array online_snapshot();
   void online_command(int64_t command, int64_t slot);
+  void online_script_travel(int64_t slot, const PackedByteArray &payload);
   void online_debug(bool open);
   void online_round_resolve(int64_t round, const godot::PackedInt32Array &choices);
   godot::PackedInt32Array online_profile();

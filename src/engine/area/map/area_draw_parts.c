@@ -1,6 +1,7 @@
 /* The area part draw, scene sprite, cell sides and bundle opcodes. */
 #include "engine/slus/slus.h"
 #include "hooks/viewport.h"
+#include "hooks/online.h"
 
 #define PALETTE_TINT_DELTA_COUNT   4
 #define CELL_WRITE_PAD_WORDS       2
@@ -295,6 +296,9 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
     prim->y0 = prim->y1 = y;
     y += frame->box.parts.height * 1125 / z;
     prim->y2 = prim->y3 = y;
+#ifdef BOF3_GODOT_ONLINE
+    if (!Online_BorrowedQuad(&frame->tile, prim))
+#endif
     Area_ApplyTileToQuad(frame->tile, prim, 1);
     GFX_AddPrim((frame->tile & 0x40000000) ? GFX_LAYER_FIELD_SCENE : g_AreaDrawMode, sizeof(POLY_FT4));
 }
@@ -361,7 +365,10 @@ MATCH void Area_CellDrawSides(u8* record, s32 cell_x, s32 cell_y) {
         RotTransPers4(&v[0], &v[1], &v[2], &v[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &p, &flag);
         count--;
-        Area_ApplyTileToQuad(g_AreaCellSideParts[side], prim, 1);
+#ifdef BOF3_GODOT_ONLINE
+        if (record[2] <= 1 || !Online_BorrowedQuad((const u32*)(record + 4 + 4 * (record[2] - 2 - count)), prim))
+#endif
+            Area_ApplyTileToQuad(g_AreaCellSideParts[side], prim, 1);
         side++;
         GFX_AddPrim(g_AreaDrawMode, sizeof(POLY_FT4));
     }

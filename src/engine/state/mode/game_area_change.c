@@ -42,7 +42,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     else
         g_SaveData.snd_bgm_id = BGM_NONE;
 
-    if (g_GameAreaId != area_id && g_GameRequest == GAME_REQUEST_AREA_CHANGE) {
+    if ((g_GameAreaId != area_id || HOOK_ONLINE_FORCE_CARRIER_RELOAD(area_id)) && g_GameRequest == GAME_REQUEST_AREA_CHANGE) {
         g_GameAreaId = area_id;
         EMI_ArchiveLoad((u32)(area_id + EMI_SLOT_AREA));
         while (EMI_IsReady() == 0)
@@ -53,7 +53,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
         g_GfxPalettePending = 1u;
     }
 
-    PORT(if (!HOOK_ONLINE_SELECT_SPAWN(&entry_x, &entry_y)) return;)
+    PORT(if (!HOOK_ONLINE_SELECT_SPAWN(&entry_x, &entry_y, &entry_facing)) return;)
     Game_SpawnParty(entry_x, entry_y, (u32)entry_facing);
     g_GameCellType = Area_GetZoneType(COORD_INT(g_AreaScrollTargetCoordX), COORD_INT(g_AreaScrollTargetCoordY));
     Area_InitMapRenderer();
@@ -68,7 +68,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
         g_AreaCameraBias = g_AreaDefaultCameraBias;
     }
 
-    if (((s8)g_ScenarioState.flags_01 & SCENARIO_STATE_CHAPTER_ADVANCE) != 0) {
+    if (!HOOK_ONLINE_BLANK_ACTIVE() && ((s8)g_ScenarioState.flags_01 & SCENARIO_STATE_CHAPTER_ADVANCE) != 0) {
         counter                     = g_ScenarioState.scenario_id;
         g_ScenarioState.scenario_id = (u8)(counter + 1);
         if ((s8)(counter + 1) == 16)
@@ -77,15 +77,15 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     }
 
     entry = (AreaLoad*)g_AreaLoads[g_GameAreaId];
-    Area_RunSetupStream(entry->setup_stream);
+    Area_RunSetupStream(HOOK_ONLINE_BLANK_ACTIVE()?NULL:entry->setup_stream);
     entry = (AreaLoad*)g_AreaLoads[g_GameAreaId];
-    if (entry->callback != 0)
+    if (!HOOK_ONLINE_BLANK_ACTIVE() && entry->callback != 0)
         entry->callback();
 
     PORT(if (!HOOK_ONLINE_CHECK_SPAWN(&entry_x, &entry_y, entry_facing)) return;)
     SYS_ClearFlag(g_SaveData.scene_event_flags, 0x1Cu);
     g_ScenarioState.mode = 1u;
-    Game_ScenarioUpdate();
+    PORT(if (!HOOK_ONLINE_DEBUG_SCENARIO_ENTRY())) Game_ScenarioUpdate();
     Game_UpdatePartyMembers();
 
     world_flags = g_AreaWalkFlags;

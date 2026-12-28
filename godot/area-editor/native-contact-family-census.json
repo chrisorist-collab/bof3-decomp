@@ -1,0 +1,1142 @@
+{"format":"BOF3-NATIVE-CONTACT-FAMILY-CENSUS-1","areas":[
+  {
+    "area": 3,
+    "roles": [
+      {
+        "family": 6,
+        "flat": 9,
+        "mixed_source": 26,
+        "observed": 9,
+        "ordinary": 0,
+        "pure_nonflat": 279,
+        "structural": 9,
+        "witnesses": [
+          {
+            "code": 0,
+            "offset": 42504,
+            "sides": 1,
+            "strong": true,
+            "x": 39,
+            "y": 5
+          },
+          {
+            "code": 0,
+            "offset": 42504,
+            "sides": 1,
+            "strong": true,
+            "x": 32,
+            "y": 23
+          },
+          {
+            "code": 0,
+            "offset": 43312,
+            "sides": 8,
+            "strong": true,
+            "x": 9,
+            "y": 28
+          },
+          {
+            "code": 0,
+            "offset": 42504,
+            "sides": 5,
+            "strong": true,
+            "x": 30,
+            "y": 32
+          },
+          {
+            "code": 0,
+            "offset": 43312,
+            "sides": 14,
+            "strong": true,
+            "x": 53,
+            "y": 44
+          },
+          {
+            "code": 0,
+            "offset": 42504,
+            "sides": 1,
+            "strong": true,
+            "x": 7,
+            "y": 46
+          },
+          {
+            "code": 0,
+            "offset": 43312,
+            "sides": 10,
+            "strong": true,
+            "x": 52,
+            "y": 47
+          },
+          {
+            "code": 0,
+            "offset": 42504,
+            "sides": 5,
+            "strong": true,
+            "x": 15,
+            "y": 53
+          },
+          {
+            "code": 0,
+            "offset": 42504,
+            "sides": 5,
+            "strong": true,
+            "x": 46,
+            "y": 54
+          }
+        ]
+      },
+      {
+        "family": 8,
+        "flat": 1,
+        "mixed_source": 73,
+        "observed": 1,
+        "ordinary": 0,
+        "pure_nonflat": 37,
+        "structural": 1,
+        "witnesses": [
+          {
+            "code": 0,
+            "offset": 42756,
+            "sides": 4,
+            "strong": true,
+            "x": 45,
+            "y": 10
+          }
+        ]
+      }
+    ],
+    "source_sha256": "49a7f77eb3e11fa787c198377288ddf4ba6c1bfae6eaae28e49095059eab8edb"
+  },
+  {
+    "area": 6,
+    "roles": [
+      {
+        "family": 5,
+        "flat": 9,
+        "mixed_source": 39,
+        "observed": 9,
+        "ordinary": 0,
+        "pure_nonflat": 238,
+        "structural": 9,
+        "witnesses": [
+          {
+            "code": 0,
+            "offset": 31876,
+            "sides": 5,
+            "strong": true,
+            "x": 26,
+            "y": 9
+          },
+          {
+            "code": 0,
+            "offset": 31872,
+            "sides": 9,
+            "strong": true,
+            "x": 60,
+            "y": 23
+          },
+          {
+            "code": 0,
+            "offset": 31908,
+            "sides": 10,
+            "strong": true,
+            "x": 60,
+            "y": 24
+          },
+          {
+            "code": 0,
+            "offset": 31872,
+            "sides": 9,
+            "strong": true,
+            "x": 51,
+            "y": 28
+          },
+          {
+            "code": 0,
+            "offset": 31876,
+            "sides": 5,
+            "strong": true,
+            "x": 52,
+            "y": 28
+          },
+          {
+            "code": 0,
+            "offset": 31876,
+            "sides": 5,
+            "strong": true,
+            "x": 26,
+            "y": 29
+          },
+          {
+            "code": 0,
+            "offset": 31908,
+            "sides": 10,
+            "strong": true,
+            "x": 51,
+            "y": 29
+          },
+          {
+            "code": 0,
+            "offset": 31876,
+            "sides": 5,
+            "strong": true,
+            "x": 49,
+            "y": 32
+          },
+          {
+            "code": 0,
+            "offset": 31936,
+            "sides": 12,
+            "strong": true,
+            "x": 28,
+            "y": 38
+          }
+        ]
+      }
+    ],
+    "source_sha256": "11d7b1986f256139c1ac56f541fa4519f4b37817a9f78cc71fd831b995ad9ef8"
+  },
+  {
+    "area": 9,
+    "roles": [
+      {
+        "family": 2,
+        "flat": 14,
+        "mixed_source": 51,
+        "observed": 14,
+        "ordinary": 0,
+        "pure_nonflat": 19,
+        "structural": 14,
+        "witnesses": [
+          {
+            "code": 0,
+            "offset": 31868,
+            "sides": 5,
+            "strong": true,
+            "x": 26,
+            "y": 9
+          },
+          {
+            "code": 0,
+            "offset": 31644,
+            "sides": 1,
+            "strong": true,
+            "x": 26,
+            "y": 11
+          },
+          {
+            "code": 0,
+            "offset": 31740,
+            "sides": 4,
+            "strong": true,
+            "x": 12,
+            "y": 16
+          },
+          {
+            "code": 0,
+            "offset": 31644,
+            "sides": 1,
+            "strong": true,
+            "x": 12,
+            "y": 18
+          },
+          {
+            "code": 0,
+            "offset": 31644,
+            "sides": 1,
+            "strong": true,
+            "x": 39,
+            "y": 20
+          },
+          {
+            "code": 0,
+            "offset": 31740,
+            "sides": 6,
+            "strong": true,
+            "x": 11,
+            "y": 22
+          },
+          {
+            "code": 0,
+            "offset": 31644,
+            "sides": 1,
+            "strong": true,
+            "x": 11,
+            "y": 24
+          },
+          {
+            "code": 0,
+            "offset": 31900,
+            "sides": 10,
+            "strong": true,
+            "x": 60,
+            "y": 24
+          },
+          {
+            "code": 0,
+            "offset": 31868,
+            "sides": 5,
+            "strong": true,
+            "x": 52,
+            "y": 28
+          },
+          {
+            "code": 0,
+            "offset": 31868,
+            "sides": 5,
+            "strong": true,
+            "x": 26,
+            "y": 29
+          },
+          {
+            "code": 0,
+            "offset": 31900,
+            "sides": 10,
+            "strong": true,
+            "x": 51,
+            "y": 29
+          },
+          {
+            "code": 0,
+            "offset": 31868,
+            "sides": 5,
+            "strong": true,
+            "x": 49,
+            "y": 32
+          },
+          {
+            "code": 0,
+            "offset": 31644,
+            "sides": 1,
+            "strong": true,
+            "x": 49,
+            "y": 34
+          },
+          {
+            "code": 0,
+            "offset": 31740,
+            "sides": 4,
+            "strong": true,
+            "x": 29,
+            "y": 36
+          }
+        ]
+      }
+    ],
+    "source_sha256": "30577b37a11d3286b087b6567a13114ac7a2916834b39b3a0e510b8dfad8f1c0"
+  },
+  {
+    "area": 10,
+    "roles": [
+      {
+        "family": 4,
+        "flat": 34,
+        "mixed_source": 73,
+        "observed": 34,
+        "ordinary": 0,
+        "pure_nonflat": 5,
+        "structural": 34,
+        "witnesses": [
+          {
+            "code": 0,
+            "offset": 43100,
+            "sides": 1,
+            "strong": true,
+            "x": 41,
+            "y": 3
+          },
+          {
+            "code": 0,
+            "offset": 43100,
+            "sides": 1,
+            "strong": true,
+            "x": 44,
+            "y": 3
+          },
+          {
+            "code": 0,
+            "offset": 43100,
+            "sides": 1,
+            "strong": true,
+            "x": 47,
+            "y": 3
+          },
+          {
+            "code": 0,
+            "offset": 43100,
+            "sides": 1,
+            "strong": true,
+            "x": 50,
+            "y": 3
+          },
+          {
+            "code": 0,
+            "offset": 43100,
+            "sides": 1,
+            "strong": true,
+            "x": 53,
+            "y": 3
+          },
+          {
+            "code": 0,
+            "offset": 43100,
+            "sides": 1,
+            "strong": true,
+            "x": 56,
+            "y": 3
+          },
+          {
+            "code": 0,
+            "offset": 43728,
+            "sides": 4,
+            "strong": true,
+            "x": 45,
+            "y": 4
+          },
+          {
+            "code": 0,
+            "offset": 43100,
+            "sides": 1,
+            "strong": true,
+            "x": 42,
+            "y": 6
+          },
+          {
+            "code": 0,
+            "offset": 43100,
+            "sides": 1,
+            "strong": true,
+            "x": 45,
+            "y": 6
+          },
+          {
+            "code": 0,
+            "offset": 43100,
+            "sides": 1,
+            "strong": true,
+            "x": 44,
+            "y": 9
+          },
+          {
+            "code": 0,
+            "offset": 43100,
+            "sides": 1,
+            "strong": true,
+            "x": 41,
+            "y": 10
+          },
+          {
+            "code": 0,
+            "offset": 43728,
+            "sides": 4,
+            "strong": true,
+            "x": 45,
+            "y": 10
+          },
+          {
+            "code": 0,
+            "offset": 43728,
+            "sides": 4,
+            "strong": true,
+            "x": 41,
+            "y": 12
+          },
+          {
+            "code": 0,
+            "offset": 43100,
+            "sides": 1,
+            "strong": true,
+            "x": 45,
+            "y": 12
+          },
+          {
+            "code": 0,
+            "offset": 43100,
+            "sides": 1,
+            "strong": true,
+            "x": 41,
+            "y": 14
+          },
+          {
+            "code": 0,
+            "offset": 43100,
+            "sides": 1,
+            "strong": true,
+            "x": 47,
+            "y": 15
+          }
+        ]
+      }
+    ],
+    "source_sha256": "ab58592ff24aa548d3b8a527bbf470d93284d2ca863f49c19cfd9099b34055d0"
+  },
+  {
+    "area": 13,
+    "roles": [
+      {
+        "family": 7,
+        "flat": 17,
+        "mixed_source": 53,
+        "observed": 17,
+        "ordinary": 0,
+        "pure_nonflat": 2,
+        "structural": 17,
+        "witnesses": [
+          {
+            "code": 0,
+            "offset": 51388,
+            "sides": 2,
+            "strong": true,
+            "x": 50,
+            "y": 7
+          },
+          {
+            "code": 0,
+            "offset": 51672,
+            "sides": 4,
+            "strong": true,
+            "x": 26,
+            "y": 23
+          },
+          {
+            "code": 0,
+            "offset": 51672,
+            "sides": 4,
+            "strong": true,
+            "x": 16,
+            "y": 25
+          },
+          {
+            "code": 0,
+            "offset": 50896,
+            "sides": 4,
+            "strong": true,
+            "x": 63,
+            "y": 37
+          },
+          {
+            "code": 0,
+            "offset": 50896,
+            "sides": 4,
+            "strong": true,
+            "x": 64,
+            "y": 37
+          },
+          {
+            "code": 0,
+            "offset": 50896,
+            "sides": 4,
+            "strong": true,
+            "x": 65,
+            "y": 37
+          },
+          {
+            "code": 0,
+            "offset": 50896,
+            "sides": 4,
+            "strong": true,
+            "x": 66,
+            "y": 37
+          },
+          {
+            "code": 0,
+            "offset": 50896,
+            "sides": 4,
+            "strong": true,
+            "x": 67,
+            "y": 37
+          },
+          {
+            "code": 0,
+            "offset": 50896,
+            "sides": 4,
+            "strong": true,
+            "x": 68,
+            "y": 37
+          },
+          {
+            "code": 0,
+            "offset": 50896,
+            "sides": 4,
+            "strong": true,
+            "x": 69,
+            "y": 37
+          },
+          {
+            "code": 0,
+            "offset": 50896,
+            "sides": 4,
+            "strong": true,
+            "x": 70,
+            "y": 37
+          },
+          {
+            "code": 0,
+            "offset": 50896,
+            "sides": 4,
+            "strong": true,
+            "x": 71,
+            "y": 37
+          },
+          {
+            "code": 0,
+            "offset": 50896,
+            "sides": 4,
+            "strong": true,
+            "x": 72,
+            "y": 37
+          },
+          {
+            "code": 0,
+            "offset": 50896,
+            "sides": 4,
+            "strong": true,
+            "x": 73,
+            "y": 37
+          },
+          {
+            "code": 0,
+            "offset": 50896,
+            "sides": 4,
+            "strong": true,
+            "x": 74,
+            "y": 37
+          },
+          {
+            "code": 0,
+            "offset": 50896,
+            "sides": 4,
+            "strong": true,
+            "x": 75,
+            "y": 37
+          }
+        ]
+      }
+    ],
+    "source_sha256": "b61b4218eaa4fb07e38487f8e3143b527edb134c7ad14a1b2c7b63f6e768d4ac"
+  },
+  {
+    "area": 47,
+    "roles": [
+      {
+        "family": 6,
+        "flat": 22,
+        "mixed_source": 16,
+        "observed": 22,
+        "ordinary": 0,
+        "pure_nonflat": 3,
+        "structural": 22,
+        "witnesses": [
+          {
+            "code": 0,
+            "offset": 57368,
+            "sides": 4,
+            "strong": true,
+            "x": 18,
+            "y": 31
+          },
+          {
+            "code": 0,
+            "offset": 56784,
+            "sides": 1,
+            "strong": true,
+            "x": 18,
+            "y": 33
+          },
+          {
+            "code": 0,
+            "offset": 57368,
+            "sides": 4,
+            "strong": true,
+            "x": 2,
+            "y": 39
+          },
+          {
+            "code": 0,
+            "offset": 56784,
+            "sides": 1,
+            "strong": true,
+            "x": 2,
+            "y": 41
+          },
+          {
+            "code": 0,
+            "offset": 57368,
+            "sides": 4,
+            "strong": true,
+            "x": 2,
+            "y": 43
+          },
+          {
+            "code": 0,
+            "offset": 56784,
+            "sides": 1,
+            "strong": true,
+            "x": 2,
+            "y": 45
+          },
+          {
+            "code": 0,
+            "offset": 57368,
+            "sides": 4,
+            "strong": true,
+            "x": 4,
+            "y": 47
+          },
+          {
+            "code": 0,
+            "offset": 56784,
+            "sides": 1,
+            "strong": true,
+            "x": 4,
+            "y": 49
+          },
+          {
+            "code": 0,
+            "offset": 57368,
+            "sides": 4,
+            "strong": true,
+            "x": 33,
+            "y": 51
+          },
+          {
+            "code": 0,
+            "offset": 57368,
+            "sides": 4,
+            "strong": true,
+            "x": 30,
+            "y": 53
+          },
+          {
+            "code": 0,
+            "offset": 56784,
+            "sides": 1,
+            "strong": true,
+            "x": 33,
+            "y": 53
+          },
+          {
+            "code": 0,
+            "offset": 57368,
+            "sides": 4,
+            "strong": true,
+            "x": 10,
+            "y": 55
+          },
+          {
+            "code": 0,
+            "offset": 57368,
+            "sides": 4,
+            "strong": true,
+            "x": 14,
+            "y": 55
+          },
+          {
+            "code": 0,
+            "offset": 56784,
+            "sides": 1,
+            "strong": true,
+            "x": 30,
+            "y": 55
+          },
+          {
+            "code": 0,
+            "offset": 57368,
+            "sides": 4,
+            "strong": true,
+            "x": 19,
+            "y": 56
+          },
+          {
+            "code": 0,
+            "offset": 57368,
+            "sides": 4,
+            "strong": true,
+            "x": 23,
+            "y": 56
+          }
+        ]
+      }
+    ],
+    "source_sha256": "2eefd3b10a3f199f62aa8b6cdfe895341a1c2cd199d1fbe3a20c1c2940cc4c45"
+  },
+  {
+    "area": 150,
+    "roles": [
+      {
+        "family": 0,
+        "flat": 1,
+        "mixed_source": 13,
+        "observed": 1,
+        "ordinary": 0,
+        "pure_nonflat": 733,
+        "structural": 1,
+        "witnesses": [
+          {
+            "code": 0,
+            "offset": 57424,
+            "sides": 6,
+            "strong": true,
+            "x": 30,
+            "y": 9
+          }
+        ]
+      }
+    ],
+    "source_sha256": "613fe071b2ac28e0b19edd37521c1a0db34ec1df5cd25bbae84fa87d262b6cd9"
+  },
+  {
+    "area": 151,
+    "roles": [
+      {
+        "family": 5,
+        "flat": 4,
+        "mixed_source": 28,
+        "observed": 4,
+        "ordinary": 0,
+        "pure_nonflat": 32,
+        "structural": 4,
+        "witnesses": [
+          {
+            "code": 0,
+            "offset": 47536,
+            "sides": 1,
+            "strong": true,
+            "x": 49,
+            "y": 32
+          },
+          {
+            "code": 0,
+            "offset": 48128,
+            "sides": 4,
+            "strong": true,
+            "x": 36,
+            "y": 55
+          },
+          {
+            "code": 0,
+            "offset": 48128,
+            "sides": 4,
+            "strong": true,
+            "x": 48,
+            "y": 57
+          },
+          {
+            "code": 0,
+            "offset": 48128,
+            "sides": 4,
+            "strong": true,
+            "x": 50,
+            "y": 57
+          }
+        ]
+      }
+    ],
+    "source_sha256": "0f0b44bc3f5e6250090f90196bc0e8777053afd6dddd3a7115ec1eed480d88ba"
+  },
+  {
+    "area": 171,
+    "roles": [
+      {
+        "family": 8,
+        "flat": 3,
+        "mixed_source": 3,
+        "observed": 3,
+        "ordinary": 0,
+        "pure_nonflat": 185,
+        "structural": 3,
+        "witnesses": [
+          {
+            "code": 0,
+            "offset": 57276,
+            "sides": 14,
+            "strong": true,
+            "x": 60,
+            "y": 102
+          },
+          {
+            "code": 0,
+            "offset": 57276,
+            "sides": 12,
+            "strong": true,
+            "x": 19,
+            "y": 112
+          },
+          {
+            "code": 0,
+            "offset": 57276,
+            "sides": 12,
+            "strong": true,
+            "x": 20,
+            "y": 115
+          }
+        ]
+      }
+    ],
+    "source_sha256": "28295c8809b589c28ecbb785cec4e5428c9ba2b047e5e3f09d402c41ab07183c"
+  },
+  {
+    "area": 177,
+    "roles": [
+      {
+        "family": 11,
+        "flat": 5,
+        "mixed_source": 17,
+        "observed": 5,
+        "ordinary": 0,
+        "pure_nonflat": 7,
+        "structural": 5,
+        "witnesses": [
+          {
+            "code": 0,
+            "offset": 57384,
+            "sides": 9,
+            "strong": true,
+            "x": 32,
+            "y": 11
+          },
+          {
+            "code": 0,
+            "offset": 57384,
+            "sides": 8,
+            "strong": true,
+            "x": 45,
+            "y": 14
+          },
+          {
+            "code": 0,
+            "offset": 57444,
+            "sides": 10,
+            "strong": true,
+            "x": 45,
+            "y": 15
+          },
+          {
+            "code": 0,
+            "offset": 57444,
+            "sides": 8,
+            "strong": true,
+            "x": 66,
+            "y": 25
+          },
+          {
+            "code": 0,
+            "offset": 57860,
+            "sides": 4,
+            "strong": true,
+            "x": 66,
+            "y": 31
+          }
+        ]
+      }
+    ],
+    "source_sha256": "cf076d1a0cf67ef5e8d8beefc1d0d8887731a77c528b3c375356a060df94b7a5"
+  },
+  {
+    "area": 178,
+    "roles": [
+      {
+        "family": 12,
+        "flat": 3,
+        "mixed_source": 22,
+        "observed": 3,
+        "ordinary": 0,
+        "pure_nonflat": 6,
+        "structural": 3,
+        "witnesses": [
+          {
+            "code": 0,
+            "offset": 57472,
+            "sides": 9,
+            "strong": true,
+            "x": 32,
+            "y": 11
+          },
+          {
+            "code": 0,
+            "offset": 57472,
+            "sides": 8,
+            "strong": true,
+            "x": 45,
+            "y": 14
+          },
+          {
+            "code": 0,
+            "offset": 57956,
+            "sides": 4,
+            "strong": true,
+            "x": 66,
+            "y": 31
+          }
+        ]
+      }
+    ],
+    "source_sha256": "053edb62eaaea14d5d3e3c1af1a0b4aeec3f446d2480a31d79928a99471f45a3"
+  },
+  {
+    "area": 180,
+    "roles": [
+      {
+        "family": 14,
+        "flat": 2,
+        "mixed_source": 25,
+        "observed": 2,
+        "ordinary": 0,
+        "pure_nonflat": 6,
+        "structural": 2,
+        "witnesses": [
+          {
+            "code": 0,
+            "offset": 57836,
+            "sides": 9,
+            "strong": true,
+            "x": 32,
+            "y": 11
+          },
+          {
+            "code": 0,
+            "offset": 58284,
+            "sides": 4,
+            "strong": true,
+            "x": 66,
+            "y": 31
+          }
+        ]
+      }
+    ],
+    "source_sha256": "becd5defd0125ee5ba92594e262c2eeb70f6affd773f95ad1f081dc42573e7ac"
+  },
+  {
+    "area": 181,
+    "roles": [
+      {
+        "family": 13,
+        "flat": 2,
+        "mixed_source": 25,
+        "observed": 2,
+        "ordinary": 0,
+        "pure_nonflat": 6,
+        "structural": 2,
+        "witnesses": [
+          {
+            "code": 0,
+            "offset": 57888,
+            "sides": 9,
+            "strong": true,
+            "x": 32,
+            "y": 11
+          },
+          {
+            "code": 0,
+            "offset": 58328,
+            "sides": 4,
+            "strong": true,
+            "x": 66,
+            "y": 31
+          }
+        ]
+      }
+    ],
+    "source_sha256": "7632b427adf1b9f7d554d1495e7e068a65cea996c1666b16706f31d82df9f822"
+  },
+  {
+    "area": 182,
+    "roles": [
+      {
+        "family": 13,
+        "flat": 1,
+        "mixed_source": 16,
+        "observed": 1,
+        "ordinary": 0,
+        "pure_nonflat": 3,
+        "structural": 1,
+        "witnesses": [
+          {
+            "code": 0,
+            "offset": 58360,
+            "sides": 4,
+            "strong": true,
+            "x": 66,
+            "y": 31
+          }
+        ]
+      }
+    ],
+    "source_sha256": "21d9c0e4d56ea283b6a09e178e038436e64d5bd311e4ca0a10f792fc07023b70"
+  },
+  {
+    "area": 183,
+    "roles": [
+      {
+        "family": 13,
+        "flat": 1,
+        "mixed_source": 16,
+        "observed": 1,
+        "ordinary": 0,
+        "pure_nonflat": 3,
+        "structural": 1,
+        "witnesses": [
+          {
+            "code": 0,
+            "offset": 58604,
+            "sides": 4,
+            "strong": true,
+            "x": 66,
+            "y": 31
+          }
+        ]
+      }
+    ],
+    "source_sha256": "a4c35bf069484b334ab1ab3fd8cc111f8974c7d3ebc6f9809e6f45e78d8bfe19"
+  },
+  {
+    "area": 184,
+    "roles": [
+      {
+        "family": 13,
+        "flat": 1,
+        "mixed_source": 16,
+        "observed": 1,
+        "ordinary": 0,
+        "pure_nonflat": 3,
+        "structural": 1,
+        "witnesses": [
+          {
+            "code": 0,
+            "offset": 58700,
+            "sides": 4,
+            "strong": true,
+            "x": 66,
+            "y": 31
+          }
+        ]
+      }
+    ],
+    "source_sha256": "2806123ed1927b6e141d41aa03f43ff90da1b0475a68a694f45dfac8d204f419"
+  },
+  {
+    "area": 185,
+    "roles": [
+      {
+        "family": 11,
+        "flat": 1,
+        "mixed_source": 19,
+        "observed": 1,
+        "ordinary": 0,
+        "pure_nonflat": 3,
+        "structural": 1,
+        "witnesses": [
+          {
+            "code": 0,
+            "offset": 58776,
+            "sides": 4,
+            "strong": true,
+            "x": 66,
+            "y": 31
+          }
+        ]
+      }
+    ],
+    "source_sha256": "cd1e1c10d00a535778badeaab19c16af6b543af4125ad380c6e70e8ec21979ee"
+  }
+]}

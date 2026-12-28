@@ -126,6 +126,9 @@ static func inspect(source:Dictionary)->Dictionary:
 		var start:=int(entry.address)
 		var info:Dictionary={"ok":true,"address":pointer,"entry":entry.index,"setup":data.decode_u32(offset),"callback":data.decode_u32(offset+0x40),"flags":data[offset+0x32],"exits":[]}
 		info["setup_inventory"]=scan_setup(data,start,int(info.setup))
+		if info.setup_inventory.ok:
+			var begin:=int(info.setup)-start
+			info["preview_bytes"]=data.slice(begin,int(info.setup_inventory.end)-start+1)
 		# Compiled source arrays: AREA000_SETUP_STREAM_BYTES (2180) and
 		# AREA009_SETUP_STREAM_BYTES (328). Entire arrays checked against disc.
 		var setup_size:=2180 if source.area==0 else (328 if source.area==9 else (304 if source.area==23 else 0))
@@ -150,13 +153,14 @@ static func inspect(source:Dictionary)->Dictionary:
 				if counts<0 or lists<0:
 					return {"ok":false,"error":"Conditional exit list outside local program."}
 				var choice_count:=int(data[counts])
-				# Native loops over the declared conditions; no guessed fallback choice.
-				var choices:=_offset(data.decode_u32(lists),start,data,choice_count*10)
+				# Native tests the declared count, then dereferences the next row as fallback.
+				var choices:=_offset(data.decode_u32(lists),start,data,(choice_count+1)*10)
 				if choices<0:
 					return {"ok":false,"error":"Conditional choice records outside local program."}
-				for j in choice_count:
+				row["choice_count"]=choice_count
+				for j in choice_count+1:
 					var q:=choices+j*10
-					row.choices.append({"area":data.decode_u16(q),"entry_x":data.decode_u16(q+2),"entry_y":data.decode_u16(q+4),"flag_row":data[q+6],"flag_bit":data[q+7],"facing":data[q+8]})
+					row.choices.append({"id":j,"fallback":j==choice_count,"source_address":start+q,"area":data.decode_u16(q),"entry_x":data.decode_u16(q+2),"entry_y":data.decode_u16(q+4),"flag_row":data[q+6],"flag_bit":data[q+7],"facing":data[q+8]})
 			else:
 				row["entry_x"]=data.decode_u16(p+4)
 				row["entry_y"]=data.decode_u16(p+6)

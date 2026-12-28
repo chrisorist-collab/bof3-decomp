@@ -54,14 +54,27 @@ MATCH void Area_EncounterRollThreshold(u32 keep_armed) {
     s16                  limit;
     s32                  bound_a;
     s32                  bound_b;
+#ifdef BOF3_GODOT_ONLINE
+    s32                  authored_rate;
+#endif
 
     if (g_Game.flags & 0x20) {
         g_EncounterStepThreshold = 0;
         return;
     }
+#ifdef BOF3_GODOT_ONLINE
+    authored_rate=Online_BlankEncounterRate(COORD_INT(g_Game.members[0].pos.x),COORD_INT(g_Game.members[0].pos.y));
+    if(authored_rate>=0){
+        entry=NULL;
+    }else
+#endif
     entry = (const EncounterZone*)Area_EncounterFindZone(COORD_INT(g_Game.members[0].pos.x),
                                                          COORD_INT(g_Game.members[0].pos.y));
+#ifdef BOF3_GODOT_ONLINE
+    total=s_EncounterStepThresholds[(authored_rate>=0?authored_rate:entry->rate)*2];
+#else
     total = s_EncounterStepThresholds[entry->rate * 2];
+#endif
     if (total == 0) {
         g_EncounterStepThreshold = 0;
         return;
@@ -73,7 +86,11 @@ MATCH void Area_EncounterRollThreshold(u32 keep_armed) {
             goto check;
     }
     roll = rand();
+#ifdef BOF3_GODOT_ONLINE
+    cap=s_EncounterStepThresholds[(authored_rate>=0?authored_rate:entry->rate)*2+1];
+#else
     cap  = s_EncounterStepThresholds[entry->rate * 2 + 1];
+#endif
     roll &= 0x1F;
     if (cap < roll)
         roll = cap;
@@ -133,10 +150,21 @@ MATCH s32 Area_EncounterCanStart(void) {
     if (g_Game.flags & 0x20) {
         g_EncounterStepThreshold = 0;
     }
+#ifdef BOF3_GODOT_ONLINE
+    {
+        s32 authored=Online_BlankEncounterRate(COORD_INT(g_Game.members[0].pos.x),COORD_INT(g_Game.members[0].pos.y));
+        if(authored>=0){
+            if(Online_BlankEncounterChanged(authored)){g_EncounterSteps=0;Area_EncounterRollThreshold(0);}
+            if(!authored)g_EncounterStepThreshold=0;
+        }else
+#endif
     if (((EncounterZone*)Area_EncounterFindZone(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y)))
             ->rate == 0) {
         g_EncounterStepThreshold = 0;
     }
+#ifdef BOF3_GODOT_ONLINE
+    }
+#endif
     if (g_EncounterStepThreshold == 0) {
         return 0;
     }

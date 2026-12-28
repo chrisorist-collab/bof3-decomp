@@ -1,7 +1,7 @@
 extends RefCounted
 ## Read-only native tile swatches, following EMI_LoadToVRAM, EMI_SectorUploadImage,
 ## Area_ApplyTileToQuad, and GFX_PaletteReset. Not the native scene renderer:
-## animation, palette transforms, stacked quads, props and occlusion are not simulated.
+## Source-independent op80 palette cycles are previewed; scenario tints and conditional effects are not simulated.
 
 const VRAM_WORDS := 1024*512
 const PALETTE_BASE := 0x80033800
@@ -14,6 +14,7 @@ var source:Dictionary
 var cache:Dictionary={}
 var unresolved:=0
 var decoded:=0
+var palette_cycles:Array[Dictionary]=[]
 
 func _init(area:Dictionary)->void:
 	source=area
@@ -47,6 +48,116 @@ func _init(area:Dictionary)->void:
 				palettes[dst+i]=raw[entry.offset+i]
 				palette_present[dst+i]=1
 
+	palette_cycles=_read_palette_cycles()
+
+func _read_palette_cycles()->Array[Dictionary]:
+	var b:PackedByteArray=source.bundle
+	var p:=b.decode_u16(0x22)*4
+	var rows:Array[Dictionary]=[]
+	var targets:Dictionary={}
+	var conditional:Dictionary={}
+	while p+4<=b.size() and b.decode_u32(p)!=0:
+		var count:=int(b[p+2])
+		var end:=p+4*count
+		if count==0 or end>b.size():return []
+		if b[p+3]==0x80:
+			var period:=int(b[p]);var previous:=0;var dest:=-1
+			var frames:Array[Dictionary]=[]
+			for q in range(p+4,end,4):
+				var entry:=b.decode_u32(q)
+				var until:=entry>>24
+				if until==0 and q==p+4:continue
+				var d:=((entry>>4)&255)*512+(entry&15)*32
+				var src:=((entry>>16)&255)*512+((entry>>7)&0x1e0)
+				if until<=previous or d+32>PALETTE_BYTES or src+32>PALETTE_BYTES or (dest>=0 and dest!=d):return []
+				dest=d;previous=until
+				frames.append({"until":until,"source":src})
+			if not period or frames.is_empty() or previous<period:return []
+			targets[dest]=true
+			rows.append({"period":period,"dest":dest,"frames":frames})
+		elif b[p+3]==0x82:
+			for q in range(p+8,end,4):
+				var entry:=b.decode_u32(q)
+				conditional[((entry>>4)&255)*512+(entry&15)*32]=true
+		p=end
+	if p+4>b.size():return []
+	var out:Array[Dictionary]=[]
+	for row in rows:
+		if conditional.has(row.dest):continue
+		var valid:=true
+		for frame:Dictionary in row.frames:
+			if targets.has(frame.source) or conditional.has(frame.source) or palette_present.slice(frame.source,frame.source+32).has(0):
+				valid=false;break
+		if valid:out.append(row)
+	return out
+
+func _palette_bounds(word:int)->Vector2i:
+	var eight:=not bool(word&0x80000000)
+	var pal:=(word>>24)&15
+	return Vector2i((3+pal)*512 if eight else 3*512+32*pal,512 if eight else 32)
+
+## Relative D4 transform, composed against the source descriptor UV order.
+## Selector 0 = unchanged, 1/2/3 = clockwise quarter turns, 4..7 mirrors.
+const FLOOR_PERMS:=[[0,1,2,3],[2,0,3,1],[3,2,1,0],[1,3,0,2],[1,0,3,2],[2,3,0,1],[0,2,1,3],[3,1,2,0]]
+func floor_orientation(word:int,transform:int)->int:
+	if transform<0 or transform>=FLOOR_PERMS.size():return -1
+	var uv:=_uv(word)
+	if uv.size()!=4:return -1
+	var order:Array=FLOOR_PERMS[transform]
+	var desired:Array=[uv[order[0]],uv[order[1]],uv[order[2]],uv[order[3]]]
+	for i in 8:
+		if _uv((word&~0x70000)|(i<<16))==desired:return i
+	return -1
+
+func has_cycle(word:int)->bool:
+	var bounds:=_palette_bounds(word)
+	for row in palette_cycles:
+		if row.dest>=bounds.x and row.dest+32<=bounds.x+bounds.y:return true
+	return false
+
+## Every entry in a qualified source cycle has independent resident palette
+## bytes. With identical source page and palette, the UV permutation commutes
+## with every palette state (including combinations of different periods).
+## Sample each source transition and wrap boundary as an additional pixel proof.
+func floor_cycle_ticks(word:int)->Array[int]:
+	var ticks:Dictionary={0:true};var bounds:=_palette_bounds(word)
+	for row in palette_cycles:
+		if row.dest<bounds.x or row.dest+32>bounds.x+bounds.y:continue
+		var period:int=row.period
+		var start:=0
+		for frame in row.frames:
+			if start>=period:break
+			ticks[start]=true;ticks[mini(period,int(frame.until))-1]=true
+			start=int(frame.until)
+		ticks[period]=true
+	var out:Array[int]=[];out.assign(ticks.keys());out.sort();return out
+
+func verify_floor_turn(word:int,turned:int,turn:int)->bool:
+	if (word&~0x70000)!=(turned&~0x70000) or floor_orientation(word,turn)!=((turned>>16)&7):return false
+	for tick in floor_cycle_ticks(word):
+		var tex:=floor_texture_word(word,tick);var rotated:=floor_texture_word(turned,tick)
+		if tex==null or rotated==null:return false
+		var expected:=tex.get_image().duplicate() as Image
+		for i in turn:expected.rotate_90(CLOCKWISE)
+		if expected.get_size()!=rotated.get_image().get_size() or expected.get_data()!=rotated.get_image().get_data():return false
+	return true
+
+func palette_variant(word:int,tick:int)->Dictionary:
+	if tick<0:return {}
+	var bounds:=_palette_bounds(word)
+	var result:=PackedByteArray()
+	var key:=""
+	for row in palette_cycles:
+		if row.dest<bounds.x or row.dest+32>bounds.x+bounds.y:continue
+		if result.is_empty():result=palettes.slice(bounds.x,bounds.x+bounds.y)
+		var select:=posmod(tick,int(row.period))+1
+		for frame:Dictionary in row.frames:
+			if select<=int(frame.until):
+				key+=":"+str(frame.source)
+				for i in 32:result[int(row.dest)-bounds.x+i]=palettes[int(frame.source)+i]
+				break
+	return {"bytes":result,"key":key,"start":bounds.x} if not result.is_empty() else {}
+
 func _uv(word:int)->Array[Vector2i]:
 	var b:PackedByteArray=source.bundle
 	var selector:=int((word>>28)&3)
@@ -65,7 +176,7 @@ func _uv(word:int)->Array[Vector2i]:
 			var v:=int(b[base+2])
 			var w:=int(b[base+1])
 			var h:=int(b[base])
-			uv=[Vector2i(u,v),Vector2i(u+w,v),Vector2i(u,v+h),Vector2i(u+w,v+h)]
+			uv=[Vector2i(u,v),Vector2i((u+w)&255,v),Vector2i(u,(v+h)&255),Vector2i((u+w)&255,(v+h)&255)]
 	else:
 		var u:=(word&15)<<4
 		var v:=word&0xf0
@@ -78,7 +189,7 @@ func _uv(word:int)->Array[Vector2i]:
 		uv=[uv[2],uv[3],uv[0],uv[1]]
 	return uv
 
-func _sample(word:int,u:int,v:int)->Color:
+func _sample(word:int,u:int,v:int,variant:Dictionary={})->Color:
 	var selector:=(word>>28)&3
 	var eight:=not bool(word&0x80000000)
 	var x:=320+selector*128
@@ -94,7 +205,7 @@ func _sample(word:int,u:int,v:int)->Color:
 	var addr:=((3+pal if eight else 3)*256+(0 if eight else 16*pal)+color_index)*2
 	if addr<0 or addr+1>=palettes.size() or not palette_present[addr] or not palette_present[addr+1]:
 		return Color.TRANSPARENT
-	var c:=int(palettes.decode_u16(addr))
+	var c:=int(variant.bytes.decode_u16(addr-int(variant.start))) if not variant.is_empty() else int(palettes.decode_u16(addr))
 	if c==0:
 		return Color.TRANSPARENT
 	var lum:=clampf(float((word>>16)&0xf8)/128.0,0.0,2.0)
@@ -135,4 +246,45 @@ func swatch(tile:int)->Texture2D:
 	var texture:=ImageTexture.create_from_image(image)
 	cache[tile]=texture
 	decoded+=1
+	return texture
+
+
+# Independent full-size descriptor cache; swatch audit counters remain unchanged.
+var word_cache:Dictionary={}
+var transparent_floor:Texture2D
+## A source floor can be intentionally fully transparent, while its cell
+## still carries geometry, collision and ordering. Do not drop it from the
+## reference palette or substitute visible fallback art.
+func floor_texture_word(word:int,tick:int=-1)->Texture2D:
+	var texture:=texture_word(word,[],tick,true)
+	if texture:return texture
+	if _uv(word).size()!=4 or not preload("res://borrowed_material.gd").validate(source,word,true):return null
+	if transparent_floor==null:
+		var blank:=Image.create_empty(1,1,false,Image.FORMAT_RGBA8)
+		blank.fill(Color.TRANSPARENT)
+		transparent_floor=ImageTexture.create_from_image(blank)
+	return transparent_floor
+func texture_word(word:int, explicit_uv:Array[Vector2i]=[],tick:int=-1,allow_zero:bool=false)->Texture2D:
+	if word==0 and not allow_zero:return null
+	var variant:=palette_variant(word,tick)
+	var key:=str(word)+str(explicit_uv)+str(variant.get("key",""))
+	if word_cache.has(key):return word_cache[key]
+	var corners:=_uv(word) if explicit_uv.is_empty() else explicit_uv
+	if corners.size()!=4:
+		word_cache[key]=null
+		return null
+	var w:=clampi(ceili(maxf(Vector2(corners[0]).distance_to(Vector2(corners[1])),Vector2(corners[2]).distance_to(Vector2(corners[3]))))+1,1,256)
+	var h:=clampi(ceili(maxf(Vector2(corners[0]).distance_to(Vector2(corners[2])),Vector2(corners[1]).distance_to(Vector2(corners[3]))))+1,1,256)
+	var image:=Image.create_empty(w,h,false,Image.FORMAT_RGBA8)
+	var visible:=false
+	for y in h:
+		for x in w:
+			var t:=float(x)/maxi(w-1,1)
+			var v:=float(y)/maxi(h-1,1)
+			var point:=Vector2(corners[0]).lerp(Vector2(corners[1]),t).lerp(Vector2(corners[2]).lerp(Vector2(corners[3]),t),v)
+			var color:=_sample(word,roundi(point.x),roundi(point.y),variant)
+			image.set_pixel(x,y,color)
+			visible=visible or color.a>0
+	var texture:=ImageTexture.create_from_image(image) if visible else null
+	word_cache[key]=texture
 	return texture

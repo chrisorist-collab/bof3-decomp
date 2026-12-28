@@ -165,3 +165,7 @@ Run with actual authorized game media, multiple native areas (at minimum McNeil 
 - Choose the third qualification area and identify the flag-dependent setup, transitions, geometry, and encounter behaviors it exercises.
 
 Other platform exports, independent area IDs, raw retail PSX export, offline modded gameplay, automatic ONLINE mod distribution, public mod discovery, live hot-reload, an arbitrary script compiler, a new art pipeline, and a story campaign editor are outside Milestone 5.
+
+### Standalone authoring checkpoint (multiplayer deferred)
+
+On December 25, 2026, Chris deferred multiplayer playability. Continue the standalone authoring scope in [AREA-EDITOR-STANDALONE.md](AREA-EDITOR-STANDALONE.md). Prior native receipts remain tied to their exact tested revisions; do not promote a new game/server package from editor-only evidence. Custom maps remain ONLINE-only.

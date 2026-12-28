@@ -3,6 +3,7 @@
 #include "platform/platform.h"
 #include "hooks/runtime.h"
 #include "hooks/viewport.h"
+#include "hooks/online.h"
 
 /* Maps a map cell (x, y) through the rotated isometric cell grid into (row, col), returning early if out of bounds. */
 #define AREA_CELL_GRID_COORDS(x, y, x_origin, dx, dy, row, col, next, one, ret_stmt) \
@@ -496,6 +497,9 @@ MATCH void Area_DrawPartQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
                 setVector(&verts[i], shift_x + p[i].vertex.x * 2, shift_y + p[i].vertex.y * 2, p[i].raw);
             }
             gte_ldv3c(&verts[1]);
+#ifdef BOF3_GODOT_ONLINE
+            if (!Online_BorrowedQuad(&parts[n + 4].raw, prim))
+#endif
             Area_ApplyTileToQuad(parts[n + 4].raw, prim, 1);
             gte_rtpt();
             if (parts[n + 4].raw & 0x4000) {
@@ -664,6 +668,9 @@ MATCH void Area_DrawCellSpritePairs(u8* obj, s32 x, s32 y) {
                     p->clut       = getClut(((u8*)g_SpriteCellCluts)[index], STAGE_PALETTE_Y + 3);
                     tpage         = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
                     p->tpage      = tpage;
+#ifdef BOF3_GODOT_ONLINE
+                    if(obj[2]==2)Online_BorrowedPlant((const u32*)(obj+4),p);
+#endif
                     GFX_AddPrim((u8)order, packet_size);
                 }
                 j    = 0;
@@ -758,6 +765,7 @@ MATCH void Area_DrawCellPlume(u8* record, s32 cell_x, s32 cell_y) {
     s32       z;
     s32       wave;
 
+    PORT(if(HOOK_ONLINE_BLANK_ACTIVE()&&record[2]==2) HOOK_ONLINE_SOURCE_EFFECT(record);)
     height  = Area_HeightSample(TO_COORD(cell_x - 1), TO_COORD(cell_y)) / 2;
     height  = -height;
     cell_x  = (cell_x - 0x81) << 7;
@@ -771,6 +779,10 @@ MATCH void Area_DrawCellPlume(u8* record, s32 cell_x, s32 cell_y) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
+        #ifdef BOF3_GODOT_ONLINE
+        if(Online_BlankActive()&&record[2]==2)jitter=(s32)((g_FrameCount/2+i*3+(u32)cell_x/128+(u32)cell_y/128)&3u);
+        else
+#endif
         jitter = DECOMP_WS_PLUME_JITTER(record, cell_x, cell_y, i);
         swing  = abs(16 - (s32)((g_FrameCount & 0x1FFF) >> 8));
         step   = i * 32;
@@ -791,6 +803,13 @@ MATCH void Area_DrawCellPlume(u8* record, s32 cell_x, s32 cell_y) {
         SPAD(0)->vectors[3].vy = cell_y + spread - sway;
         RotTransPers4(&corners[1], &corners[2], &corners[3], &corners[0], (s32*)&prim->x1, (s32*)&prim->x2,
                       (s32*)&prim->x3, (s32*)&prim->x0, &p, &flag);
+        #ifdef BOF3_GODOT_ONLINE
+        if(Online_BlankActive()&&record[2]==2&&Online_BorrowedQuad((const u32*)(record+4),prim)){
+            const u32 word=((((7-i)*8+(7-phase))/4)<<19)|0xBA009124u;
+            prim->r0=prim->g0=prim->b0=(word>>16)&0xf8;
+            SetSemiTrans(prim,(word>>15)&1);
+        }else
+#endif
         Area_ApplyTileToQuad((((7 - i) * 8 + (7 - phase)) / 4) << 19 | 0xBA009124, prim, 1);
         GFX_AddPrim(g_AreaDrawMode, sizeof(POLY_FT4));
         z -= 0x40;
@@ -832,6 +851,9 @@ MATCH void Area_DrawPartAnimation(ScenePart* parts, s32 origin_x, s32 origin_y) 
                 goto scan;
             }
             skip = (u32)(run->pick.extra + 5) >> 2;
+#ifdef BOF3_GODOT_ONLINE
+            if (!Online_BorrowedQuad(&(run + skip)[i].raw, prim))
+#endif
             Area_ApplyTileToQuad((run + skip)[i].raw, prim, 1);
             n += skip + run->pick.extra;
             GFX_AddPrim(g_AreaDrawMode, sizeof(POLY_FT4));
@@ -854,6 +876,17 @@ MATCH void Area_CellDrawAtPoint(u8* unit, s32 x, s32 y) {
     AREA_CELL_GRID_COORDS(x, y, g_AreaMap.tile_origin_x, dx, dy, row, col, next, one, return);
     cell = g_AreaCells[row][col].prim_slot & AREA_CELL_PRIM_MASK;
     if (cell != 0) {
+        /* Only validated custom source effects carry a second color word.
+         * Scope the palette override to the original native draw call. */
+        PORT(if (HOOK_ONLINE_BLANK_ACTIVE() && unit[2] == 2) {
+            const unsigned color_index=(unit[3]-0x10)>>3;
+            const u16 saved=AREA_MAP_BUNDLE->color[color_index];
+            AREA_MAP_BUNDLE->color[color_index]=(u16)(unit[4]|(unit[5]<<8));
+            Area_CellDrawQuad(unit[3]-0x10,cell);
+            AREA_MAP_BUNDLE->color[color_index]=saved;
+            HOOK_ONLINE_SOURCE_EFFECT(unit);
+            return;
+        })
         Area_CellDrawQuad(unit[3] - 0x10, cell);
     }
 }
@@ -908,6 +941,7 @@ MATCH void Area_DrawGouraudQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
     s32        mode;
 
     AREA_CHECK_PARTS_ORIGIN(parts, shift_x, shift_y);
+    PORT(if(HOOK_ONLINE_BLANK_ACTIVE()) HOOK_ONLINE_SOURCE_EFFECT((const u8*)parts);)
     n = 1;
     if (parts->head.count != 1) {
         v   = verts;

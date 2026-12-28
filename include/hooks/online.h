@@ -29,7 +29,17 @@ int Online_ConfigComplete(void);
 int Online_DrawMenu(int prompt);
 int Online_InField(void);
 void Online_FieldRequest(void);
-int Online_SelectSpawn(u32* x, u32* y);
+int Online_SelectSpawn(u32* x, u32* y, u8* facing);
+int Online_ForceCarrierReload(u16 physical);
+int Online_BlankActive(void);
+void Online_SourceEffectReceipt(const u8* record);
+int Online_CameraTarget(s32* x,s32* y,int init);
+int Online_CameraHeight(s16* height);
+void Online_CameraReceipt(void);
+int Online_BlankEncounterRate(s32 x,s32 y);
+int Online_BlankEncounterChanged(s32 rate);
+int Online_BlankMusic(s32 area);
+int Online_BlankLink(s32 x,s32 y);
 int Online_CheckSpawn(u32* x, u32* y, u8 facing);
 int Online_SpawnFailed(void);
 int Online_ResetRequested(void);
@@ -37,6 +47,8 @@ void Online_Frontend(void);
 void Online_FieldFrame(void);
 void Online_FieldMutation(void);
 void Online_BeforeField(void);
+void Online_DebugTravelBoundary(void);
+int Online_DebugScenarioEntry(void);
 void Online_LoadingFrame(void);
 int Online_EncountersBlocked(void);
 struct BattleEffect;
@@ -50,6 +62,11 @@ int Online_BattleCanDispatch(int ready);
 int Online_BattleVoiceWait(void);
 void Online_BattleTrace(const char* label, int detail, int mode, int step);
 void Online_AreaCopyReceipt(void);
+int Online_BorrowedFloor(s32 column, s32 row, void* prim,s32* flags);
+int Online_BorrowedWall(s32 column,s32 row,s32 side,void* prim,s32* word);
+int Online_BorrowedQuad(const u32* word, void* prim);
+int Online_BorrowedPlant(const u32* word, void* prim);
+void Online_OverrideAreaExit(int row,int choice);
 void Online_SetupStreamBegin(const u8* script);
 void Online_SetupStreamEnd(void);
 u8* Online_OverrideSetupRecord(u8* script,u8* scratch);
@@ -76,7 +93,10 @@ void Online_DrawFieldSprite(void);
   #define HOOK_ONLINE_DRAW_MENU(prompt)   Online_DrawMenu(prompt)
   #define HOOK_ONLINE_ACTIVE()            Online_InField()
   #define HOOK_ONLINE_FIELD_REQUEST()     Online_FieldRequest()
-  #define HOOK_ONLINE_SELECT_SPAWN(x, y)  Online_SelectSpawn(x, y)
+  #define HOOK_ONLINE_SELECT_SPAWN(x, y, f)  Online_SelectSpawn(x, y, f)
+  #define HOOK_ONLINE_BLANK_ACTIVE() Online_BlankActive()
+  #define HOOK_ONLINE_SOURCE_EFFECT(record) Online_SourceEffectReceipt(record)
+  #define HOOK_ONLINE_FORCE_CARRIER_RELOAD(area) Online_ForceCarrierReload(area)
   #define HOOK_ONLINE_CHECK_SPAWN(x, y, f) Online_CheckSpawn(x, y, f)
   #define HOOK_ONLINE_SPAWN_FAILED()      Online_SpawnFailed()
   #define HOOK_ONLINE_RESET()             Online_ResetRequested()
@@ -84,6 +104,8 @@ void Online_DrawFieldSprite(void);
   #define HOOK_ONLINE_FIELD_FRAME()       Online_FieldFrame()
   #define HOOK_ONLINE_FIELD_MUTATION() Online_FieldMutation()
   #define HOOK_ONLINE_BEFORE_FIELD()      Online_BeforeField()
+  #define HOOK_ONLINE_DEBUG_TRAVEL_BOUNDARY() Online_DebugTravelBoundary()
+  #define HOOK_ONLINE_DEBUG_SCENARIO_ENTRY() Online_DebugScenarioEntry()
   #define HOOK_ONLINE_LOADING_FRAME()     Online_LoadingFrame()
   #define HOOK_ONLINE_ENCOUNTERS_BLOCKED() Online_EncountersBlocked()
   #define HOOK_ONLINE_BATTLE_DISPATCH(effects) Online_BattleDispatch(effects)
@@ -113,7 +135,10 @@ void Online_DrawFieldSprite(void);
   #define HOOK_ONLINE_DRAW_MENU(prompt)   0
   #define HOOK_ONLINE_ACTIVE()            0
   #define HOOK_ONLINE_FIELD_REQUEST()     ((void)0)
-  #define HOOK_ONLINE_SELECT_SPAWN(x, y)  1
+  #define HOOK_ONLINE_SELECT_SPAWN(x, y, f)  1
+  #define HOOK_ONLINE_BLANK_ACTIVE() 0
+  #define HOOK_ONLINE_SOURCE_EFFECT(record) ((void)0)
+  #define HOOK_ONLINE_FORCE_CARRIER_RELOAD(area) 0
   #define HOOK_ONLINE_CHECK_SPAWN(x, y, f) 1
   #define HOOK_ONLINE_SPAWN_FAILED()      0
   #define HOOK_ONLINE_RESET()             0
@@ -121,6 +146,8 @@ void Online_DrawFieldSprite(void);
   #define HOOK_ONLINE_FIELD_FRAME()       ((void)0)
   #define HOOK_ONLINE_FIELD_MUTATION() ((void)0)
   #define HOOK_ONLINE_BEFORE_FIELD()      ((void)0)
+  #define HOOK_ONLINE_DEBUG_TRAVEL_BOUNDARY() ((void)0)
+  #define HOOK_ONLINE_DEBUG_SCENARIO_ENTRY() 0
   #define HOOK_ONLINE_LOADING_FRAME()     ((void)0)
   #define HOOK_ONLINE_ENCOUNTERS_BLOCKED() 0
   #define HOOK_ONLINE_BATTLE_DISPATCH(effects) 1

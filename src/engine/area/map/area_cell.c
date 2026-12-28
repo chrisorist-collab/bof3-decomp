@@ -3,6 +3,7 @@
 #include "engine/slus/slus.h"
 #include "hooks/runtime.h"
 #include "hooks/viewport.h"
+#include "hooks/online.h"
 #include "platform/platform.h"
 
 /* Walks one rotated column of the 56 x 28 cell grid (row cursor from g_AreaGridRowCursor wrapping at the last row, column fixed at g_AreaGridColCursor), passing every cell to func_801545B4 and func_801541C0. */
@@ -477,6 +478,9 @@ MATCH void Area_InitMapRenderer(void) {
     g_AreaCameraOffsetX = 0;
     target_x            = g_AreaScrollTargetX;
     target_y            = g_AreaScrollTargetY;
+#ifdef BOF3_GODOT_ONLINE
+    Online_CameraTarget(&target_x,&target_y,1);
+#endif
     g_AreaCameraX       = 0x7FFF - (target_x >> 8);
     g_AreaCameraY       = 0x8000 - (target_y >> 8);
     g_AreaTileOriginX   = (target_x >> 0x10) - 24;
@@ -484,7 +488,11 @@ MATCH void Area_InitMapRenderer(void) {
     if (g_GameArea.request_flags & AREA_LOAD_FLAG_FISHING) {
         g_AreaCameraHeight = 0;
     } else {
+        #ifdef BOF3_GODOT_ONLINE
+        g_AreaCameraHeight = (s32)Area_HeightSample(target_x,target_y);
+#else
         g_AreaCameraHeight = (s32)Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
+#endif
     }
     if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
         g_AreaBackdropFlags = 0x80;
@@ -575,20 +583,39 @@ MATCH s32 Area_CellUpload(s32 column, s32 row, POLY_FT4* context, s32 slot) {
     entry     = &AREA_MAP_TILES[cell];
     tile_word = *entry;
     flags     = ((tile_word & 0x40000000) >> 15) | (tile_word & 0x4000);
+#ifdef BOF3_GODOT_ONLINE
+    if (!Online_BorrowedFloor(column, row, &context[slot],&flags))
+#endif
     Area_ApplyTileToQuad(tile_word, &context[slot], 1);
     entry++;
     id = context[1].pad2;
     if (id != 0) {
         s32 next_word;
 
-        tile_word = *entry;
-        Area_ApplyTileToQuad(tile_word, &g_AreaCellPrims[id][slot], 1);
-        next_word = *entry;
+#ifdef BOF3_GODOT_ONLINE
+        if (!Online_BorrowedWall(column,row,1,&g_AreaCellPrims[id][slot],&next_word))
+#endif
+        {
+            tile_word = *entry;
+            Area_ApplyTileToQuad(tile_word, &g_AreaCellPrims[id][slot], 1);
+            next_word = *entry;
+        }
         flags |= (next_word & 0x40000000) >> 18;
         entry++;
     }
     size = context[1].pad1;
     if (size != 0) {
+#ifdef BOF3_GODOT_ONLINE
+        s32 borrowed_word;
+        int borrowed = Online_BorrowedWall(column,row,2,&g_AreaCellPrims[size][slot],&borrowed_word);
+        if (borrowed == 2) {
+            Area_CellFreePrimSlot(size);
+            context[1].pad1 = 0;
+        } else if (borrowed) {
+            flags |= (borrowed_word & 0x40000000) >> 17;
+        } else
+#endif
+        {
         tile_word = *entry;
         if (tile_word != 0) {
             s32 next_word;
@@ -599,6 +626,7 @@ MATCH s32 Area_CellUpload(s32 column, s32 row, POLY_FT4* context, s32 slot) {
         } else {
             Area_CellFreePrimSlot(size);
             context[1].pad1 = 0;
+        }
         }
     }
     return flags;

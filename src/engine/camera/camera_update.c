@@ -1,5 +1,13 @@
 #include "engine/slus/slus.h"
 #include "hooks/runtime.h"
+#include "hooks/online.h"
+#ifdef BOF3_GODOT_ONLINE
+#define CAMERA_TARGET_X target_x
+#define CAMERA_TARGET_Y target_y
+#else
+#define CAMERA_TARGET_X g_AreaScrollTargetX
+#define CAMERA_TARGET_Y g_AreaScrollTargetY
+#endif
 
 /* Steps the field camera toward its scroll goal, wraps the tile origin when it passes 0x200 either way (each wrap calls one of the four edge refills), then rebuilds the rotation, view translation and projection matrix. */
 /* func_801527E4 */
@@ -12,6 +20,10 @@ MATCH void Camera_Update(void) {
     s32     step_y;
     s32     dir;
     s32     refilled;
+#ifdef BOF3_GODOT_ONLINE
+    s32 target_x=g_AreaScrollTargetX,target_y=g_AreaScrollTargetY;
+    int bounded=Online_CameraTarget(&target_x,&target_y,0);
+#endif
 
     refilled = 0;
     if (g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) {
@@ -22,7 +34,7 @@ MATCH void Camera_Update(void) {
     /* FAKE: the block around the x step and one local for the x position, then the y distance: together they give both steps the retail register homes. */
     do {
         value = g_AreaCameraX;
-        dist  = 0x800000 - ((value + 1) << 8) - (g_AreaScrollTargetX & ~0x7FFF);
+        dist  = 0x800000 - ((value + 1) << 8) - (CAMERA_TARGET_X & ~0x7FFF);
         if (dist != 0) {
             g_AreaCameraMoving = 1;
             dir                = -1;
@@ -30,12 +42,15 @@ MATCH void Camera_Update(void) {
                 dir = 1;
             }
             step_x        = dir * g_AreaCameraSpeed;
+#ifdef BOF3_GODOT_ONLINE
+            if(bounded && abs(step_x*256)>abs(dist))step_x=dist/256;
+#endif
             g_AreaCameraX = value + step_x;
             g_AreaTileRemainderX -= step_x;
             g_AreaTileRemainderY -= step_x;
         }
     } while (0);
-    value = 0x800000 - (g_AreaCameraY << 8) - (g_AreaScrollTargetY & ~0x7FFF);
+    value = 0x800000 - (g_AreaCameraY << 8) - (CAMERA_TARGET_Y & ~0x7FFF);
     if (value != 0) {
         g_AreaCameraMoving = 1;
         dir                = -1;
@@ -43,22 +58,37 @@ MATCH void Camera_Update(void) {
             dir = 1;
         }
         step_y = dir * g_AreaCameraSpeed;
+#ifdef BOF3_GODOT_ONLINE
+        if(bounded && abs(step_y*256)>abs(value))step_y=value/256;
+#endif
         g_AreaCameraY += step_y;
         g_AreaTileRemainderX += step_y;
         g_AreaTileRemainderY -= step_y;
     }
     if (g_AreaCameraMoving != 0) {
-        g_AreaCameraHeight += g_AreaCameraHeightDelta;
-        if (g_AreaMapBundle.scroll == 0) {
-            g_AreaTileRemainderY -= g_AreaCameraHeightDelta * 2;
+        #ifdef BOF3_GODOT_ONLINE
+        if(!bounded)
+#endif
+        {
+            g_AreaCameraHeight += g_AreaCameraHeightDelta;
+            if (g_AreaMapBundle.scroll == 0) {
+                g_AreaTileRemainderY -= g_AreaCameraHeightDelta * 2;
+            }
         }
         g_AreaCameraRefreshCount = 2;
-        dir                      = ((0x800000 - ((g_AreaCameraX + 1) << 8) - (g_AreaScrollTargetX & ~0x7FFF)) |
-                                    (0x800000 - (g_AreaCameraY << 8) - (g_AreaScrollTargetY & ~0x7FFF)));
+        dir                      = ((0x800000 - ((g_AreaCameraX + 1) << 8) - (CAMERA_TARGET_X & ~0x7FFF)) |
+                                    (0x800000 - (g_AreaCameraY << 8) - (CAMERA_TARGET_Y & ~0x7FFF)));
         if (dir == 0) {
             g_AreaCameraMoving = 0;
         }
     }
+#ifdef BOF3_GODOT_ONLINE
+    if(bounded){
+        s16 height;
+        if(Online_CameraHeight(&height)&&height!=g_AreaCameraHeight)Area_ScrollAdvance(height);
+    }
+    Online_CameraReceipt();
+#endif
     if ((s16)g_AreaTileRemainderX >= 0x200) {
         Area_CellLoadColumnNext();
         refilled                 = 1;

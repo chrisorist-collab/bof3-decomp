@@ -1,0 +1,1349 @@
+{
+  "format": "BOF3-NATIVE-CENTER-RING-1",
+  "areas": [
+    {
+      "area": 7,
+      "sha": "19a3db832673c3a622a38734a109de8698cb55b11af38ad4683eead10591b25b",
+      "pairs": [
+        [
+          2,
+          4
+        ]
+      ],
+      "cases": [
+        {
+          "after": {
+            "edges": 500,
+            "equal": 12,
+            "large": 0,
+            "mean": 0.0344520068687852,
+            "straight": 21
+          },
+          "area": 7,
+          "before": {
+            "edges": 500,
+            "equal": 12,
+            "large": 0,
+            "mean": 0.0344520068687852,
+            "straight": 21
+          },
+          "changes": 0,
+          "exact_geometry": true,
+          "pair": [
+            2,
+            4
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 0,
+          "shape": 0,
+          "source_after": {
+            "exact": 106,
+            "strength": 110.210401709031,
+            "witnessed": 106
+          },
+          "source_before": {
+            "exact": 106,
+            "strength": 110.210401709031,
+            "witnessed": 106
+          },
+          "source_sha256": "19a3db832673c3a622a38734a109de8698cb55b11af38ad4683eead10591b25b",
+          "visual_changes": 0
+        },
+        {
+          "after": {
+            "edges": 450,
+            "equal": 25,
+            "large": 0,
+            "mean": 0.0282440455294111,
+            "straight": 68
+          },
+          "area": 7,
+          "before": {
+            "edges": 450,
+            "equal": 26,
+            "large": 0,
+            "mean": 0.0282793378379817,
+            "straight": 68
+          },
+          "changes": 1,
+          "exact_geometry": true,
+          "pair": [
+            2,
+            4
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 0,
+          "shape": 1,
+          "source_after": {
+            "exact": 179,
+            "strength": 186.110017980345,
+            "witnessed": 179
+          },
+          "source_before": {
+            "exact": 178,
+            "strength": 185.070297209506,
+            "witnessed": 178
+          },
+          "source_sha256": "19a3db832673c3a622a38734a109de8698cb55b11af38ad4683eead10591b25b",
+          "visual_changes": 1
+        },
+        {
+          "after": {
+            "edges": 500,
+            "equal": 15,
+            "large": 0,
+            "mean": 0.022261383138597,
+            "straight": 21
+          },
+          "area": 7,
+          "before": {
+            "edges": 500,
+            "equal": 15,
+            "large": 0,
+            "mean": 0.022261383138597,
+            "straight": 21
+          },
+          "changes": 0,
+          "exact_geometry": true,
+          "pair": [
+            2,
+            4
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 1,
+          "shape": 0,
+          "source_after": {
+            "exact": 111,
+            "strength": 115.409005563231,
+            "witnessed": 111
+          },
+          "source_before": {
+            "exact": 111,
+            "strength": 115.409005563231,
+            "witnessed": 111
+          },
+          "source_sha256": "19a3db832673c3a622a38734a109de8698cb55b11af38ad4683eead10591b25b",
+          "visual_changes": 0
+        },
+        {
+          "after": {
+            "edges": 450,
+            "equal": 44,
+            "large": 0,
+            "mean": 0.0223591995179757,
+            "straight": 68
+          },
+          "area": 7,
+          "before": {
+            "edges": 450,
+            "equal": 45,
+            "large": 0,
+            "mean": 0.0223944918265463,
+            "straight": 68
+          },
+          "changes": 1,
+          "exact_geometry": true,
+          "pair": [
+            2,
+            4
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 1,
+          "shape": 1,
+          "source_after": {
+            "exact": 165,
+            "strength": 171.553927188587,
+            "witnessed": 165
+          },
+          "source_before": {
+            "exact": 164,
+            "strength": 170.514206417747,
+            "witnessed": 164
+          },
+          "source_sha256": "19a3db832673c3a622a38734a109de8698cb55b11af38ad4683eead10591b25b",
+          "visual_changes": 1
+        }
+      ]
+    },
+    {
+      "area": 36,
+      "sha": "49e562bda3ae90b5cee7a7c44109077ddee6f74fe464dc1e96003c15cee85fa3",
+      "pairs": [
+        [
+          0,
+          2
+        ]
+      ],
+      "cases": [
+        {
+          "after": {
+            "edges": 500,
+            "equal": 21,
+            "large": 5,
+            "mean": 0.0494298952706158,
+            "straight": 21
+          },
+          "area": 36,
+          "before": {
+            "edges": 500,
+            "equal": 21,
+            "large": 5,
+            "mean": 0.0494298952706158,
+            "straight": 21
+          },
+          "changes": 0,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            2
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 0,
+          "shape": 0,
+          "source_after": {
+            "exact": 110,
+            "strength": 178.491501556982,
+            "witnessed": 110
+          },
+          "source_before": {
+            "exact": 110,
+            "strength": 178.491501556982,
+            "witnessed": 110
+          },
+          "source_sha256": "49e562bda3ae90b5cee7a7c44109077ddee6f74fe464dc1e96003c15cee85fa3",
+          "visual_changes": 0
+        },
+        {
+          "after": {
+            "edges": 450,
+            "equal": 68,
+            "large": 1,
+            "mean": 0.052911099812999,
+            "straight": 68
+          },
+          "area": 36,
+          "before": {
+            "edges": 450,
+            "equal": 68,
+            "large": 2,
+            "mean": 0.0532932906688398,
+            "straight": 68
+          },
+          "changes": 1,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            2
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 0,
+          "shape": 1,
+          "source_after": {
+            "exact": 161,
+            "strength": 287.517212219913,
+            "witnessed": 161
+          },
+          "source_before": {
+            "exact": 160,
+            "strength": 286.477491449073,
+            "witnessed": 160
+          },
+          "source_sha256": "49e562bda3ae90b5cee7a7c44109077ddee6f74fe464dc1e96003c15cee85fa3",
+          "visual_changes": 1
+        },
+        {
+          "after": {
+            "edges": 500,
+            "equal": 21,
+            "large": 4,
+            "mean": 0.0412797956829891,
+            "straight": 21
+          },
+          "area": 36,
+          "before": {
+            "edges": 500,
+            "equal": 21,
+            "large": 4,
+            "mean": 0.0412797956829891,
+            "straight": 21
+          },
+          "changes": 0,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            2
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 1,
+          "shape": 0,
+          "source_after": {
+            "exact": 109,
+            "strength": 179.713167610256,
+            "witnessed": 109
+          },
+          "source_before": {
+            "exact": 109,
+            "strength": 179.713167610256,
+            "witnessed": 109
+          },
+          "source_sha256": "49e562bda3ae90b5cee7a7c44109077ddee6f74fe464dc1e96003c15cee85fa3",
+          "visual_changes": 0
+        },
+        {
+          "after": {
+            "edges": 450,
+            "equal": 68,
+            "large": 1,
+            "mean": 0.0477080459820314,
+            "straight": 68
+          },
+          "area": 36,
+          "before": {
+            "edges": 450,
+            "equal": 68,
+            "large": 1,
+            "mean": 0.0477080459820314,
+            "straight": 68
+          },
+          "changes": 0,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            2
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 1,
+          "shape": 1,
+          "source_after": {
+            "exact": 181,
+            "strength": 318.085671416585,
+            "witnessed": 181
+          },
+          "source_before": {
+            "exact": 181,
+            "strength": 318.085671416585,
+            "witnessed": 181
+          },
+          "source_sha256": "49e562bda3ae90b5cee7a7c44109077ddee6f74fe464dc1e96003c15cee85fa3",
+          "visual_changes": 0
+        }
+      ]
+    },
+    {
+      "area": 54,
+      "sha": "ed45c2781bfcc7f65e239f9b4cd22cb695ac08dd42124b2aca0cb871ff679ab1",
+      "pairs": [
+        [
+          0,
+          2
+        ]
+      ],
+      "cases": [
+        {
+          "after": {
+            "edges": 500,
+            "equal": 17,
+            "large": 0,
+            "mean": 0.0403327594270731,
+            "straight": 21
+          },
+          "area": 54,
+          "before": {
+            "edges": 500,
+            "equal": 21,
+            "large": 0,
+            "mean": 0.0403561323473031,
+            "straight": 21
+          },
+          "changes": 7,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            2
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 0,
+          "shape": 0,
+          "source_after": {
+            "exact": 76,
+            "strength": 109.996206253973,
+            "witnessed": 76
+          },
+          "source_before": {
+            "exact": 70,
+            "strength": 101.325090980285,
+            "witnessed": 70
+          },
+          "source_sha256": "ed45c2781bfcc7f65e239f9b4cd22cb695ac08dd42124b2aca0cb871ff679ab1",
+          "visual_changes": 7
+        },
+        {
+          "after": {
+            "edges": 450,
+            "equal": 60,
+            "large": 0,
+            "mean": 0.0506340435448962,
+            "straight": 68
+          },
+          "area": 54,
+          "before": {
+            "edges": 450,
+            "equal": 68,
+            "large": 0,
+            "mean": 0.0508578397883651,
+            "straight": 68
+          },
+          "changes": 20,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            2
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 0,
+          "shape": 1,
+          "source_after": {
+            "exact": 173,
+            "strength": 245.536967660339,
+            "witnessed": 173
+          },
+          "source_before": {
+            "exact": 156,
+            "strength": 222.3879355966,
+            "witnessed": 156
+          },
+          "source_sha256": "ed45c2781bfcc7f65e239f9b4cd22cb695ac08dd42124b2aca0cb871ff679ab1",
+          "visual_changes": 20
+        },
+        {
+          "after": {
+            "edges": 500,
+            "equal": 13,
+            "large": 0,
+            "mean": 0.023998039651065,
+            "straight": 21
+          },
+          "area": 54,
+          "before": {
+            "edges": 500,
+            "equal": 14,
+            "large": 0,
+            "mean": 0.0240494689451147,
+            "straight": 21
+          },
+          "changes": 4,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            2
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 1,
+          "shape": 0,
+          "source_after": {
+            "exact": 70,
+            "strength": 101.933288642447,
+            "witnessed": 70
+          },
+          "source_before": {
+            "exact": 66,
+            "strength": 95.3416149104384,
+            "witnessed": 66
+          },
+          "source_sha256": "ed45c2781bfcc7f65e239f9b4cd22cb695ac08dd42124b2aca0cb871ff679ab1",
+          "visual_changes": 4
+        },
+        {
+          "after": {
+            "edges": 450,
+            "equal": 39,
+            "large": 0,
+            "mean": 0.0320380751871458,
+            "straight": 68
+          },
+          "area": 54,
+          "before": {
+            "edges": 450,
+            "equal": 45,
+            "large": 0,
+            "mean": 0.0323017018164255,
+            "straight": 68
+          },
+          "changes": 22,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            2
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 1,
+          "shape": 1,
+          "source_after": {
+            "exact": 162,
+            "strength": 227.093783350342,
+            "witnessed": 162
+          },
+          "source_before": {
+            "exact": 140,
+            "strength": 196.313356783754,
+            "witnessed": 140
+          },
+          "source_sha256": "ed45c2781bfcc7f65e239f9b4cd22cb695ac08dd42124b2aca0cb871ff679ab1",
+          "visual_changes": 22
+        }
+      ]
+    },
+    {
+      "area": 67,
+      "sha": "082b1c5c651d9383036b10d1a966558c921b2e4ed1825f3b2b84d82429ecc3f1",
+      "pairs": [
+        [
+          0,
+          4
+        ]
+      ],
+      "cases": [
+        {
+          "after": {
+            "edges": 500,
+            "equal": 2,
+            "large": 0,
+            "mean": 0.0377880094871389,
+            "straight": 21
+          },
+          "area": 67,
+          "before": {
+            "edges": 500,
+            "equal": 2,
+            "large": 0,
+            "mean": 0.0378133558482396,
+            "straight": 21
+          },
+          "changes": 3,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            4
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 0,
+          "shape": 0,
+          "source_after": {
+            "exact": 69,
+            "strength": 84.6827831301569,
+            "witnessed": 71
+          },
+          "source_before": {
+            "exact": 65,
+            "strength": 80.5239000467973,
+            "witnessed": 67
+          },
+          "source_sha256": "082b1c5c651d9383036b10d1a966558c921b2e4ed1825f3b2b84d82429ecc3f1",
+          "visual_changes": 3
+        },
+        {
+          "after": {
+            "edges": 450,
+            "equal": 1,
+            "large": 0,
+            "mean": 0.0318928630894288,
+            "straight": 68
+          },
+          "area": 67,
+          "before": {
+            "edges": 450,
+            "equal": 2,
+            "large": 0,
+            "mean": 0.0320308055848742,
+            "straight": 68
+          },
+          "changes": 11,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            4
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 0,
+          "shape": 1,
+          "source_after": {
+            "exact": 95,
+            "strength": 122.701646058676,
+            "witnessed": 107
+          },
+          "source_before": {
+            "exact": 79,
+            "strength": 101.907230641878,
+            "witnessed": 85
+          },
+          "source_sha256": "082b1c5c651d9383036b10d1a966558c921b2e4ed1825f3b2b84d82429ecc3f1",
+          "visual_changes": 11
+        },
+        {
+          "after": {
+            "edges": 500,
+            "equal": 0,
+            "large": 0,
+            "mean": 0.0298791110638213,
+            "straight": 21
+          },
+          "area": 67,
+          "before": {
+            "edges": 500,
+            "equal": 0,
+            "large": 0,
+            "mean": 0.0300364749665988,
+            "straight": 21
+          },
+          "changes": 12,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            4
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 1,
+          "shape": 0,
+          "source_after": {
+            "exact": 32,
+            "strength": 65.3856695934457,
+            "witnessed": 64
+          },
+          "source_before": {
+            "exact": 25,
+            "strength": 48.6912457421788,
+            "witnessed": 44
+          },
+          "source_sha256": "082b1c5c651d9383036b10d1a966558c921b2e4ed1825f3b2b84d82429ecc3f1",
+          "visual_changes": 12
+        },
+        {
+          "after": {
+            "edges": 450,
+            "equal": 1,
+            "large": 0,
+            "mean": 0.027936722710575,
+            "straight": 68
+          },
+          "area": 67,
+          "before": {
+            "edges": 450,
+            "equal": 2,
+            "large": 0,
+            "mean": 0.0281373988835467,
+            "straight": 68
+          },
+          "changes": 13,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            4
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 1,
+          "shape": 1,
+          "source_after": {
+            "exact": 58,
+            "strength": 111.722298688684,
+            "witnessed": 112
+          },
+          "source_before": {
+            "exact": 46,
+            "strength": 87.919728478333,
+            "witnessed": 86
+          },
+          "source_sha256": "082b1c5c651d9383036b10d1a966558c921b2e4ed1825f3b2b84d82429ecc3f1",
+          "visual_changes": 13
+        }
+      ]
+    },
+    {
+      "area": 93,
+      "sha": "060d29ea2bb6eebe2384587799d0ae0c91630e7473d7c38070cc07dda92a6c3f",
+      "pairs": [
+        [
+          0,
+          1
+        ]
+      ],
+      "cases": [
+        {
+          "after": {
+            "edges": 500,
+            "equal": 10,
+            "large": 0,
+            "mean": 0.0238331218105741,
+            "straight": 21
+          },
+          "area": 93,
+          "before": {
+            "edges": 500,
+            "equal": 10,
+            "large": 0,
+            "mean": 0.0239057624842972,
+            "straight": 21
+          },
+          "changes": 1,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            1
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 0,
+          "shape": 0,
+          "source_after": {
+            "exact": 286,
+            "strength": 424.016084511759,
+            "witnessed": 286
+          },
+          "source_before": {
+            "exact": 285,
+            "strength": 422.976363740919,
+            "witnessed": 285
+          },
+          "source_sha256": "060d29ea2bb6eebe2384587799d0ae0c91630e7473d7c38070cc07dda92a6c3f",
+          "visual_changes": 1
+        },
+        {
+          "after": {
+            "edges": 450,
+            "equal": 31,
+            "large": 0,
+            "mean": 0.0250916909956787,
+            "straight": 68
+          },
+          "area": 93,
+          "before": {
+            "edges": 450,
+            "equal": 31,
+            "large": 0,
+            "mean": 0.0250916909956787,
+            "straight": 68
+          },
+          "changes": 0,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            1
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 0,
+          "shape": 1,
+          "source_after": {
+            "exact": 379,
+            "strength": 561.959393428635,
+            "witnessed": 379
+          },
+          "source_before": {
+            "exact": 379,
+            "strength": 561.959393428635,
+            "witnessed": 379
+          },
+          "source_sha256": "060d29ea2bb6eebe2384587799d0ae0c91630e7473d7c38070cc07dda92a6c3f",
+          "visual_changes": 0
+        },
+        {
+          "after": {
+            "edges": 500,
+            "equal": 3,
+            "large": 0,
+            "mean": 0.02460004727263,
+            "straight": 21
+          },
+          "area": 93,
+          "before": {
+            "edges": 500,
+            "equal": 3,
+            "large": 0,
+            "mean": 0.02460004727263,
+            "straight": 21
+          },
+          "changes": 0,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            1
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 1,
+          "shape": 0,
+          "source_after": {
+            "exact": 276,
+            "strength": 398.092522050544,
+            "witnessed": 276
+          },
+          "source_before": {
+            "exact": 276,
+            "strength": 398.092522050544,
+            "witnessed": 276
+          },
+          "source_sha256": "060d29ea2bb6eebe2384587799d0ae0c91630e7473d7c38070cc07dda92a6c3f",
+          "visual_changes": 0
+        },
+        {
+          "after": {
+            "edges": 450,
+            "equal": 11,
+            "large": 0,
+            "mean": 0.0266299210750084,
+            "straight": 68
+          },
+          "area": 93,
+          "before": {
+            "edges": 450,
+            "equal": 11,
+            "large": 0,
+            "mean": 0.0266299210750084,
+            "straight": 68
+          },
+          "changes": 0,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            1
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 1,
+          "shape": 1,
+          "source_after": {
+            "exact": 368,
+            "strength": 514.172651037787,
+            "witnessed": 368
+          },
+          "source_before": {
+            "exact": 368,
+            "strength": 514.172651037787,
+            "witnessed": 368
+          },
+          "source_sha256": "060d29ea2bb6eebe2384587799d0ae0c91630e7473d7c38070cc07dda92a6c3f",
+          "visual_changes": 0
+        }
+      ]
+    },
+    {
+      "area": 100,
+      "sha": "0e92e9edd8c2458b8fba73458b545b4f82460d138456b27960dc58093506b8d6",
+      "pairs": [
+        [
+          1,
+          9
+        ]
+      ],
+      "cases": [
+        {
+          "after": {
+            "edges": 500,
+            "equal": 1,
+            "large": 0,
+            "mean": 0.0341975122640508,
+            "straight": 21
+          },
+          "area": 100,
+          "before": {
+            "edges": 500,
+            "equal": 1,
+            "large": 0,
+            "mean": 0.0341975122640508,
+            "straight": 21
+          },
+          "changes": 0,
+          "exact_geometry": true,
+          "pair": [
+            1,
+            9
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 0,
+          "shape": 0,
+          "source_after": {
+            "exact": 9,
+            "strength": 10.7437812986792,
+            "witnessed": 11
+          },
+          "source_before": {
+            "exact": 9,
+            "strength": 10.7437812986792,
+            "witnessed": 11
+          },
+          "source_sha256": "0e92e9edd8c2458b8fba73458b545b4f82460d138456b27960dc58093506b8d6",
+          "visual_changes": 0
+        },
+        {
+          "after": {
+            "edges": 450,
+            "equal": 3,
+            "large": 0,
+            "mean": 0.0315995277642372,
+            "straight": 68
+          },
+          "area": 100,
+          "before": {
+            "edges": 450,
+            "equal": 3,
+            "large": 0,
+            "mean": 0.0316638292461604,
+            "straight": 68
+          },
+          "changes": 1,
+          "exact_geometry": true,
+          "pair": [
+            1,
+            9
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 0,
+          "shape": 1,
+          "source_after": {
+            "exact": 34,
+            "strength": 38.123094930797,
+            "witnessed": 38
+          },
+          "source_before": {
+            "exact": 32,
+            "strength": 36.0436533891171,
+            "witnessed": 36
+          },
+          "source_sha256": "0e92e9edd8c2458b8fba73458b545b4f82460d138456b27960dc58093506b8d6",
+          "visual_changes": 1
+        },
+        {
+          "after": {
+            "edges": 500,
+            "equal": 2,
+            "large": 0,
+            "mean": 0.0382070613424234,
+            "straight": 21
+          },
+          "area": 100,
+          "before": {
+            "edges": 500,
+            "equal": 2,
+            "large": 0,
+            "mean": 0.0382070613424234,
+            "straight": 21
+          },
+          "changes": 0,
+          "exact_geometry": true,
+          "pair": [
+            1,
+            9
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 1,
+          "shape": 0,
+          "source_after": {
+            "exact": 10,
+            "strength": 12.476649250079,
+            "witnessed": 13
+          },
+          "source_before": {
+            "exact": 10,
+            "strength": 12.476649250079,
+            "witnessed": 13
+          },
+          "source_sha256": "0e92e9edd8c2458b8fba73458b545b4f82460d138456b27960dc58093506b8d6",
+          "visual_changes": 0
+        },
+        {
+          "after": {
+            "edges": 450,
+            "equal": 4,
+            "large": 0,
+            "mean": 0.0361284916235456,
+            "straight": 68
+          },
+          "area": 100,
+          "before": {
+            "edges": 450,
+            "equal": 4,
+            "large": 0,
+            "mean": 0.0361284916235456,
+            "straight": 68
+          },
+          "changes": 0,
+          "exact_geometry": true,
+          "pair": [
+            1,
+            9
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 1,
+          "shape": 1,
+          "source_after": {
+            "exact": 34,
+            "strength": 38.8162421113569,
+            "witnessed": 39
+          },
+          "source_before": {
+            "exact": 34,
+            "strength": 38.8162421113569,
+            "witnessed": 39
+          },
+          "source_sha256": "0e92e9edd8c2458b8fba73458b545b4f82460d138456b27960dc58093506b8d6",
+          "visual_changes": 0
+        }
+      ]
+    },
+    {
+      "area": 130,
+      "sha": "caa6477b0de26fd6d695677b5c00d2e8488366a4888399c2c1f68497c055984c",
+      "pairs": [
+        [
+          2,
+          9
+        ]
+      ],
+      "cases": [
+        {
+          "after": {
+            "edges": 500,
+            "equal": 17,
+            "large": 60,
+            "mean": 0.0509108828425833,
+            "straight": 21
+          },
+          "area": 130,
+          "before": {
+            "edges": 500,
+            "equal": 17,
+            "large": 60,
+            "mean": 0.0509108828425833,
+            "straight": 21
+          },
+          "changes": 0,
+          "exact_geometry": true,
+          "pair": [
+            2,
+            9
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 0,
+          "shape": 0,
+          "source_after": {
+            "exact": 7,
+            "strength": 10.0506341181192,
+            "witnessed": 11
+          },
+          "source_before": {
+            "exact": 7,
+            "strength": 10.0506341181192,
+            "witnessed": 11
+          },
+          "source_sha256": "caa6477b0de26fd6d695677b5c00d2e8488366a4888399c2c1f68497c055984c",
+          "visual_changes": 0
+        },
+        {
+          "after": {
+            "edges": 450,
+            "equal": 57,
+            "large": 6,
+            "mean": 0.0469164077971109,
+            "straight": 68
+          },
+          "area": 130,
+          "before": {
+            "edges": 450,
+            "equal": 57,
+            "large": 6,
+            "mean": 0.0469164077971109,
+            "straight": 68
+          },
+          "changes": 0,
+          "exact_geometry": true,
+          "pair": [
+            2,
+            9
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 0,
+          "shape": 1,
+          "source_after": {
+            "exact": 22,
+            "strength": 26.3395928612779,
+            "witnessed": 27
+          },
+          "source_before": {
+            "exact": 22,
+            "strength": 26.3395928612779,
+            "witnessed": 27
+          },
+          "source_sha256": "caa6477b0de26fd6d695677b5c00d2e8488366a4888399c2c1f68497c055984c",
+          "visual_changes": 0
+        },
+        {
+          "after": {
+            "edges": 500,
+            "equal": 8,
+            "large": 52,
+            "mean": 0.0442126077342868,
+            "straight": 21
+          },
+          "area": 130,
+          "before": {
+            "edges": 500,
+            "equal": 8,
+            "large": 52,
+            "mean": 0.0442126077342868,
+            "straight": 21
+          },
+          "changes": 0,
+          "exact_geometry": true,
+          "pair": [
+            2,
+            9
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 1,
+          "shape": 0,
+          "source_after": {
+            "exact": 7,
+            "strength": 11.4369284792391,
+            "witnessed": 13
+          },
+          "source_before": {
+            "exact": 7,
+            "strength": 11.4369284792391,
+            "witnessed": 13
+          },
+          "source_sha256": "caa6477b0de26fd6d695677b5c00d2e8488366a4888399c2c1f68497c055984c",
+          "visual_changes": 0
+        },
+        {
+          "after": {
+            "edges": 450,
+            "equal": 21,
+            "large": 2,
+            "mean": 0.0380348013270969,
+            "straight": 68
+          },
+          "area": 130,
+          "before": {
+            "edges": 450,
+            "equal": 22,
+            "large": 2,
+            "mean": 0.0381423053015449,
+            "straight": 68
+          },
+          "changes": 1,
+          "exact_geometry": true,
+          "pair": [
+            2,
+            9
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 1,
+          "shape": 1,
+          "source_after": {
+            "exact": 15,
+            "strength": 23.6140373935577,
+            "witnessed": 24
+          },
+          "source_before": {
+            "exact": 14,
+            "strength": 20.7944154167984,
+            "witnessed": 23
+          },
+          "source_sha256": "caa6477b0de26fd6d695677b5c00d2e8488366a4888399c2c1f68497c055984c",
+          "visual_changes": 1
+        }
+      ]
+    },
+    {
+      "area": 143,
+      "sha": "c0c58de100318377a1149f5dea2dbeaa5b10f8c99649ba5ebf6ac8f6f85d77b3",
+      "pairs": [
+        [
+          0,
+          5
+        ]
+      ],
+      "cases": [
+        {
+          "after": {
+            "edges": 500,
+            "equal": 10,
+            "large": 0,
+            "mean": 0.0239619046554435,
+            "straight": 21
+          },
+          "area": 143,
+          "before": {
+            "edges": 500,
+            "equal": 16,
+            "large": 0,
+            "mean": 0.0240914654845838,
+            "straight": 21
+          },
+          "changes": 3,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            5
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 0,
+          "shape": 0,
+          "source_after": {
+            "exact": 48,
+            "strength": 55.9885736219385,
+            "witnessed": 48
+          },
+          "source_before": {
+            "exact": 45,
+            "strength": 52.8694113094188,
+            "witnessed": 45
+          },
+          "source_sha256": "c0c58de100318377a1149f5dea2dbeaa5b10f8c99649ba5ebf6ac8f6f85d77b3",
+          "visual_changes": 3
+        },
+        {
+          "after": {
+            "edges": 450,
+            "equal": 31,
+            "large": 0,
+            "mean": 0.0263293087973984,
+            "straight": 68
+          },
+          "area": 143,
+          "before": {
+            "edges": 450,
+            "equal": 31,
+            "large": 0,
+            "mean": 0.0263293087973984,
+            "straight": 68
+          },
+          "changes": 0,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            5
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 0,
+          "shape": 1,
+          "source_after": {
+            "exact": 17,
+            "strength": 19.6697451275607,
+            "witnessed": 19
+          },
+          "source_before": {
+            "exact": 17,
+            "strength": 19.6697451275607,
+            "witnessed": 19
+          },
+          "source_sha256": "c0c58de100318377a1149f5dea2dbeaa5b10f8c99649ba5ebf6ac8f6f85d77b3",
+          "visual_changes": 0
+        },
+        {
+          "after": {
+            "edges": 500,
+            "equal": 4,
+            "large": 0,
+            "mean": 0.0276901561052073,
+            "straight": 21
+          },
+          "area": 143,
+          "before": {
+            "edges": 500,
+            "equal": 4,
+            "large": 0,
+            "mean": 0.0276901561052073,
+            "straight": 21
+          },
+          "changes": 0,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            5
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 1,
+          "shape": 0,
+          "source_after": {
+            "exact": 51,
+            "strength": 62.6063053545167,
+            "witnessed": 54
+          },
+          "source_before": {
+            "exact": 51,
+            "strength": 62.6063053545167,
+            "witnessed": 54
+          },
+          "source_sha256": "c0c58de100318377a1149f5dea2dbeaa5b10f8c99649ba5ebf6ac8f6f85d77b3",
+          "visual_changes": 0
+        },
+        {
+          "after": {
+            "edges": 450,
+            "equal": 22,
+            "large": 0,
+            "mean": 0.0275820533108587,
+            "straight": 68
+          },
+          "area": 143,
+          "before": {
+            "edges": 450,
+            "equal": 22,
+            "large": 0,
+            "mean": 0.0275820533108587,
+            "straight": 68
+          },
+          "changes": 0,
+          "exact_geometry": true,
+          "pair": [
+            0,
+            5
+          ],
+          "pass": true,
+          "repeat": 0,
+          "reverse": 1,
+          "shape": 1,
+          "source_after": {
+            "exact": 28,
+            "strength": 30.3285769078422,
+            "witnessed": 28
+          },
+          "source_before": {
+            "exact": 28,
+            "strength": 30.3285769078422,
+            "witnessed": 28
+          },
+          "source_sha256": "c0c58de100318377a1149f5dea2dbeaa5b10f8c99649ba5ebf6ac8f6f85d77b3",
+          "visual_changes": 0
+        }
+      ]
+    }
+  ]
+}

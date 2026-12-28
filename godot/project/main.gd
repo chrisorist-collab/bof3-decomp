@@ -211,6 +211,7 @@ func _process(_delta: float) -> void:
 		pad = _private_battle_pad(pad)
 	else:
 		battle_input_revision = 0
+	if debug_panel and debug_panel.visible: pad=0
 	bridge.call("set_pad_buttons", pad)
 	var frame: Image = bridge.call("take_video_frame")
 	if frame == null:
@@ -252,7 +253,8 @@ func _toggle_debug() -> void:
 	if debug_panel.visible:
 		_close_debug()
 		return
-	debug_choice = 1 if online.area == OnlineSession.Protocol.AREA else 0
+	var destinations:Array[int]=online.debug_destinations()
+	debug_choice=(destinations.find(online.area)+1)%destinations.size()
 	latched_buttons = 0
 	bridge.call("online_debug", true)
 	debug_panel.show()
@@ -267,12 +269,14 @@ func _close_debug() -> void:
 func _handle_debug_input(bit: int) -> void:
 	consumed_pad |= 1 << bit
 	match bit:
-		4, 6:
-			debug_choice ^= 1
+		4:
+			debug_choice=posmod(debug_choice-1,online.debug_destinations().size())
+		6:
+			debug_choice=posmod(debug_choice+1,online.debug_destinations().size())
 		12:
 			_close_debug()
 		3, 14:
-			var destinations: Array = OnlineSession.Protocol.AREAS.keys()
+			var destinations:Array[int]=online.debug_destinations()
 			debug_destination = destinations[debug_choice]
 			_close_debug()
 
@@ -280,10 +284,10 @@ func _handle_debug_input(bit: int) -> void:
 func _update_online_panels() -> void:
 	if not online.id:
 		debug_destination = -1
-	elif debug_destination >= 0 and online.ready and not online.travel_pending and not online.native_visit_pending:
+	elif debug_destination >= 0:
 		var state: PackedInt32Array = bridge.call("online_snapshot")
-		if state[8] == OnlineSession.Protocol.Activity.FREE and not online.own_fight and not online.pending_fight:
-			online.request_travel(debug_destination)
+		if online.can_debug_travel(state):
+			online.request_travel(debug_destination,true)
 			debug_destination = -1
 	if debug_panel and debug_panel.visible:
 		if not online.id:
@@ -291,13 +295,18 @@ func _update_online_panels() -> void:
 		else:
 			var state: PackedInt32Array = bridge.call("online_snapshot")
 			var battle_id := maxi(online.own_fight, online.pending_fight)
-			var activities := ["Field", "Busy", "Battle", "Waiting to join", "Shared battle", "Debug inspection"]
+			var activities := ["Field", "Busy", "Battle", "Waiting to join", "Shared battle", "Debug inspection", "Scripted scene"]
 			debug_text.text = "ONLINE debug   |   Slot %d   |   AREA%03d.EMI\n" % [online.slot + 1, online.area]
 			debug_text.text += "Position %.2f, %.2f, %.2f   |   Facing %d\n" % [
 				state[1] / 65536.0, state[2] / 65536.0, state[3] / 65536.0, state[4]]
 			debug_text.text += "%s   |   Battle %s\n\n" % [activities[state[8]], str(battle_id) if battle_id else "—"]
-			debug_text.text += "Change Area\n%s AREA000.EMI   McNeil\n%s AREA009.EMI   Cedar Woods before Nue\n" % [
-				"›" if debug_choice == 0 else " ", "›" if debug_choice == 1 else " "]
+			debug_text.text += "Change Area\n"
+			var destinations:Array[int]=online.debug_destinations()
+			for index in destinations.size():
+				var id:int=destinations[index]
+				debug_text.text+="%s AREA%03d.EMI   %s\n"%[">" if debug_choice==index else " ",id,OnlineSession.Protocol.AREAS[id]]
+			if state[8]==OnlineSession.Protocol.Activity.SCRIPT:
+				debug_text.text += "\nEscaping restores the last saved checkpoint."
 			debug_text.text += "\nUp / Down    Confirm    F1 or Cancel to close"
 	if online.native_results or (not online.joined_fight and not online.shared_fight):
 		if battle_hint:

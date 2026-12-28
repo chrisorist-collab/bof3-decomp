@@ -1,0 +1,101 @@
+{
+  "format": "BOF3-NATIVE-GROUND-LOCAL-PHASE-1",
+  "areas": [
+    {
+      "area": 143,
+      "sha": "c0c58de100318377a1149f5dea2dbeaa5b10f8c99649ba5ebf6ac8f6f85d77b3",
+      "family": 0,
+      "pattern": [
+        139,
+        401,
+        765,
+        507
+      ]
+    },
+    {
+      "area": 124,
+      "sha": "7df4bb45721a1ec26e8e2a12b40ea3801dd96c2fa93485bc710aad31922d7f1a",
+      "family": 0,
+      "pattern": [
+        88,
+        52,
+        6,
+        8
+      ],
+      "local_art": true
+    },
+    {
+      "area": 124,
+      "sha": "7df4bb45721a1ec26e8e2a12b40ea3801dd96c2fa93485bc710aad31922d7f1a",
+      "family": 1,
+      "pattern": [
+        68,
+        115,
+        70,
+        96
+      ],
+      "local_art": true
+    },
+    {
+      "area": 117,
+      "sha": "eae481b811d132c5a1be46314188336ae703fa71e75d13a42c92b1faa9b5369e",
+      "family": 0,
+      "pattern": [
+        55,
+        73,
+        106,
+        46
+      ],
+      "local_art": true
+    },
+    {
+      "area": 118,
+      "sha": "0f97913b0cd28b6ab0a77af104cb7651642c04a3c6e9a34a1a5a0b5304f63027",
+      "family": 0,
+      "pattern": [
+        37,
+        19,
+        31,
+        34
+      ],
+      "local_art": true
+    },
+    {
+      "area": 118,
+      "sha": "0f97913b0cd28b6ab0a77af104cb7651642c04a3c6e9a34a1a5a0b5304f63027",
+      "family": 5,
+      "split_from": 0,
+      "pattern": [
+        674,
+        675,
+        678,
+        679
+      ],
+      "local_art": true
+    },
+    {
+      "area": 119,
+      "sha": "474c1d0aa6e0937f3a64ec5dcbf315bf5a644fa5bbc22b6b87200c023b0cb547",
+      "family": 0,
+      "pattern": [
+        9,
+        154,
+        87,
+        39
+      ],
+      "local_art": true
+    },
+    {
+      "area": 119,
+      "sha": "474c1d0aa6e0937f3a64ec5dcbf315bf5a644fa5bbc22b6b87200c023b0cb547",
+      "family": 1,
+      "pattern": [
+        364,
+        126,
+        358,
+        356
+      ],
+      "local_art": true
+    }
+  ]
+}

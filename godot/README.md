@@ -12,14 +12,17 @@ From the existing checkout, run:
 .\godot\scripts\Build-Windows.bat
 ```
 
-This discovers the installed MSVC toolchain and reuses the debug, release and Classic caches. Set BOF3_GODOT, BOF3_GODOT_TEMPLATE and BOF3_CLASSIC_ROOT if their installed paths differ from the sibling godot48/classic defaults. First-time Classic and Godot setup is described below. To build without replacing current use -StageOnly; pass -Media <your extracted disc directory> for the source archive/actor/weld checks. A successful candidate replaces the single ignored godot/build/current package; the previous package is not overwritten on a failed build. For initial integration run the full native regression separately before invoking Promote-Windows.ps1.
+This discovers the installed MSVC toolchain and reuses the debug, release and Classic caches. Set BOF3_GODOT, BOF3_GODOT_TEMPLATE and BOF3_CLASSIC_ROOT if their installed paths differ from the sibling godot48/classic defaults. First-time Classic and Godot setup is described below. To build without replacing current or the Godot editor DLLs use -StageOnly; pass -Media <your extracted disc directory> to configure the package. The build performs production script parsing and native host/editor smoke checks. Focused development regression scripts, benchmark maps and work folders are intentionally kept in the local development checkout, not distributed in main. A successful build replaces the single ignored godot/build/current package. The separate standalone editor builder does not rebuild the game or server.
 
 The current package contains:
-- Play BOF3.bat — native game (online or offline)
-- Start ONLINE Server.bat — same native executable in server mode
-- BOF3-Area-Editor-Preview.exe — independent AREA editor
+- Play BOF3.bat - native game (online or offline)
+- Start ONLINE Server.bat - normal server on port 7000
+- Start ONLINE Development Server.bat and Play BOF3 (Development).bat - optional F1 development travel
+- BOF3-Area-Editor-Preview.exe - independent AREA editor
+- Reference-only authored starter world and backwards-compatible account migration maps
 
-Use matching protocol 22 game/server/editor. No old build folders, compiled blobs, game assets, or personal state in Git. Read REPOSITORY-CONSOLIDATION.md for the workflow. The lower-level commands below are dependency/setup and historical integration reference; routine builds should use the single script above.
+Use matching protocol 92 game and server. Build products, game-disc media, user saves and local work are excluded from Git. The original disc is required. The new runtime can be opened through godot/project/project.godot using Godot as usual.
+
 ## Build the extension
 
 Requirements: Godot 4.8 stable, CMake 3.24+, Ninja, Python 3 and an x86-64 C++17 compiler. On Windows use an x64 Visual Studio Developer PowerShell (MSVC). On Linux use GCC or Clang. The first configure requires internet access to retrieve the verified godot-cpp source archive (10.0.1-stable, commit `7d69bf214ce5f4bd2a75ce9047f606bdd536e679`); subsequent builds reuse the local dependency. CMake FetchContent verifies the SHA-256 of the archive. The small binding profile accelerates the scaffold build; expand it only when later host features need more Godot classes.
@@ -186,8 +189,7 @@ client applies the equipment and genes when the round resolves.
 
 Use normal exits to move between areas and **Start** to enter search mode. F1
 also offers direct travel to the two test areas. If you choose a destination
-during another task, travel starts when field control returns. Press F1 again
-to cancel a queued trip.
+during ordinary menus or battles, travel starts when field control returns. For explicit F1 development travel, escape to the selected area by restoring the last acknowledged account checkpoint, retiring the transient scenario/event continuation and skipping the destination chapter entry trigger once. It never marks the abandoned script completed. Press F1 again to cancel a queued trip.
 
 The short test below loads the real module and expects Classic to reject invalid media. The full test uses a disc and also verifies RGB frame delivery from Classic's windowless software renderer. Run these commands in a fresh shell to keep the test overrides separate from normal play.
 
