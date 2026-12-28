@@ -200,6 +200,15 @@ MATCH static u8 Battle_PickTarget(void) {
     return Battle_PickRandomLivingSlot();
 }
 
+#ifdef BOF3_GODOT_ONLINE
+/* Preserve the retail random-ability table and target RNG. The realtime
+ * caster retains the original command's AP cost and recovery deadline. */
+MOD_HELPER u32 OnlineRt_NativeRandomAbility(void) {
+    u8 target = Battle_PickTarget();
+    return ((u32)g_Battle.action_id << 8) | target;
+}
+#endif
+
 /* once the overlay loader is ready, starts the selection sound from the pending slot's type byte and the
  * panel record, arms the panel state bytes and clears the scene stage counter.
  */

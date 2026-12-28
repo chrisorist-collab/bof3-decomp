@@ -8,7 +8,7 @@ function(bof3_add_godot_runtime)
   set(out "${BOF3_GODOT_RUNTIME_BIN}")
   # The hooks stay dormant in an ordinary Classic process. The hosted
   # provider activates them through the game module's versioned exchange.
-  target_sources(native_game PRIVATE "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/online_game.c")
+  target_sources(native_game PRIVATE "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/online_game.c" "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/realtime_combat.c" "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/realtime_native.c" "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/realtime_controls.c" "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/realtime_profile.c" "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/realtime_sync.c")
   target_compile_definitions(native_game PRIVATE BOF3_GODOT_ONLINE=1)
   add_library(bof3_runtime SHARED "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/runtime.cpp")
   target_compile_definitions(bof3_runtime PRIVATE BOF3_VERSION="${PROJECT_VERSION}")

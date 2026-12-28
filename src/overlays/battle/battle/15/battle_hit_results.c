@@ -1,5 +1,6 @@
 /* The result of a hit: the screen shake, the death touch, the damage flags and the damaged mark. */
 #include "battle_15.h"
+#include "hooks/online.h"
 
 #include "shared/Effect_ShakeScreen.inc.c"
 
@@ -255,6 +256,7 @@ MATCH void Battle_ApplyDamageFlags(u8 target_mask, u16 damage_flags) {
 MATCH void Battle_MarkDamaged(u8 target_mask) {
     s32 i;
     u8  index;
+    PORT(if (HOOK_ONLINE_RT_MARK_DAMAGED(target_mask)) return;)
 
     if (target_mask & 0xC0) {
         if (target_mask & 0x80) {

@@ -95,6 +95,11 @@ var recovering := false
 var fallback_loading := false
 var shared_fight := false
 var checkpoint_sent := 0
+var rt_intent_sent := 0
+var rt_journal_epoch := 0
+var rt_journal_tick := 0
+var rt_intent_queue: Array[PackedInt32Array] = []
+var rt_preparing := false
 var checkpoint_ack := 0
 var reconstructing := false
 var trace_sent := 0
@@ -234,7 +239,7 @@ func update() -> void:
 
 
 func _connect_to_server(now: int) -> void:
-	status = "Connecting to local ONLINE server…"
+	status = "Connecting to local ONLINE serverÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦"
 	host = ENetConnection.new()
 	if host.create_host(1, 2) != OK:
 		host = null
@@ -316,7 +321,7 @@ func _receive(packet: PackedInt32Array, now: int) -> void:
 				bridge.call("online_script_travel",area,last_save_image.slice(0x200))
 			else:
 				bridge.call("online_command", Command.TRAVEL, area)
-			status = "No safe spawn in the selected area. Returning to McNeil." if fallback_loading else "Entering %s…" % Protocol.AREAS.get(area,"Mount Glaus" if area==23 else "saved area")
+			status = "No safe spawn in the selected area. Returning to McNeil." if fallback_loading else "Entering %sÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦" % Protocol.AREAS.get(area,"Mount Glaus" if area==23 else "saved area")
 		Message.AREA_VISIT:
 			if native_visit_pending and packet[1] == visit + 1:
 				native_visit_pending = false
@@ -351,21 +356,29 @@ func _receive(packet: PackedInt32Array, now: int) -> void:
 		Message.BATTLE_CHECKPOINT:
 			if packet[1] == pending_fight and not reconstructing:
 				reconstructing = true
+				rt_preparing = packet[4] == 1
 				closing_replica = false
 				checkpoint_ack = 0
 				trace_received = 0
 				trace_consumed = 0
 				trace_buffer.clear()
 				bridge.call("online_replay_start", packet.slice(2))
-				status = "Preparing the battle…"
+				status = "Preparing the battleÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦"
+			elif packet[1] == pending_fight and rt_preparing and joined_fight and packet[4] == 2:
+				rt_preparing = false
+				bridge.call("online_replay_start",packet.slice(2))
+				status = ""
 		Message.BATTLE_TRACE:
 			if packet[1] == pending_fight and joined_fight and packet[2] == trace_received + 1:
-				var last := trace_received + ((packet.size() - 3) >> 1)
+				var last := trace_received + int((packet.size() - 3) / Protocol.TRACE_WORDS)
 				if last - trace_consumed > Protocol.TRACE_LIMIT:
 					_end_replica(Protocol.CloseReason.TIMEOUT)
 				else:
 					trace_received = last
 					trace_buffer.append_array(packet.slice(3))
+		Message.RT_INTENT:
+			if packet[1] == own_fight and shared_fight:
+				rt_intent_queue.append(packet.slice(2))
 		Message.COMMIT:
 			if packet[1] == own_fight or packet[1] == pending_fight:
 				persistence_fight=packet[1]
@@ -470,11 +483,20 @@ func _update_battle(snapshot: PackedInt32Array, now: int) -> void:
 			Protocol.send(server, packet)
 			snapshot_sent = state
 		next_battle_snapshot = now + 100
-	if own_fight and snapshot[15] == 1 and snapshot[69] != checkpoint_sent:
+	if own_fight and snapshot[69] and (snapshot[15] == 1 or (snapshot[85] and shared_fight)) and snapshot[69] != checkpoint_sent:
 		var packet := PackedInt32Array([Message.BATTLE_CHECKPOINT, own_fight])
 		packet.append_array(bridge.call("online_replay_setup"))
 		Protocol.send(server, packet)
 		checkpoint_sent = snapshot[69]
+	if shared_fight and not rt_intent_queue.is_empty():
+		if bridge.call("online_rt_receive",rt_intent_queue[0]):
+			rt_intent_queue.pop_front()
+	if shared_fight and snapshot[85]:
+		var journal:PackedInt32Array = bridge.call("online_rt_journal")
+		if journal.size()==Protocol.RT_JOURNAL_WORDS and journal[0]==checkpoint_sent and (journal[0]!=rt_journal_epoch or journal[1]>rt_journal_tick):
+			rt_journal_epoch=journal[0];rt_journal_tick=journal[1]
+			var receipt:=PackedInt32Array([Message.RT_JOURNAL,own_fight])
+			receipt.append_array(journal);Protocol.send(server,receipt)
 	if shared_fight and trace_sent < snapshot[70]:
 		var frames: PackedInt32Array = bridge.call("online_replay_read", trace_sent + 1)
 		if frames.is_empty():
@@ -484,7 +506,7 @@ func _update_battle(snapshot: PackedInt32Array, now: int) -> void:
 			var packet := PackedInt32Array([Message.BATTLE_TRACE, own_fight, trace_sent + 1])
 			packet.append_array(frames)
 			Protocol.send(server, packet)
-			trace_sent += frames.size() >> 1
+			trace_sent += int(frames.size() / Protocol.TRACE_WORDS)
 	# Flush the final combat trace before CLOSE. Both messages are reliable
 	# and ordered; after result entry the guest uses its own native input.
 	if not snapshot[13] and requested_open and own_fight and (not shared_fight or trace_sent >= snapshot[70]):
@@ -513,6 +535,11 @@ func _update_battle(snapshot: PackedInt32Array, now: int) -> void:
 		elif snapshot[69] == battle_snapshot[0] and snapshot[69] != checkpoint_ack:
 			checkpoint_ack = snapshot[69]
 			Protocol.send(server, PackedInt32Array([Message.ACK, pending_fight, checkpoint_ack]))
+	if joined_fight and snapshot[85] and snapshot[86] > 0 and snapshot[88] > rt_intent_sent:
+		rt_intent_sent = snapshot[88]
+		var request := PackedInt32Array([Message.RT_INTENT,pending_fight])
+		request.append_array(snapshot.slice(86,86+Protocol.RT_INTENT_WORDS))
+		Protocol.send(server,request)
 	if joined_fight and reconstructing:
 		_deliver_trace(snapshot[71] + snapshot[72])
 	_update_private_commands(snapshot)
@@ -525,7 +552,7 @@ func _update_battle(snapshot: PackedInt32Array, now: int) -> void:
 		packet.append(visit)
 		packet.append_array(bridge.call("online_profile"))
 		Protocol.send(server, packet)
-		status = "Waiting for the next turn…"
+		status = "Preparing to join the battleÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦"
 	if snapshot[11] > join_cancel:
 		join_cancel = snapshot[11]
 		if pending_fight and not joined_fight:
@@ -568,6 +595,11 @@ func _shared_battle_is(battle_id: int) -> bool:
 
 
 func _reset_command_round() -> void:
+	rt_intent_sent = 0
+	rt_journal_epoch = 0
+	rt_journal_tick = 0
+	rt_intent_queue.clear()
+	rt_preparing = false
 	command_round = 0
 	round_open_sent = 0
 	choice_sent = 0
@@ -578,7 +610,7 @@ func _reset_command_round() -> void:
 
 
 func _update_private_commands(snapshot: PackedInt32Array) -> void:
-	if terminal_reason or native_results or (not shared_fight and not joined_fight):
+	if snapshot[85] or terminal_reason or native_results or (not shared_fight and not joined_fight):
 		return
 	local_command_round = snapshot[74]
 	local_command_phase = snapshot[76]
@@ -614,10 +646,10 @@ func _end_replica(reason: int) -> void:
 
 func _deliver_trace(received: int) -> void:
 	if received > trace_consumed:
-		trace_buffer = trace_buffer.slice((received - trace_consumed) * 2)
+		trace_buffer = trace_buffer.slice((received - trace_consumed) * Protocol.TRACE_WORDS)
 		trace_consumed = received
 	if not trace_buffer.is_empty():
-		bridge.call("online_replay_push", trace_consumed + 1, trace_buffer.slice(0, Protocol.TRACE_BATCH * 2))
+		bridge.call("online_replay_push", trace_consumed + 1, trace_buffer.slice(0, Protocol.TRACE_BATCH * Protocol.TRACE_WORDS))
 
 
 func _record_pose(packet: PackedInt32Array, now: int) -> void:

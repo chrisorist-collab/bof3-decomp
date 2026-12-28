@@ -19,6 +19,20 @@ Z / X / A / S map to Cross / Circle / Square / Triangle.
 Q / W map to L1 / R1. 1 / 2 map to L2 / R2. 3 / 4 map to L3 / R3.
 Escape returns to disc selection. Use the window's Close button to exit.
 
+ONLINE real-time combat
+-----------------------
+Regular ONLINE encounters default to independent real-time action clocks.
+Cross / Square / Triangle (Z / A / S) activate the visible shortcut bank;
+L1 (Q) switches banks, R1 (W) opens the active combat menu. D-pad / arrows
+focus enemies or allies. Timed repeat Attack presses link up to three
+native strikes. Square assigns an action from the menu to a shortcut.
+Open the field MENU, then R1 Combat Mapping to configure shortcuts or
+toggle Style: Real time / Native turns. The choice is saved per character.
+Native turns retain Accession and other unqualified transformation
+variants; scripted encounters remain native. Offline New Game and Load
+Game retain the original turn-based combat. Both clients and the server
+must use the matching build.
+
 Memory cards
 ------------
 Classic reads and writes card1.mcr and card2.mcr under
@@ -29,7 +43,7 @@ in the shell before launching.
 The licenses folder contains the component notices.
 
 
-ONLINE current build (protocol 92)
+ONLINE current build (protocol 93)
 --------------------------------
 Use the current matching build for the server and both clients. Existing Milestone 4
 accounts use the same save format. Start the local server from the export

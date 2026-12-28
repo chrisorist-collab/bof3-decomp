@@ -1,5 +1,6 @@
 /* The start menu steps: new game defaults, the first steps and the command step 6. */
 #include "start_08.h"
+#include "hooks/online.h"
 
 static void Menu_StartOpenCharacterPanels(void);
 static s32  Menu_StartIsTileBlocked(void);
@@ -263,6 +264,7 @@ MATCH void Menu_StartChooseCampIcon(void) {
     u8    value;
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
+    PORT(if (HOOK_ONLINE_RT_FIELD_MENU()) return;)
     saved_work                      = SELF(void);
     g_UIPanelTasks[9].v.pick.cursor = (s8)g_MenuSelectRow;
     type                            = g_CampMenuIconTypes[(s8)g_MenuSelectRow];

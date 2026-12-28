@@ -274,3 +274,12 @@ MATCH void Battle_TurnEscapeWait(void) {
 MATCH void Battle_RunTurnActionAbility(void) {
     g_BattleTurnAbilityStepHandlers[g_Battle.ui_step]();
 }
+
+
+#ifdef BOF3_GODOT_ONLINE
+/* Native command routing crosses the retail overlay dispatch seam here. */
+MOD_HELPER unsigned OnlineRt_NativeForcedTarget(unsigned slot){
+    Battle_CommitCommand(slot);
+    return g_Battle.target_selector;
+}
+#endif

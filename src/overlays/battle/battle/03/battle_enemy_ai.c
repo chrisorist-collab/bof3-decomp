@@ -1,6 +1,7 @@
 /* The enemy actors: scripts, target choice and actions. */
 #include "battle_03.h"
 #include "platform/seams.h"
+#include "hooks/online.h"
 
 static void Battle_ChooseEnemyTarget(u8 enemy_index);
 static u8   Battle_PickEnemyTarget(u8 enemy_index);
@@ -429,7 +430,9 @@ MATCH u8 Battle_IsEnemyBlockedOnce(void) {
 
 /* func_801E31C8 */
 MATCH void Battle_DispatchEnemyMode(void) {
+    PORT(HOOK_ONLINE_RT_ACTOR_BEGIN(SELF(PartyMember)->slot);)
     g_BattleEnemyModeHandlers[SELF(PartyMember)->header.mode]();
+    PORT(HOOK_ONLINE_RT_ACTOR_END(SELF(PartyMember)->slot);)
 }
 
 /* func_801E320C */

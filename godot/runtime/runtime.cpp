@@ -45,7 +45,7 @@ struct Session {
   std::unique_ptr<machine::Machine> machine;
   std::optional<host::AudioOut> audio;
   std::optional<host::PacedLoop> loop;
-  decltype(&bof3_game_online_v10) exchange_online = nullptr;
+  decltype(&bof3_game_online_v14) exchange_online = nullptr;
   using InstallAsset = int (*)(int, int, const uint8_t *, size_t);
   InstallAsset install_asset = nullptr;
   using InstallSound = int (*)(int, int, int, const uint8_t *, size_t, const uint8_t *, size_t, const uint8_t *, size_t);
@@ -262,7 +262,7 @@ extern "C" int bof3_initialize_v1(const wchar_t *module, const wchar_t *disc,
     // The module loader retains its own reference until the machine shuts down.
     if (auto handle = host::OpenSharedLibrary(module, detail)) {
       s.exchange_online = reinterpret_cast<decltype(s.exchange_online)>(
-          host::FindSharedLibraryFunction(handle, "bof3_game_online_v10", detail));
+          host::FindSharedLibraryFunction(handle, "bof3_game_online_v14", detail));
       s.install_asset = reinterpret_cast<Session::InstallAsset>(
           host::FindSharedLibraryFunction(handle, "bof3_online_install_asset_v1", detail));
       s.install_sound = reinterpret_cast<Session::InstallSound>(
@@ -381,7 +381,7 @@ extern "C" int bof3_tick_v3(uint64_t *vsync, uint16_t pad, Bof3VideoFrame *frame
   }
 }
 
-extern "C" void bof3_online_exchange_v10(const Bof3OnlineInput *input, Bof3OnlineOutput *output) {
+extern "C" void bof3_online_exchange_v14(const Bof3OnlineInput *input, Bof3OnlineOutput *output) {
   if (!session) return;
   session->exchange_online(input, &session->online);
   *output = session->online;

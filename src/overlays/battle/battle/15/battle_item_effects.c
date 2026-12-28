@@ -720,3 +720,33 @@ Callback g_BattleItemEffects[BATTLE_ITEM_EFFECT_COUNT]              = {Battle_De
 s8       g_BattleSuperComboWeights[BATTLE_SUPER_COMBO_WEIGHT_COUNT] = {
     0x05, 0x05, 0x05, 0x04, 0x04, 0x04, 0x03, 0x03,
 };
+
+#ifdef BOF3_GODOT_ONLINE
+/* Classify recovery by the original effect dispatcher, including learned
+ * skill aliases and consumable/equipment aliases. The native ability/item
+ * tables can permit either-side targeting, but ONLINE recovery defaults to
+ * the caster unless a friendly actor is explicitly focused. */
+int OnlineRt_NativeRecoveryKind(unsigned action_type,unsigned id) {
+    Callback effect;
+    unsigned index;
+    if(action_type==BATTLE_ACTION_ABILITY) {
+        if(id>=ABILITY_COUNT)return 0;
+        index=g_BattleAbilityEffectIds[id];
+    }else if(action_type==BATTLE_ACTION_ITEM) {
+        static const unsigned sizes[4]={ITEM_COUNT,WEAPON_COUNT,ARMOR_COUNT,ACCESSORY_COUNT};
+        if((id>>8)>=4||(id&255u)>=sizes[id>>8])return 0;
+        index=g_BattleCategoryEffectIds[id>>8][id&255u];
+    }else return 0;
+    if(index>=BATTLE_ITEM_EFFECT_COUNT)return 0;
+    effect=g_BattleItemEffects[index];
+    if(effect==Battle_ReviveOneHP||effect==Battle_ReviveQuarterHP||effect==Battle_ReviveFullHP)return 2;
+    if(effect==Battle_ApplyHeal||effect==Battle_Heal20HP||effect==Battle_Heal40HP||
+       effect==Battle_Heal100HP||effect==Battle_HealFullHP||effect==Battle_CastHeal||
+       effect==Battle_Heal1HP||effect==Battle_Heal5HP||effect==Battle_Heal80HP||effect==Battle_Heal240HP||
+       effect==Battle_Heal5AP||effect==Battle_Heal20AP||effect==Battle_Heal40AP||effect==Battle_Heal100AP||
+       effect==Battle_FullRestore||effect==Battle_CurePoison||effect==Battle_ItemCurePoison||
+       effect==Battle_CureBlindness||effect==Battle_CurePetrification||effect==Battle_CureAilments||
+       effect==Battle_CureStatusChance||effect==Battle_CastCure||effect==Battle_CastRest)return 1;
+    return 0;
+}
+#endif

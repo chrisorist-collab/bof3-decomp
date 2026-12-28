@@ -94,7 +94,9 @@ MATCH static void Battle_DispatchPartyMode(void) {
     PartyMember* work = SELF(PartyMember);
 
     if (ACTOR_IN_USE(*work)) {
+        PORT(HOOK_ONLINE_RT_ACTOR_BEGIN(work->slot);)
         g_BattlePartyModeHandlers[work->header.mode]();
+        PORT(HOOK_ONLINE_RT_ACTOR_END(work->slot);)
     }
 }
 

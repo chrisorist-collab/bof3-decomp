@@ -31,6 +31,8 @@ void BOF3RuntimeNode::_bind_methods() {
   ClassDB::bind_method(D_METHOD("runtime_vsync"), &BOF3RuntimeNode::runtime_vsync);
   ClassDB::bind_method(D_METHOD("request_stop"), &BOF3RuntimeNode::request_stop);
   ClassDB::bind_method(D_METHOD("set_pad_buttons", "buttons"), &BOF3RuntimeNode::set_pad_buttons);
+  ClassDB::bind_method(D_METHOD("online_rt_journal"), &BOF3RuntimeNode::online_rt_journal);
+  ClassDB::bind_method(D_METHOD("online_rt_receive","intent"), &BOF3RuntimeNode::online_rt_receive);
   ClassDB::bind_method(D_METHOD("online_snapshot"), &BOF3RuntimeNode::online_snapshot);
   ClassDB::bind_method(D_METHOD("online_script_travel", "slot", "payload"), &BOF3RuntimeNode::online_script_travel);
   ClassDB::bind_method(D_METHOD("online_command", "command", "slot"), &BOF3RuntimeNode::online_command);
@@ -128,8 +130,8 @@ bool BOF3RuntimeNode::start_runtime(const String &disc) {
       GetProcAddress(library, "bof3_tick_v3"));
   const auto shutdown = reinterpret_cast<decltype(&bof3_shutdown_v1)>(
       GetProcAddress(library, "bof3_shutdown_v1"));
-  const auto exchange_online = reinterpret_cast<decltype(&bof3_online_exchange_v10)>(
-      GetProcAddress(library, "bof3_online_exchange_v10"));
+  const auto exchange_online = reinterpret_cast<decltype(&bof3_online_exchange_v14)>(
+      GetProcAddress(library, "bof3_online_exchange_v14"));
   const auto prepare_world = reinterpret_cast<decltype(&bof3_prepare_world_v2)>(
       GetProcAddress(library,"bof3_prepare_world_v2"));
   if (!init || !tick || !shutdown || !exchange_online || !prepare_world) {
@@ -167,6 +169,7 @@ bool BOF3RuntimeNode::start_runtime(const String &disc) {
         online_input.command = BOF3_ONLINE_NO_COMMAND;
         online_input.resolved_round = 0;
         online_input.replay_count = 0;
+        online_input.rt_intent[0] = 0;
           online_input.auth_key_count=0;online_input.auth_result=0;online_input.save_ack=0;
       }
       Bof3OnlineOutput output{};
@@ -215,7 +218,7 @@ void BOF3RuntimeNode::set_pad_buttons(int64_t buttons) {
 
 PackedInt32Array BOF3RuntimeNode::online_snapshot() {
   PackedInt32Array snapshot;
-  snapshot.resize(24 + BOF3_ONLINE_BATTLE_WORDS + BOF3_ONLINE_CHOICE_WORDS);
+  snapshot.resize(25 + BOF3_ONLINE_BATTLE_WORDS + BOF3_ONLINE_CHOICE_WORDS + BOF3_ONLINE_RT_INTENT_WORDS);
 #ifdef _WIN32
   const std::lock_guard<std::mutex> lock(online_mutex);
   snapshot.set(0, online_output.phase);
@@ -251,6 +254,8 @@ PackedInt32Array BOF3RuntimeNode::online_snapshot() {
   snapshot.set(82, online_output.selected_command.equipment_low);
   snapshot.set(83, online_output.selected_command.equipment_high);
   snapshot.set(84, online_output.selected_command.genes);
+  snapshot.set(85, online_output.rt_active);
+  for (int i=0;i<BOF3_ONLINE_RT_INTENT_WORDS;++i) snapshot.set(86+i,online_output.rt_intent[i]);
 #endif
   return snapshot;
 }
@@ -429,11 +434,16 @@ PackedInt32Array BOF3RuntimeNode::online_replay_read(int64_t first) {
   const int64_t last = online_output.replay_recorded;
   if (first <= 0 || first > last || last - first >= BOF3_ONLINE_REPLAY_WINDOW) return frames;
   const int count = static_cast<int>(std::min(last - first + 1, int64_t{BOF3_ONLINE_REPLAY_BATCH}));
-  frames.resize(count * 2);
+  frames.resize(count * BOF3_ONLINE_REPLAY_FRAME_WORDS);
   for (int i = 0; i < count; ++i) {
     const auto &frame = online_output.replay_frames[(first + i - 1) % BOF3_ONLINE_REPLAY_WINDOW];
-    frames.set(i * 2, static_cast<int32_t>(frame.pad));
-    frames.set(i * 2 + 1, static_cast<int32_t>(frame.flags));
+    const int offset=i*BOF3_ONLINE_REPLAY_FRAME_WORDS;
+    frames.set(offset, static_cast<int32_t>(frame.pad));
+    frames.set(offset+1, static_cast<int32_t>(frame.flags));
+    for(int slot=0;slot<2;++slot)for(int word=0;word<4;++word)
+      frames.set(offset+2+slot*4+word,static_cast<int32_t>(frame.rt_action[slot][word]));
+    frames.set(offset+10,static_cast<int32_t>(frame.rt_hash));
+    for(int e=0;e<BOF3_ONLINE_RT_ENEMIES;++e)frames.set(offset+11+e,static_cast<int32_t>(frame.rt_enemy[e]));
   }
 #endif
   return frames;
@@ -450,13 +460,20 @@ void BOF3RuntimeNode::online_replay_start(const PackedInt32Array &setup) {
 
 void BOF3RuntimeNode::online_replay_push(int64_t first, const PackedInt32Array &frames) {
 #ifdef _WIN32
-  if (first <= 0 || first > INT32_MAX || frames.size() % 2 || frames.size() > BOF3_ONLINE_REPLAY_BATCH * 2) return;
+  if (first <= 0 || first > INT32_MAX || frames.size() % BOF3_ONLINE_REPLAY_FRAME_WORDS || frames.size() > BOF3_ONLINE_REPLAY_BATCH * BOF3_ONLINE_REPLAY_FRAME_WORDS) return;
   const std::lock_guard<std::mutex> lock(online_mutex);
   if (online_input.replay_count != 0) return;
   online_input.replay_first = static_cast<int32_t>(first);
-  online_input.replay_count = frames.size() / 2;
+  online_input.replay_count = frames.size() / BOF3_ONLINE_REPLAY_FRAME_WORDS;
   for (int i = 0; i < online_input.replay_count; ++i) {
-    online_input.replay_frames[i] = {static_cast<uint32_t>(frames[i * 2]), static_cast<uint32_t>(frames[i * 2 + 1])};
+    auto &frame=online_input.replay_frames[i];
+    const int offset=i*BOF3_ONLINE_REPLAY_FRAME_WORDS;
+    frame.pad=static_cast<uint32_t>(frames[offset]);
+    frame.flags=static_cast<uint32_t>(frames[offset+1]);
+    for(int slot=0;slot<2;++slot)for(int word=0;word<4;++word)
+      frame.rt_action[slot][word]=static_cast<uint32_t>(frames[offset+2+slot*4+word]);
+    frame.rt_hash=static_cast<uint32_t>(frames[offset+10]);
+    for(int e=0;e<BOF3_ONLINE_RT_ENEMIES;++e)frame.rt_enemy[e]=static_cast<uint32_t>(frames[offset+11+e]);
   }
 #endif
 }
@@ -523,6 +540,28 @@ BOF3RuntimeNode::~BOF3RuntimeNode() {
 #ifdef _WIN32
   stop = true;
   finish();
+#endif
+}
+
+PackedInt32Array BOF3RuntimeNode::online_rt_journal(){
+  PackedInt32Array result;
+#ifdef _WIN32
+  const std::lock_guard<std::mutex> lock(online_mutex);
+  if(!online_output.rt_guest_journal[0])return result;
+  result.resize(BOF3_ONLINE_RT_JOURNAL_WORDS);
+  for(int i=0;i<BOF3_ONLINE_RT_JOURNAL_WORDS;++i)result.set(i,online_output.rt_guest_journal[i]);
+#endif
+  return result;
+}
+bool BOF3RuntimeNode::online_rt_receive(const PackedInt32Array &intent) {
+#ifdef _WIN32
+  if(intent.size()!=BOF3_ONLINE_RT_INTENT_WORDS||intent[0]<=0)return false;
+  const std::lock_guard<std::mutex> lock(online_mutex);
+  if(online_input.rt_intent[0])return false;
+  for(int i=0;i<BOF3_ONLINE_RT_INTENT_WORDS;++i)online_input.rt_intent[i]=intent[i];
+  return true;
+#else
+  return false;
 #endif
 }
 

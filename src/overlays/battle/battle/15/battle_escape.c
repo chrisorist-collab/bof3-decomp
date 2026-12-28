@@ -319,3 +319,16 @@ u8 g_BattleAbilityEffectIds[BATTLE_ACTION_SELECTION_COUNT] = {
     0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x73, 0x5B, 0x1A, 0x1B, 0x72, 0x68, 0x00, 0x00, 0x10,
     0x00, 0x00, 0x42, 0x42, 0x40, 0x42, 0x04, 0x40, 0x42, 0x1B, 0x7C, 0x7C, 0x00, 0x00, 0x00, 0x00,
 };
+
+
+#ifdef BOF3_GODOT_ONLINE
+/* Original battle escape probability and original successful field-scroll
+ * pipeline, separated so a failed real-time attempt does not pause everyone. */
+MOD_HELPER int OnlineRt_NativeEscapeRoll(void){
+    u8 previous=g_Battle.ui_step;
+    int success;
+    g_Battle.ui_step=0;Battle_TryEscape();
+    success=g_Battle.ui_step==2;g_Battle.ui_step=previous;return success;
+}
+MOD_HELPER void OnlineRt_NativeEscapePresentation(void){Battle_RunEscapeCommand();}
+#endif

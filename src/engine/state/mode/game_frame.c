@@ -20,6 +20,7 @@ MATCH void Game_MenuUpdateFrame(void) {
     Game_ScenarioUpdate();
     Menu_DispatchStep();
     UI_PanelUpdateTasks();
+    PORT(HOOK_ONLINE_RT_DRAW_FIELD_MAPPING();)
 }
 
 /* func_80199398 */

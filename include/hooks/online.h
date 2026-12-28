@@ -53,6 +53,26 @@ void Online_LoadingFrame(void);
 int Online_EncountersBlocked(void);
 struct BattleEffect;
 int Online_BattleDispatch(struct BattleEffect* effects);
+int OnlineRt_Active(void);
+int OnlineRt_TryBegin(int host_selected);
+int OnlineRt_LegacyTurnsRequested(void);
+int OnlineRt_CanSnapshot(void);
+void OnlineRt_SetBoundaryRequested(int pending);
+unsigned OnlineRt_ExportState(u32 *words,unsigned capacity);
+int OnlineRt_ImportState(const u32 *words,unsigned count,unsigned local_slot);
+int OnlineRt_AddParticipant(unsigned slot);
+int OnlineRt_RemoveParticipant(unsigned slot);
+void OnlineRt_Frame(void);
+void OnlineRt_Reset(void);
+void OnlineRt_ActorBegin(unsigned slot);
+void OnlineRt_ActorEnd(unsigned slot);
+int OnlineRt_MarkDamaged(unsigned target);
+void OnlineRt_EffectAlloc(unsigned slot);
+int OnlineRt_EffectBegin(unsigned slot);
+void OnlineRt_EffectEnd(unsigned slot,unsigned live);
+void OnlineRt_DrawHud(void);
+int OnlineRt_FieldMapMenu(void);
+void OnlineRt_DrawFieldMapping(void);
 int Online_BattlePadBegin(struct BattleEffect* effects);
 int Online_BattleHoldPresentation(void);
 void Online_BattlePadEnd(void);
@@ -108,6 +128,15 @@ void Online_DrawFieldSprite(void);
   #define HOOK_ONLINE_DEBUG_SCENARIO_ENTRY() Online_DebugScenarioEntry()
   #define HOOK_ONLINE_LOADING_FRAME()     Online_LoadingFrame()
   #define HOOK_ONLINE_ENCOUNTERS_BLOCKED() Online_EncountersBlocked()
+  #define HOOK_ONLINE_RT_DRAW_HUD() OnlineRt_DrawHud()
+  #define HOOK_ONLINE_RT_FIELD_MENU() OnlineRt_FieldMapMenu()
+  #define HOOK_ONLINE_RT_DRAW_FIELD_MAPPING() OnlineRt_DrawFieldMapping()
+  #define HOOK_ONLINE_RT_ACTOR_BEGIN(slot) OnlineRt_ActorBegin(slot)
+  #define HOOK_ONLINE_RT_ACTOR_END(slot) OnlineRt_ActorEnd(slot)
+  #define HOOK_ONLINE_RT_MARK_DAMAGED(target) OnlineRt_MarkDamaged(target)
+  #define HOOK_ONLINE_RT_EFFECT_ALLOC(slot) OnlineRt_EffectAlloc(slot)
+  #define HOOK_ONLINE_RT_EFFECT_BEGIN(slot) OnlineRt_EffectBegin(slot)
+  #define HOOK_ONLINE_RT_EFFECT_END(slot,live) OnlineRt_EffectEnd(slot,live)
   #define HOOK_ONLINE_BATTLE_DISPATCH(effects) Online_BattleDispatch(effects)
   #define HOOK_ONLINE_BATTLE_PAD_BEGIN(effects)   Online_BattlePadBegin(effects)
   #define HOOK_ONLINE_HOLD_PRESENTATION()  Online_BattleHoldPresentation()
@@ -150,6 +179,15 @@ void Online_DrawFieldSprite(void);
   #define HOOK_ONLINE_DEBUG_SCENARIO_ENTRY() 0
   #define HOOK_ONLINE_LOADING_FRAME()     ((void)0)
   #define HOOK_ONLINE_ENCOUNTERS_BLOCKED() 0
+  #define HOOK_ONLINE_RT_DRAW_HUD() ((void)0)
+  #define HOOK_ONLINE_RT_FIELD_MENU() 0
+  #define HOOK_ONLINE_RT_DRAW_FIELD_MAPPING() ((void)0)
+  #define HOOK_ONLINE_RT_ACTOR_BEGIN(slot) ((void)0)
+  #define HOOK_ONLINE_RT_ACTOR_END(slot) ((void)0)
+  #define HOOK_ONLINE_RT_MARK_DAMAGED(target) 0
+  #define HOOK_ONLINE_RT_EFFECT_ALLOC(slot) ((void)0)
+  #define HOOK_ONLINE_RT_EFFECT_BEGIN(slot) 1
+  #define HOOK_ONLINE_RT_EFFECT_END(slot,live) ((void)0)
   #define HOOK_ONLINE_BATTLE_DISPATCH(effects) 1
   #define HOOK_ONLINE_BATTLE_PAD_BEGIN(effects)   1
   #define HOOK_ONLINE_HOLD_PRESENTATION()  0

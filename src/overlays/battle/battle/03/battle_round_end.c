@@ -1000,3 +1000,75 @@ MATCH void Battle_WaitVoiceSlots(void) {
         g_Battle.flags &= 0xFFF7;
     }
 }
+
+
+#ifdef BOF3_GODOT_ONLINE
+/* Real-time uses the exact native status/gear rules on an individual clock
+ * (120 native ticks in the initial balance pass), without running the global
+ * round-end state machine. The HP-change actor still applies the result. */
+MOD_HELPER int OnlineRt_NativePeriodic(unsigned slot,unsigned passive){
+    BattleTurn *turn;
+    u16 *status;
+    s16 delta=0;
+    if(slot>=COMBATANT_COUNT||Battle_GetActionLock((u8)slot))return 0;
+    if(slot<3){turn=&g_Game.members[slot].u.turn;status=&g_Game.members[slot].chr.status;}
+    else{turn=&ENEMY_COMBATANT(slot).turn;status=&ENEMY_COMBATANT(slot).status;}
+    if(!passive){
+        /* Per-actor counterpart of native Battle_TickCountdowns and
+         * Battle_EndRound. Charge/Berserk expiry applies the retail lethal HP
+         * change through the normal reaction step, rather than a fake KO. */
+        if(turn->action_flags.value&BATTLER_ACTION_CHARGING){
+            if(slot<3){
+                PartyMember *p=&g_Game.members[slot];
+                if(p->charge_counter<3)++p->charge_counter;
+                if(p->charge_counter==3){
+                    p->charge_counter=0;turn->action_flags.value&=~BATTLER_ACTION_CHARGING;
+                    return p->chr.hp;
+                }
+            }else{
+                EnemyBattler *e=&ENEMY_COMBATANT(slot);
+                if(e->berserk_counter<3)++e->berserk_counter;
+                if(e->berserk_counter==3){
+                    e->berserk_counter=0;turn->action_flags.value&=~BATTLER_ACTION_CHARGING;
+                    return e->hp;
+                }
+            }
+        }
+        if(slot<3&&(*status&STATUS_EGG)){
+            PartyMember *p=&g_Game.members[slot];
+            if(p->status_counter<6)++p->status_counter;
+            if(p->status_counter==5){
+                p->status_counter=0;p->chr.hp=p->chr.stats.max_hp;p->chr.ap=p->chr.stats.max_ap;
+                p->chr.willpower=p->chr.stats.willpower;Battle_CureStatus(slot,0x8ffu);
+            }
+        }
+        if(*status&STATUS_SLEEPING){
+            if(Battle_RollStatusRecovery(slot)){turn->counter=0;*status&=~STATUS_SLEEPING;}
+            else if(turn->counter<255)turn->counter++;
+        }
+        if(*status&STATUS_CONFUSED){
+            if(Battle_RollStatusRecovery(slot)){turn->counter=0;*status&=~STATUS_CONFUSED;}
+            else if(turn->counter<255)turn->counter++;
+        }
+        if(*status&STATUS_POISONED){
+            turn->hp_change=0;Battle_SetPoisonDamage(slot);return turn->hp_change;
+        }
+        return 0;
+    }
+    if(slot<3){
+        Character *c=&g_Game.members[slot].chr;
+        if(g_SaveData.party.formation==5)delta--;
+        if(c->character_id==CHAR_ID_PECO)delta-=(c->stats.max_hp+10)/20;
+        if((c->character_id==CHAR_ID_RYU_ADULT||c->character_id==CHAR_ID_RYU_YOUNG)&&
+           (turn->action_flags.value&BATTLER_ACTION_DRAGON_FORM)&&g_Battle.dragon_form==0x12)delta-=(c->stats.max_hp+10)/20;
+        if(c->equip.weapon==WEAPON_BEAST_SPEAR){delta+=(c->stats.max_hp+10)/20;if(delta>=c->hp)delta=c->hp-1;}
+        if(c->equip.armor==ARMOR_LIFE_ARMOR)delta--;
+        if(c->equip.accessories[0]==ACCESSORY_CUPIDS_LYRE)delta--;
+        if(c->equip.accessories[1]==ACCESSORY_CUPIDS_LYRE)delta--;
+        if(c->equip.accessories[0]==ACCESSORY_IVORY_CHARM)delta--;
+        if(c->equip.accessories[1]==ACCESSORY_IVORY_CHARM)delta--;
+        if(*status&STATUS_UNK_0)delta-=c->stats.max_hp>>1;
+    }else if(*status&STATUS_UNK_0)delta=-(ENEMY_COMBATANT(slot).stats.max_hp>>1);
+    return delta;
+}
+#endif

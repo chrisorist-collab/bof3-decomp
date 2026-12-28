@@ -40,6 +40,9 @@ class Fight:
 	var committed := false
 	var snapshot := PackedInt32Array()
 	var checkpoint_revision := 0
+	var realtime := false
+	var realtime_live := false
+	var realtime_sequence := 0
 	var trace_frame := 0
 	var command_round := 0
 	var command_deadline := 0
@@ -221,7 +224,7 @@ func _receive(peer: ENetPacketPeer, packet: PackedInt32Array, now: int) -> void:
 				fight.deadline = 0
 				players[fight.owner].save_fight=packet[1]
 				players[peer].save_fight=packet[1]
-				save_batches[packet[1]]={"host":fight.owner,"id":Crypto.new().generate_random_bytes(16).hex_encode(),"peers":[fight.owner,peer],"key":"","pending":{},"round":0,"last_round":0}
+				save_batches[packet[1]]={"host":fight.owner,"id":Crypto.new().generate_random_bytes(16).hex_encode(),"peers":[fight.owner,peer],"key":"","pending":{},"round":0,"last_round":0,"realtime":fight.realtime,"rt_ticks":{},"rt_journal":PackedInt32Array()}
 				Protocol.send(fight.owner, PackedInt32Array([Message.COMMIT, packet[1], packet[2]]))
 				Protocol.send(peer, PackedInt32Array([Message.COMMIT, packet[1], packet[2]]))
 		Message.ROUND_OPEN:
@@ -230,17 +233,35 @@ func _receive(peer: ENetPacketPeer, packet: PackedInt32Array, now: int) -> void:
 			_accept_round_choice(peer, packet, now)
 		Message.BATTLE_CHECKPOINT:
 			var fight := fights.get(packet[1]) as Fight
-			if (fight and fight.owner == peer and fight.guest and not fight.committed
-					and packet[2] > 0 and not fight.checkpoint_revision and packet[3] == player.area):
-				fight.checkpoint_revision = packet[2]
-				Protocol.send(fight.guest, packet)
+			if (fight and fight.owner == peer and fight.guest and packet[2] > 0 and packet[3] == player.area):
+				if not fight.committed and not fight.checkpoint_revision and packet[4] in [0,1]:
+					fight.checkpoint_revision = packet[2]
+					fight.realtime = packet[4] == 1
+					Protocol.send(fight.guest, packet)
+				elif fight.committed and fight.realtime and not fight.realtime_live and packet[4] == 2 and packet[2] > fight.checkpoint_revision:
+					fight.checkpoint_revision = packet[2]
+					fight.realtime_live = true
+					Protocol.send(fight.guest, packet)
 		Message.BATTLE_TRACE:
 			var fight := fights.get(packet[1]) as Fight
 			if (fight and fight.owner == peer and fight.guest and fight.committed
-					and fight.command_round and not fight.choices[0].is_empty() and not fight.choices[1].is_empty()
+					and (fight.realtime_live or (fight.command_round and not fight.choices[0].is_empty() and not fight.choices[1].is_empty()))
 					and packet[2] == fight.trace_frame + 1):
-				fight.trace_frame += (packet.size() - 3) >> 1
+				fight.trace_frame += int((packet.size() - 3) / Protocol.TRACE_WORDS)
 				Protocol.send(fight.guest, packet)
+		Message.RT_JOURNAL:
+			var fight:=fights.get(packet[1]) as Fight
+			var batch:Dictionary=save_batches.get(packet[1],{})
+			if fight and fight.owner==peer and fight.realtime_live and not batch.is_empty() and packet[2]==fight.checkpoint_revision and packet[3]>0:
+				var previous:PackedInt32Array=batch.rt_journal
+				if previous.is_empty() or packet[3]>previous[1]:
+					batch.rt_journal=packet.slice(2)
+		Message.RT_INTENT:
+			var fight := fights.get(packet[1]) as Fight
+			if (fight and fight.committed and fight.realtime_live and fight.guest == peer
+					and packet[2] == fight.checkpoint_revision and packet[4] > fight.realtime_sequence):
+				fight.realtime_sequence = packet[4]
+				Protocol.send(fight.owner, packet)
 		Message.CLOSE:
 			var fight := fights.get(packet[1]) as Fight
 			if fight and fight.owner == peer:
@@ -363,6 +384,8 @@ func _join_fight(peer: ENetPacketPeer, player: Player, packet: PackedInt32Array)
 			var profile:=data.slice(offset,offset+Accounts.Card.CHAR_SIZE)
 			profile.append_array(data.slice(0xc70,0xc74))
 			profile.append_array(data.slice(0x774,0xb74))
+			profile.append_array(data.slice(0x6a8,0x6c8))
+			profile.append_array(data.slice(0xb94,0xc14))
 			var authoritative:=Protocol.blob(profile,Protocol.PROFILE_WORDS*4)
 			if Protocol.profile_identity(authoritative)!=player.identity:
 				Protocol.send(peer,PackedInt32Array([Message.CLOSE,packet[2],Protocol.CloseReason.REJECTED]));return
@@ -374,6 +397,9 @@ func _join_fight(peer: ENetPacketPeer, player: Player, packet: PackedInt32Array)
 			fight.snapshot.clear()
 			fight.revision = 0
 			fight.checkpoint_revision = 0
+			fight.realtime = false
+			fight.realtime_live = false
+			fight.realtime_sequence = 0
 			fight.trace_frame = 0
 			_advertise(packet[2])
 			var offer := PackedInt32Array([Message.OFFER, packet[2]])
@@ -413,7 +439,7 @@ func _record_battle(peer: ENetPacketPeer, packet: PackedInt32Array, now: int) ->
 
 func _open_command_round(peer: ENetPacketPeer, packet: PackedInt32Array) -> void:
 	var fight := fights.get(packet[1]) as Fight
-	if not fight or fight.owner != peer or not fight.committed or packet[2] != fight.command_round + 1 or packet[3] not in range(4):
+	if not fight or fight.realtime or fight.owner != peer or not fight.committed or packet[2] != fight.command_round + 1 or packet[3] not in range(4):
 		return
 	if fight.command_round and (fight.choices[0].is_empty() or fight.choices[1].is_empty()):
 		return
@@ -540,7 +566,7 @@ func _auth(peer: ENetPacketPeer, player: Player, packet: PackedInt32Array, now: 
 	Protocol.send(peer,Protocol.auth_reply(0,0,0,"",PackedByteArray(),result.error,PackedByteArray()))
 
 func _save(peer: ENetPacketPeer, player: Player, packet: PackedInt32Array) -> void:
-	if player.account.is_empty() or player.slot<0 or packet[1]<0 or packet[2]<=0 or packet[3]<0 or packet[4]<0 or packet[5] not in [0,1,2]: return
+	if player.account.is_empty() or player.slot<0 or packet[1]<0 or packet[2]<=0 or packet[3]<0 or packet[4]<0 or packet[5] not in [0,1,2,3]: return
 	if packet[2]==player.last_save_sequence:
 		Protocol.send(peer,PackedInt32Array([Message.SAVE_ACK,player.revision,packet[2],0]));return
 	if packet[2]<player.last_save_sequence: return
@@ -557,6 +583,22 @@ func _save(peer: ENetPacketPeer, player: Player, packet: PackedInt32Array) -> vo
 		elif player.save_fight:
 			# No field checkpoint until the final shared outcome is committed.
 			return
+	if packet[5]==3:
+		if player.activity not in [Protocol.Activity.BATTLE,Protocol.Activity.GUEST] and not player.save_fight:return
+		if fid:
+			var real_batch:Dictionary=save_batches.get(fid,{})
+			if not real_batch.is_empty():
+				if not real_batch.get("realtime",false) or not peer in real_batch.peers or fid!=player.save_fight:return
+				if packet[4]<int(real_batch.rt_ticks.get(peer,0)):return
+				if peer!=real_batch.host:
+					var saved:=accounts.load_card(player.account,world_digest)
+					if saved.has("error") or not Accounts.Card.guest_no_loot(saved.image.slice(0x200),image.slice(0x200)):
+						Protocol.send(peer,PackedInt32Array([Message.SAVE_ACK,player.revision,packet[2],1]));return
+				if _commit_updates({peer:update}):real_batch.rt_ticks[peer]=packet[4]
+				return
+			elif player.save_fight:return
+		_commit_updates({peer:update})
+		return
 	if fid:
 		var batch: Dictionary=save_batches.get(fid,{})
 		if batch.is_empty() or not peer in batch.peers or fid!=player.save_fight or packet[5]==0 or packet[4]!=batch.round: return
@@ -603,12 +645,41 @@ func _commit_batch(fid: int) -> void:
 			if players.has(peer): players[peer].save_fight=0
 		save_batches.erase(fid)
 
+func _recover_guest_journal(peer:ENetPacketPeer,batch:Dictionary)->void:
+	if not batch.get("realtime",false) or peer==batch.host:return
+	var journal:PackedInt32Array=batch.rt_journal
+	if journal.size()!=Protocol.RT_JOURNAL_WORDS or journal[1]<=int(batch.rt_ticks.get(peer,0)):return
+	var player:=players[peer]
+	var saved:=accounts.load_card(player.account,world_digest)
+	if saved.has("error"):return
+	var image:PackedByteArray=saved.image.duplicate()
+	var before:=image.slice(0x200)
+	var data:=before.duplicate()
+	var leader:=Accounts.Card.leader_offset(data)
+	if leader<0 or data[leader+5]!=journal[2] or journal[3]<0 or journal[3]>data.decode_u16(leader+0x1c) or journal[4]<0 or journal[4]>data.decode_u16(leader+0x1e) or journal[5]<0 or journal[5]>65535 or journal[6]<0 or journal[6]>255:return
+	data.encode_u16(leader+20,maxi(1,journal[3]));data.encode_u16(leader+22,journal[4])
+	data.encode_u16(leader+12,journal[5] & ~(1<<14) if journal[3]==0 else journal[5]);data[leader+24]=journal[6]
+	var inventory:=Protocol.unblob(journal.slice(7))
+	for i in 1024:data[0x774+i]=inventory[i]
+	for i in 40:data[leader+0x5c+i]=inventory[1024+i]
+	for i in 32:data[0x6a8+i]=inventory[1064+i]
+	for i in 128:data[0xb94+i]=inventory[1096+i]
+	data.encode_u16(0x70,0)
+	data.encode_u16(0x70,Accounts.Card.checksum(data,0,data.size()))
+	if not Accounts.Card.guest_no_loot(before,data):return
+	for i in data.size():image[0x200+i]=data[i]
+	var update:={"id":player.account,"base":saved.revision,"image":image,"result":batch.id+":departure:"+str(journal[1]),"world":world_digest}
+	var result:=accounts.commit([update])
+	if not result.has("error"):
+		player.revision=result.revisions[player.account]
+		print("BOF3_RT_GUEST_JOURNAL_RECOVERED tick=",journal[1]," revision=",player.revision," hp=",journal[3]," ap=",journal[4])
 func _save_departure(peer: ENetPacketPeer) -> void:
 	if not players.has(peer): return
 	var fid:=players[peer].save_fight
 	if not fid: return
 	var batch: Dictionary=save_batches.get(fid,{})
 	if batch.is_empty(): return
+	_recover_guest_journal(peer,batch)
 	batch.peers.erase(peer)
 	# An unacknowledged incomplete shared round is discarded for the departing account.
 	batch.pending.erase(peer)

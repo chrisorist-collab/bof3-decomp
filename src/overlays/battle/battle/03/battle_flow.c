@@ -37,6 +37,7 @@ MATCH void Battle_Update(void) {
     GFX_PaletteUpdateAnimations();
     Actor_PaletteFadesApply();
     UI_PanelUpdateTasks();
+    PORT(HOOK_ONLINE_RT_DRAW_HUD();)
     Area_SceneDraw();
     HOOK_ONLINE_BATTLE_PAD_END();
 }

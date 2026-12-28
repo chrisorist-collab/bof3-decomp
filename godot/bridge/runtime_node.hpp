@@ -62,6 +62,8 @@ public:
   bool start_runtime(const String &disc);
   void request_stop();
   void set_pad_buttons(int64_t buttons);
+  PackedInt32Array online_rt_journal();
+  bool online_rt_receive(const PackedInt32Array &intent);
   PackedInt32Array online_snapshot();
   void online_command(int64_t command, int64_t slot);
   void online_script_travel(int64_t slot, const PackedByteArray &payload);

@@ -49,11 +49,15 @@ enum Bof3OnlineActivity {
 };
 
 #define BOF3_ONLINE_BATTLE_WORDS 53
-#define BOF3_ONLINE_REPLAY_SETUP_WORDS 960
+#define BOF3_ONLINE_REPLAY_SETUP_WORDS 8192
+#define BOF3_ONLINE_RT_ENEMIES 8
+#define BOF3_ONLINE_REPLAY_FRAME_WORDS (11 + BOF3_ONLINE_RT_ENEMIES)
+#define BOF3_ONLINE_RT_INTENT_WORDS 7
+#define BOF3_ONLINE_RT_JOURNAL_WORDS 313
 #define BOF3_ONLINE_REPLAY_WINDOW 512
 #define BOF3_ONLINE_REPLAY_BATCH 128
 #define BOF3_ONLINE_CHOICE_WORDS 8
-#define BOF3_ONLINE_PROFILE_WORDS 298
+#define BOF3_ONLINE_PROFILE_WORDS 338
 
 enum Bof3OnlineRoundPhase {
   BOF3_ONLINE_ROUND_IDLE,
@@ -70,6 +74,12 @@ typedef struct Bof3OnlineChoice {
 typedef struct Bof3OnlineBattleFrame {
   uint32_t pad;
   uint32_t flags;
+  /* Accepted player actions, one per player per simulation tick:
+   * stable actor ID, action key, stable target ID, native selector. */
+  uint32_t rt_action[2][4];
+  uint32_t rt_hash;
+  /* One authoritative native AI choice per active enemy per tick. */
+  uint32_t rt_enemy[BOF3_ONLINE_RT_ENEMIES];
 } Bof3OnlineBattleFrame;
 
 typedef struct Bof3OnlinePose {
@@ -90,6 +100,7 @@ typedef struct Bof3OnlineInput {
   Bof3OnlineChoice round_choices[2];
   int32_t guest_profile[BOF3_ONLINE_PROFILE_WORDS];
   int32_t replay_setup[BOF3_ONLINE_REPLAY_SETUP_WORDS];
+  int32_t rt_intent[BOF3_ONLINE_RT_INTENT_WORDS];
   int32_t replay_first, replay_count;
   Bof3OnlineBattleFrame replay_frames[BOF3_ONLINE_REPLAY_BATCH];
 } Bof3OnlineInput;
@@ -106,6 +117,8 @@ typedef struct Bof3OnlineOutput {
   int32_t replay_epoch, replay_recorded, replay_consumed, replay_backlog, replay_failed;
   int32_t replay_setup[BOF3_ONLINE_REPLAY_SETUP_WORDS];
   Bof3OnlineBattleFrame replay_frames[BOF3_ONLINE_REPLAY_WINDOW];
+  int32_t rt_active, rt_intent[BOF3_ONLINE_RT_INTENT_WORDS];
+  int32_t rt_guest_journal[BOF3_ONLINE_RT_JOURNAL_WORDS];
   int32_t command_round, command_eligible, command_phase;
   Bof3OnlineChoice selected_command;
   int32_t field_profile[BOF3_ONLINE_PROFILE_WORDS];
@@ -113,9 +126,9 @@ typedef struct Bof3OnlineOutput {
 
 // Both interfaces run on the native worker between scheduler calls.
 #ifdef __cplusplus
-void bof3_game_online_v10(const Bof3OnlineInput *input, Bof3OnlineOutput *output);
+void bof3_game_online_v14(const Bof3OnlineInput *input, Bof3OnlineOutput *output);
 #endif
-void bof3_online_exchange_v10(const Bof3OnlineInput *input, Bof3OnlineOutput *output);
+void bof3_online_exchange_v14(const Bof3OnlineInput *input, Bof3OnlineOutput *output);
 
 #ifdef __cplusplus
 }

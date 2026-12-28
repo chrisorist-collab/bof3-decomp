@@ -158,6 +158,32 @@ For a Windows export, run `BOF3.exe --headless -- --online-server` from the expo
 The server listens on `127.0.0.1:7000` and can run without a disc. Set BOF3_ONLINE_PORT in all matching shells to override. Use the current matching protocol on the server and both clients so all peers use the same battle rolls. Account storage retains the Milestone 4 format and requires OpenSSL 3.2+ with Argon2id. Git for Windows' local libcrypto was verified. BOF3_OPENSSL_DIR or BOF3_OPENSSL_CRYPTO_DLL can specify a provider. See [Milestone 4](ONLINE-ACCOUNTS-AND-SAVES.md) for the current qualification and [quickstart](Windows-Quickstart.txt) for account storage and backup.
 
 Open two separate copies of the game on that PC and choose the US disc in each. Press
+### ONLINE real-time combat
+
+Regular eligible ONLINE random encounters use the real-time combat system described in
+[Combat Specification v1.0](ONLINE-REALTIME-COMBAT-SPEC-v1.0.md). Offline New Game and
+Load Game retain the original turn-based battle flow.
+
+- Cross, Square and Triangle execute the three current assignments; press L1 to switch
+  between two banks. Time subsequent Attack presses during the combo window, up to three
+  native strikes. On keyboard use Z/A/S for Cross/Square/Triangle, Q for L1, W for R1,
+  and arrow keys for D-pad. D-pad changes persistent enemy/ally focus. Healing targets
+  the selected friendly actor, or the caster when no friendly actor is focused.
+- R1 opens the live combat menu; attacks, spells/skills, items, Defend, Examine and Escape
+  remain accessible while the encounter runs. Square on a menu action assigns it to a
+  destination shortcut. The field combat-mapping menu is available outside encounters.
+- The host owns combat results and loot; each participant's native costs, EXP and learned
+  skills belong to its own account. The server and clients must run the same protocol.
+
+The v1.0 regular-encounter scope is one or two players using native formations and animations.
+Accession/dragon fusion, larger parties and exceptional story/scripted encounters are not
+qualified for real-time action execution. Scripted encounters retain the native flow.
+Before a regular encounter, open the field MENU, then R1 Combat Mapping, and toggle Style
+to Native turns (or back to Real time). The per-character choice is saved automatically.
+Setting `BOF3_ONLINE_LEGACY_TURNS=1` before launching the host also selects the native ONLINE
+turn mode. Joining clients follow the encounter host's mode. No new combatant sprites or
+original disc assets are distributed.
+
 **Start**, then select **ONLINE**. Create or log in with distinct accounts. New accounts choose a character and enter McNeil (`AREA000.EMI`); returning accounts load their last durable field save.
 Switch window focus to control each player. Movement, facing and idle state are visible to the
 other player. Escape requests a clean exit and waits for outstanding account saves before freeing its slot.

@@ -1,5 +1,6 @@
 /* The effect slots and the battler, magic and boss effect runners. */
 #include "battle_03.h"
+#include "hooks/online.h"
 
 /* Dispatches each active queued slot through its selected handler.
  */
@@ -21,8 +22,15 @@ MATCH void Battle_UpdateEffects(void) {
             g_BattleActiveEffect = effect;
             SELF_SET(effect);
             g_BattleEffectBattler = target;
-            funcs[effect->slot_mode]();
+            PORT(if (HOOK_ONLINE_RT_EFFECT_BEGIN(i))) {
+                funcs[effect->slot_mode]();
+                PORT(HOOK_ONLINE_RT_EFFECT_END(i,effect->header.flags != 0);)
+            }
+#ifdef BOF3_GODOT_ONLINE
+            else Effect_Reset();
+#endif
         }
+        PORT(else HOOK_ONLINE_RT_EFFECT_END(i,0);)
         effect++;
         i += 1;
     } while (i < BATTLE_EFFECT_COUNT);
@@ -39,6 +47,7 @@ MATCH u32 Battle_AllocEffect(BattleEffectMode mode, u32 effect_type) {
             g_BattleEffects[index].header.flags |= 1u;
             g_BattleEffects[index].slot_mode   = mode;
             g_BattleEffects[index].effect_type = effect_type;
+            PORT(HOOK_ONLINE_RT_EFFECT_ALLOC(index);)
             return index;
         }
     }

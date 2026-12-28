@@ -4,6 +4,7 @@
 #include "overlays/menu/start/09/start_09.h"
 #undef g_SaveCardDirectory
 #include "online_wire.h"
+#include "realtime_profile.h"
 #include "overlays/battle/battle/03/battle_03.h"
 #include "engine/area/map/map.h"
 #include "engine/game/00/game_00.h"
@@ -613,6 +614,8 @@ static u8 replica_local_message_speed;
 static PartyMember guest_template;
 static Character guest_profile;
 static u32 guest_genes;
+static u32 guest_learned[ABILITY_FLAG_WORDS],host_learned[ABILITY_FLAG_WORDS];
+static u8 guest_stock[ABILITY_STOCK_SLOT_COUNT],host_stock[ABILITY_STOCK_SLOT_COUNT];
 static BattleEffect guest_effect_template;
 static WorldPos solo_battle_anchor;
 static FormationPos guest_formation[2];
@@ -633,7 +636,7 @@ typedef struct OnlineEnemyCheckpoint {
 /* The native loader reconstructs sprites, scripts and pointers from local media.
  * The checkpoint contains only encounter records and live combat values. */
 typedef struct OnlineBattleCheckpoint {
-    s32 revision, area;
+    s32 revision, area, realtime_mode;
     Bof3OnlinePose origin;
     AreaEncounterPlacement placement;
     FormationPos formation[2];
@@ -650,10 +653,13 @@ typedef struct OnlineBattleCheckpoint {
     u8 item_ids[ITEM_STANDARD_CATEGORY_COUNT][INV_SLOTS_PER_CATEGORY];
     u8 item_counts[ITEM_STANDARD_CATEGORY_COUNT][INV_SLOTS_PER_CATEGORY];
     u32 found_genes, guest_genes;
+    u32 host_learned[ABILITY_FLAG_WORDS],guest_learned[ABILITY_FLAG_WORDS];
+    u8 host_stock[ABILITY_STOCK_SLOT_COUNT],guest_stock[ABILITY_STOCK_SLOT_COUNT];
     u8 ability_cursors[PARTY_SLOT_COUNT][BATTLE_ABILITY_CURSOR_COLS];
     u8 item_category, item_page, item_cursor;
     u8 host_message_speed;
     u16 host_input_masks[INPUT_SLOT_COUNT];
+    u32 rt_state_count,rt_state[BOF3_ONLINE_REPLAY_SETUP_WORDS-1024];
 } OnlineBattleCheckpoint;
 
 DECOMP_STATIC_ASSERT(OnlineBattleCheckpoint_fits_wire,
@@ -665,7 +671,8 @@ enum {
     ONLINE_FRAME_VOICE_BUSY = 4,
     ONLINE_FRAME_ROUND_START = 8,
     ONLINE_FRAME_ROUND_END = 16,
-    ONLINE_FRAME_RESULT = 32
+    ONLINE_FRAME_RESULT = 32,
+    ONLINE_FRAME_REALTIME = 64
 };
 
 static OnlineBattleCheckpoint checkpoint;
@@ -675,13 +682,26 @@ static int replica_pending, replica_running, replica_ready, replica_abort, repli
 static int replica_received, recording_frame, replica_frame_active;
 static int hold_battle_presentation;
 static unsigned held_battle_presentations;
+static int rt_snapshot_pending,rt_trace_running;
+static int rt_save_sequence;
+static u32 rt_save_hash,rt_last_save_tick,rt_journal_hash;
+static SaveData rt_pending_save;
+static MOD_HELPER void PublishRealtimeCheckpoint(void);
+static u32 rt_guest_command[BOF3_ONLINE_RT_INTENT_WORDS],rt_sent_sequence;
+static u32 rt_replica_actions[2][4],rt_replica_enemy[BOF3_ONLINE_RT_ENEMIES],rt_expected_hash;
+extern int OnlineRt_ApplyIntent(u32 actor_id,u32 key,u32 target_id,u32 selector);
+extern u32 OnlineRt_ActorId(unsigned slot);
+extern u32 OnlineRt_Tick(void);
+extern int OnlineRt_BindRemote(u32 epoch,u32 peer);
+extern int OnlineRt_RemoteIntent(u32 peer,const u32 words[7]);
+
 static u32 replica_frame_flags;
 static u32 replica_round_boundary;
 static EncounterEnemy encounter_roster[BATTLE_ENEMY_SLOT_COUNT];
 static AreaEncounterPlacement encounter_placement;
 
 DECOMP_STATIC_ASSERT(OnlineCharacterProfile_fits_wire,
-    sizeof(Character) + sizeof(u32) + 2*sizeof(guest_item_ids) == BOF3_ONLINE_PROFILE_WORDS * sizeof(int32_t));
+    sizeof(Character) + sizeof(u32) + 2*sizeof(guest_item_ids) + sizeof(guest_learned) + sizeof(guest_stock) == BOF3_ONLINE_PROFILE_WORDS * sizeof(int32_t));
 
 static MOD_HELPER int ReadGuestProfile(const int32_t* profile) {
     const u8* ability;
@@ -691,6 +711,8 @@ static MOD_HELPER int ReadGuestProfile(const int32_t* profile) {
     guest_genes &= (1u << GENE_ID_COUNT) - 1;
     memcpy(guest_item_ids,profile+42,sizeof(guest_item_ids));
     memcpy(guest_item_counts,profile+42+sizeof(guest_item_ids)/4,sizeof(guest_item_counts));
+    memcpy(guest_learned,profile+298,sizeof(guest_learned));
+    memcpy(guest_stock,profile+298+ABILITY_FLAG_WORDS,sizeof(guest_stock));
     if (guest_profile.character_id > CHAR_ID_PECO || !Online_AssetSection(1, guest_profile.character_id) ||
         !Online_AssetSection(2, guest_profile.character_id) ||
         guest_profile.level == 0 || guest_profile.level > 99 ||
@@ -893,11 +915,11 @@ static MOD_HELPER int AuthMenu(void) {
             const int desired=result==4?ONLINE_CUSTOM_AREA:result==3?AREA_ID_CEDAR_WOODS_BEFORE_NUE:AREA_ID_MCNEIL;
             if((result==3||result==4)&&(!blank_count||blank_area_id!=desired)){strncpy((char*)auth_message,"Authored starting area unavailable.",sizeof(auth_message)-1);return 1;}
             destination=desired;
-            AuthClear();setup_stage=SETUP_SELECT;setup_character=CHAR_ID_RYU_YOUNG;setup_release=1;
+            Bof3RtProfile_SetAccount(online.auth_user);AuthClear();setup_stage=SETUP_SELECT;setup_character=CHAR_ID_RYU_YOUNG;setup_release=1;
             online.phase=BOF3_ONLINE_SETUP;UI_ModeSet(UI_MODE_FADE_OUT);g_MenuCampStep++;return 1;
         }
         if(result==2) {
-            AuthClear();online.phase=BOF3_ONLINE_CONNECTING;return 1;
+            Bof3RtProfile_SetAccount(online.auth_user);AuthClear();online.phase=BOF3_ONLINE_CONNECTING;return 1;
         }
         strncpy((char*)auth_message,(char*)inbound.auth_error,sizeof(auth_message)-1);
         auth_message[sizeof(auth_message)-1]=0;
@@ -939,7 +961,7 @@ static MOD_HELPER int AuthMenu(void) {
     return 1;
 }
 
-__declspec(dllexport) MOD_HELPER void bof3_game_online_v10(const Bof3OnlineInput* input, Bof3OnlineOutput* output) {
+__declspec(dllexport) MOD_HELPER void bof3_game_online_v14(const Bof3OnlineInput* input, Bof3OnlineOutput* output) {
     int i;
     enabled = 1;
     for(i=0;i<input->auth_key_count && inbound.auth_key_count<32;i++)
@@ -954,6 +976,10 @@ __declspec(dllexport) MOD_HELPER void bof3_game_online_v10(const Bof3OnlineInput
     if(input->save_ack>0){
         field_committed=1;
         if(input->save_ack>save_ack_sequence)save_ack_sequence=input->save_ack;
+        if(rt_save_sequence&&save_ack_sequence>=rt_save_sequence){
+            last_complete_battle=rt_pending_save;
+            rt_save_sequence=0;online.save_kind=0;
+        }
         if(save_wait_sequence && save_ack_sequence>=save_wait_sequence) {
             if(getenv("BOF3_M4_SAVE_TRACE"))printf("M4_SAVE_ACK seq=%d waiting=%d\n",input->save_ack,save_wait_sequence);
             last_complete_battle=pending_battle_save;save_wait_sequence=0;
@@ -1001,6 +1027,12 @@ __declspec(dllexport) MOD_HELPER void bof3_game_online_v10(const Bof3OnlineInput
             memcpy(&checkpoint, input->replay_setup, sizeof(checkpoint));
             replica_pending = 1;
             online.replay_failed = 0;
+        } else if(input->command==BOF3_ONLINE_REPLAY_START && replica_running && replica_ready && checkpoint.realtime_mode==1){
+            OnlineBattleCheckpoint updated;
+            memcpy(&updated,input->replay_setup,sizeof(updated));
+            if(updated.realtime_mode==2&&updated.revision>checkpoint.revision&&updated.area==checkpoint.area){
+                checkpoint=updated;rt_snapshot_pending=1;online.replay_failed=0;
+            }
         }
         if (input->resolved_round > 0) {
             resolved_round = input->resolved_round;
@@ -1016,6 +1048,9 @@ __declspec(dllexport) MOD_HELPER void bof3_game_online_v10(const Bof3OnlineInput
             replica_received = frame;
         }
     }
+    if(input->rt_intent[0]&&!replica_running&&rt_trace_running&&!rt_guest_command[0])
+        memcpy(rt_guest_command,input->rt_intent,sizeof(rt_guest_command));
+    online.rt_active=OnlineRt_Active()||rt_trace_running;
     online.replay_backlog = replica_received - online.replay_consumed;
     if (online.phase == BOF3_ONLINE_READY && g_GameMode != GAME_MODE_FIELD) {
         online.self.motion = 0;
@@ -1078,6 +1113,7 @@ MOD_HELPER void Online_Frontend(void) {
     replica_received = recording_frame = replica_frame_active = 0;
     hold_battle_presentation = 0;
     held_battle_presentations = 0;
+    rt_snapshot_pending=rt_trace_running=rt_save_sequence=0;rt_journal_hash=rt_save_hash=rt_last_save_tick=0;memset(online.rt_guest_journal,0,sizeof(online.rt_guest_journal));rt_sent_sequence=0;memset(rt_guest_command,0,sizeof(rt_guest_command));memset(online.rt_intent,0,sizeof(online.rt_intent));
     online.replay_epoch = online.replay_recorded = online.replay_consumed = online.replay_failed = 0;
     battle_template_ready = guest_admission_rejected = 0;
     online.activity = online.prompt = online.join_request = online.join_cancel = 0;
@@ -1546,6 +1582,8 @@ static MOD_HELPER int StartBattleReplica(void) {
     last_complete_battle=before_battle;last_saved_round=-1;final_save_published=0;defeat_recovery=0;
     memcpy(guest_item_ids,g_SaveData.inventory_ids,sizeof(guest_item_ids));
     memcpy(guest_item_counts,g_SaveData.inventory_counts,sizeof(guest_item_counts));
+    memcpy(guest_learned,g_SaveData.learned_abilities,sizeof(guest_learned));
+    memcpy(guest_stock,g_SaveData.ability_stock,sizeof(guest_stock));
     battle_origin = online.self;
     replica_received = replica_ready = replica_abort = replica_outcome = replica_round_boundary = 0;
     replica_previous_pad = 0;
@@ -1579,10 +1617,20 @@ static MOD_HELPER int StartBattleReplica(void) {
 MOD_HELPER int Online_BattleRestoreField(void) {
     if (!replica_running || !replica_abort) return 0;
     if (!EMI_IsReady()) return 1;
+    /* A host-only disconnect leaves the account server connected. Flush
+     * the last locally witnessed authoritative resource state before field
+     * recovery; no battle animation advances while the save is pending. */
+    if(OnlineRt_Active()&&guest_spawned&&online.phase==BOF3_ONLINE_READY){
+        PublishRealtimeCheckpoint();
+        if(rt_save_sequence)return 1;
+    }
     UI_PanelResetTasks();
     SND_SeqStopAll();
     SND_SetBankLayout(0);
     g_SaveData = last_complete_battle;
+    OnlineRt_Reset();
+    rt_snapshot_pending=rt_trace_running=rt_save_sequence=0;rt_journal_hash=rt_save_hash=rt_last_save_tick=0;rt_sent_sequence=0;
+    memset(online.rt_guest_journal,0,sizeof(online.rt_guest_journal));memset(online.rt_intent,0,sizeof(online.rt_intent));memset(rt_guest_command,0,sizeof(rt_guest_command));
     save_wait_sequence=0;online.save_kind=0;
     g_AreaDrawMode = GFX_LAYER_FIELD_SCENE;
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
@@ -2364,12 +2412,13 @@ static MOD_HELPER void RemoveGuestBattler(BattleEffect* effects) {
            g_Battle.party_count);
 }
 
-static MOD_HELPER void CaptureBattleCheckpoint(void) {
+static MOD_HELPER void CaptureBattleCheckpointMode(int realtime_mode) {
     const PartyMember* leader = &g_Game.members[0];
     int i;
     memset(&checkpoint, 0, sizeof(checkpoint));
     checkpoint.revision = battle_revision;
     checkpoint.area = Online_LogicalCurrent();
+    checkpoint.realtime_mode=realtime_mode;
     checkpoint.origin = battle_origin;
     checkpoint.placement = encounter_placement;
     memcpy(checkpoint.roster, encounter_roster, sizeof(checkpoint.roster));
@@ -2418,15 +2467,23 @@ static MOD_HELPER void CaptureBattleCheckpoint(void) {
     memcpy(checkpoint.ability_cursors, g_SaveData.battle_ability_cursors, sizeof(checkpoint.ability_cursors));
     checkpoint.found_genes = g_SaveData.found_genes;
     checkpoint.guest_genes = guest_genes;
+    memcpy(checkpoint.host_learned,g_SaveData.learned_abilities,sizeof(checkpoint.host_learned));
+    memcpy(checkpoint.guest_learned,guest_learned,sizeof(guest_learned));
+    memcpy(checkpoint.host_stock,g_SaveData.ability_stock,sizeof(checkpoint.host_stock));
+    memcpy(checkpoint.guest_stock,guest_stock,sizeof(guest_stock));
     checkpoint.item_category = g_SaveData.battle_item_category;
     checkpoint.item_page = g_SaveData.battle_item_page;
     checkpoint.item_cursor = g_SaveData.battle_item_cursor;
+    if(realtime_mode==2)
+        checkpoint.rt_state_count=OnlineRt_ExportState(checkpoint.rt_state,sizeof(checkpoint.rt_state)/sizeof(checkpoint.rt_state[0]));
     memcpy(online.replay_setup, &checkpoint, sizeof(checkpoint));
     online.replay_epoch = battle_revision;
     online.replay_recorded = 0;
     last_saved_round=-1;
     resolved_round = online.command_round = online.command_phase = 0;
 }
+
+static MOD_HELPER void CaptureBattleCheckpoint(void){CaptureBattleCheckpointMode(0);}
 
 static MOD_HELPER void ResetOnlineCommandMenu(void) {
     g_Battle.phase.step = g_Battle.phase.sub_step = 0;
@@ -2478,6 +2535,10 @@ static MOD_HELPER void ApplyBattleCheckpoint(BattleEffect* effects) {
     memcpy(g_SaveData.inventory_counts, checkpoint.item_counts, sizeof(checkpoint.item_counts));
     memcpy(g_SaveData.battle_ability_cursors, checkpoint.ability_cursors, sizeof(checkpoint.ability_cursors));
     g_SaveData.found_genes = checkpoint.found_genes;
+    memcpy(g_SaveData.learned_abilities,checkpoint.host_learned,sizeof(checkpoint.host_learned));
+    memcpy(guest_learned,checkpoint.guest_learned,sizeof(guest_learned));
+    memcpy(g_SaveData.ability_stock,checkpoint.host_stock,sizeof(checkpoint.host_stock));
+    memcpy(guest_stock,checkpoint.guest_stock,sizeof(guest_stock));
     g_SaveData.battle_item_category = checkpoint.item_category;
     g_SaveData.battle_item_page = checkpoint.item_page;
     g_SaveData.battle_item_cursor = checkpoint.item_cursor;
@@ -2493,8 +2554,19 @@ static MOD_HELPER void ApplyBattleCheckpoint(BattleEffect* effects) {
         replica_abort = 1;
         return;
     }
-    AddGuestBattler(effects);
-    ResetOnlineCommandMenu();
+    if(checkpoint.realtime_mode){
+        if(!OnlineRt_Active()&&!OnlineRt_TryBegin(1)){online.replay_failed=replica_abort=1;return;}
+        if(checkpoint.realtime_mode==2){
+            if(!guest_spawned)AddGuestBattler(effects);
+            if(!OnlineRt_ImportState(checkpoint.rt_state,checkpoint.rt_state_count,1)){
+                online.replay_failed=replica_abort=1;return;
+            }
+            memset(round_random_events,0,sizeof(round_random_events));rt_trace_running=1;
+        }
+    }else{
+        AddGuestBattler(effects);
+        ResetOnlineCommandMenu();
+    }
     PublishBattle(0);
     replica_ready = 1;
     online.replay_epoch = checkpoint.revision;
@@ -2518,14 +2590,22 @@ MOD_HELPER void Online_ItemOwnerBegin(int slot) {
     memcpy(host_item_counts,g_SaveData.inventory_counts,sizeof(host_item_counts));
     memcpy(g_SaveData.inventory_ids,guest_item_ids,sizeof(guest_item_ids));
     memcpy(g_SaveData.inventory_counts,guest_item_counts,sizeof(guest_item_counts));
+    memcpy(host_learned,g_SaveData.learned_abilities,sizeof(host_learned));
+    memcpy(host_stock,g_SaveData.ability_stock,sizeof(host_stock));
+    memcpy(g_SaveData.learned_abilities,guest_learned,sizeof(guest_learned));
+    memcpy(g_SaveData.ability_stock,guest_stock,sizeof(guest_stock));
     guest_inventory_active=1;
 }
 MOD_HELPER void Online_ItemOwnerEnd(int slot) {
     if(slot!=1 || !guest_inventory_active)return;
     memcpy(guest_item_ids,g_SaveData.inventory_ids,sizeof(guest_item_ids));
     memcpy(guest_item_counts,g_SaveData.inventory_counts,sizeof(guest_item_counts));
+    memcpy(guest_learned,g_SaveData.learned_abilities,sizeof(guest_learned));
+    memcpy(guest_stock,g_SaveData.ability_stock,sizeof(guest_stock));
     memcpy(g_SaveData.inventory_ids,host_item_ids,sizeof(host_item_ids));
     memcpy(g_SaveData.inventory_counts,host_item_counts,sizeof(host_item_counts));
+    memcpy(g_SaveData.learned_abilities,host_learned,sizeof(host_learned));
+    memcpy(g_SaveData.ability_stock,host_stock,sizeof(host_stock));
     guest_inventory_active=0;
 }
 static MOD_HELPER void BeginPrivateRound(void) {
@@ -2810,6 +2890,28 @@ static MOD_HELPER u32 BattleBoundaryFingerprint(void) {
     return hash & 0x00ffffffu;
 }
 
+/* Realtime frames also cover account-owned mutable skill and item records.
+ * This is separate from the legacy 24-bit round-boundary wire receipt. */
+static MOD_HELPER u32 RealtimeFingerprint(void) {
+    u32 hash=BattleBoundaryFingerprint();
+    unsigned i,slot;
+    const u8 *bytes;
+#define RT_HASH_ARRAY(a) do { bytes=(const u8*)(a); for(i=0;i<sizeof(a);++i)hash=(hash^bytes[i])*16777619u; } while(0)
+    RT_HASH_ARRAY(g_SaveData.inventory_ids);
+    RT_HASH_ARRAY(g_SaveData.inventory_counts);
+    RT_HASH_ARRAY(guest_item_ids);
+    RT_HASH_ARRAY(guest_item_counts);
+    RT_HASH_ARRAY(g_SaveData.learned_abilities);
+    RT_HASH_ARRAY(g_SaveData.ability_stock);
+    RT_HASH_ARRAY(guest_learned);
+    RT_HASH_ARRAY(guest_stock);
+    for(slot=0;slot<2;++slot){
+        bytes=(const u8*)&g_Game.members[slot].chr.abilities;
+        for(i=0;i<sizeof(AbilitySet);++i)hash=(hash^bytes[i])*16777619u;
+    }
+#undef RT_HASH_ARRAY
+    return hash;
+}
 static MOD_HELPER void TraceOnlineBattleState(const char* phase, int frame) {
     int i;
     if (!getenv("BOF3_ONLINE_BATTLE_STATE_TRACE")) return;
@@ -2860,6 +2962,7 @@ static MOD_HELPER int DrainRoundBoundary(int result) {
             printf("ONLINE replay boundary aligned round=%d frame=%d\n", online.command_round, online.replay_consumed);
         }
     }
+    online.rt_active=OnlineRt_Active()||rt_trace_running;
     online.replay_backlog = replica_received - online.replay_consumed;
     if (replica_round_boundary) {
         TraceOnlineBattleState("boundary", online.replay_consumed);
@@ -2875,15 +2978,147 @@ static MOD_HELPER int DrainRoundBoundary(int result) {
     return replica_round_boundary != 0;
 }
 
+MOD_HELPER int Online_BattleRealtimeRequest(u32 actor_id,u32 key,u32 target_id,u32 selector,u32 estimated_tick){
+    int result;
+    u32 *action;
+    if(replica_running){
+        if(!rt_trace_running||!guest_joined||!guest_spawned)return 0;
+        online.rt_intent[0]=checkpoint.revision;online.rt_intent[1]=actor_id;
+        if(!++rt_sent_sequence)++rt_sent_sequence;
+        online.rt_intent[2]=rt_sent_sequence;online.rt_intent[3]=key;
+        online.rt_intent[4]=target_id;online.rt_intent[5]=target_id?0:selector;
+        online.rt_intent[6]=estimated_tick;
+        return 1;
+    }
+    result=OnlineRt_ApplyIntent(actor_id,key,target_id,selector);
+    if(result&&recording_frame&&rt_trace_running){
+        action=recorded_frame.rt_action[0];action[0]=actor_id;action[1]=key;action[2]=target_id;action[3]=selector;
+    }
+    return result;
+}
+MOD_HELPER void Online_BattleRealtimeInputs(void){
+    unsigned slot;
+    if(replica_running&&replica_frame_active&&rt_trace_running){
+        for(slot=0;slot<2;++slot){
+            u32 *a=rt_replica_actions[slot];
+            if(a[0]&&!OnlineRt_ApplyIntent(a[0],a[1],a[2],a[3])){
+                printf("BOF3_RT_REPLAY_INTENT_DIVERGENCE tick=%u slot=%u\n",OnlineRt_Tick(),slot);online.replay_failed=replica_abort=1;
+            }
+        }
+    }else if(!replica_running&&rt_trace_running&&rt_guest_command[0]){
+        if(guest_joined&&guest_spawned&&!guest_departed&&OnlineRt_RemoteIntent((u32)guest_joined,rt_guest_command)){
+            u32 *a=recorded_frame.rt_action[1];
+            a[0]=rt_guest_command[1];a[1]=rt_guest_command[3];a[2]=rt_guest_command[4];a[3]=rt_guest_command[5];
+            if(a[2]){
+                unsigned i;for(i=0;i<COMBATANT_COUNT;++i)if(OnlineRt_ActorId(i)==a[2]){a[3]=i;break;}
+            }
+        }
+        memset(rt_guest_command,0,sizeof(rt_guest_command));
+    }
+}
+/* The host executes the original enemy AI. Replica frames consume the
+ * selected command/ability/target, not a second target RNG roll. */
+MOD_HELPER int Online_BattleRealtimeEnemyChoice(unsigned slot,unsigned *action,unsigned *id,unsigned *target){
+    u32 word;
+    if(slot<3||slot>=3+BOF3_ONLINE_RT_ENEMIES)return -1;
+    if(!replica_running||!replica_frame_active||!rt_trace_running)return 0;
+    word=rt_replica_enemy[slot-3];
+    if(!(word&0x80000000u))return -1;
+    *action=(word>>16)&255u;*id=(word>>8)&255u;*target=word&255u;
+    return 1;
+}
+MOD_HELPER void Online_BattleRealtimeEnemyRecord(unsigned slot,unsigned action,unsigned id,unsigned target){
+    if(!replica_running&&recording_frame&&rt_trace_running&&slot>=3&&slot<3+BOF3_ONLINE_RT_ENEMIES)
+        recorded_frame.rt_enemy[slot-3]=0x80000000u|((action&255u)<<16)|((id&255u)<<8)|(target&255u);
+}
+static MOD_HELPER void RealtimeHostAdmission(BattleEffect *effects){
+    if(!battle_template_ready){
+        guest_template=g_Game.members[0];guest_template.chr=before_battle.characters[g_Game.members[0].character_index];
+        guest_effect_template=effects[0];battle_template_ready=1;battle_revision++;
+    }
+    if(guest_departed&&!guest_spawned){
+        guest_joined=guest_departed=0;rt_trace_running=0;online.battle_waiting=0;
+    }
+    if(guest_departed&&guest_spawned&&OnlineRt_CanSnapshot()){
+        if(OnlineRt_RemoveParticipant(1)){
+            RemoveGuestBattler(effects);rt_trace_running=0;online.battle_waiting=0;
+            memset(rt_guest_command,0,sizeof(rt_guest_command));
+        }
+    }
+    if(guest_offer&&online.battle_waiting!=1&&OnlineRt_CanSnapshot()){
+        guest_template=g_Game.members[0];guest_template.chr=guest_profile;guest_effect_template=effects[0];
+        if(g_Battle.dragon_form||!FindGuestFormation(effects)||!PrepareGuestSound()){
+            guest_offer=0;guest_admission_rejected=1;online.battle_waiting=3;
+        }else{
+            battle_revision++;CaptureBattleCheckpointMode(1);online.battle_waiting=1;
+            printf("BOF3_RT_JOIN_PREPARE tick=%u revision=%d\n",OnlineRt_Tick(),battle_revision);
+        }
+    }
+    if(guest_joined&&!guest_spawned&&!guest_departed&&OnlineRt_CanSnapshot()){
+        guest_template=g_Game.members[0];guest_template.chr=guest_profile;guest_effect_template=effects[0];
+        if(!FindGuestFormation(effects)||!PrepareGuestSound()){
+            guest_admission_rejected=1;online.battle_waiting=3;return;
+        }
+        AddGuestBattler(effects);
+        if(!OnlineRt_AddParticipant(1)){
+            RemoveGuestBattler(effects);guest_admission_rejected=1;online.battle_waiting=3;return;
+        }
+        battle_revision++;
+        if(!OnlineRt_BindRemote((u32)battle_revision,(u32)guest_joined)){
+            OnlineRt_RemoveParticipant(1);RemoveGuestBattler(effects);guest_admission_rejected=1;online.battle_waiting=3;return;
+        }
+        CaptureBattleCheckpointMode(2);
+        if(!checkpoint.rt_state_count){online.replay_failed=1;return;}
+        online.battle_waiting=0;memset(round_random_events,0,sizeof(round_random_events));rt_trace_running=1;
+        printf("BOF3_RT_JOIN_LIVE tick=%u revision=%d guest=%u\n",OnlineRt_Tick(),battle_revision,OnlineRt_ActorId(1));
+    }
+}
 MOD_HELPER int Online_BattlePadBegin(BattleEffect* effects) {
     int resolved, started = 0;
     if (!battle_saved) return 1;
     if(save_wait_sequence && guest_departed && !replica_running){save_wait_sequence=0;online.save_kind=0;}
     if(save_wait_sequence)return WaitOnlineBattleFrame();
+    if(replica_running&&replica_ready&&checkpoint.realtime_mode&&g_Battle.phase.mode!=BATTLE_MODE_RESULT){
+        if(rt_snapshot_pending){
+            if(!EMI_IsReady())return WaitOnlineBattleFrame();
+            rt_snapshot_pending=0;ApplyBattleCheckpoint(effects);
+            return WaitOnlineBattleFrame();
+        }
+        if(!rt_trace_running||!guest_joined)return WaitOnlineBattleFrame();
+        if(online.replay_consumed>=replica_received)return WaitOnlineBattleFrame();
+        {
+            const Bof3OnlineBattleFrame *frame=&replica_frames[online.replay_consumed%BOF3_ONLINE_REPLAY_WINDOW];
+            if(!(frame->flags&ONLINE_FRAME_REALTIME)){online.replay_failed=replica_abort=1;return WaitOnlineBattleFrame();}
+            if((frame->flags&ONLINE_FRAME_EMI_READY)&&!EMI_IsReady())return WaitOnlineBattleFrame();
+            replica_frame_active=1;replica_frame_flags=frame->flags;
+            memcpy(rt_replica_actions,frame->rt_action,sizeof(rt_replica_actions));memcpy(rt_replica_enemy,frame->rt_enemy,sizeof(rt_replica_enemy));rt_expected_hash=frame->rt_hash;
+            BattleFrameSeed(online.replay_consumed+1);
+            if(OnlineRt_Active())OnlineRt_Frame();
+            return 1;
+        }
+    }
+    if(!replica_running&&OnlineRt_Active()){
+        RealtimeHostAdmission(effects);
+        /* Native effects and reactions drain normally. Continuous overlapping
+         * new casts must not starve either of the two insertion snapshots. */
+        OnlineRt_SetBoundaryRequested(
+            (guest_offer&&online.battle_waiting!=1)||
+            (guest_joined&&!guest_spawned&&!guest_departed)||
+            (guest_departed&&guest_spawned));
+    }
+    if(!replica_running&&rt_trace_running&&g_Battle.phase.mode!=BATTLE_MODE_RESULT){
+        memset(&recorded_frame,0,sizeof(recorded_frame));
+        recording_frame=1;recorded_frame.flags=ONLINE_FRAME_REALTIME|(EMI_IsReady()?ONLINE_FRAME_EMI_READY:0);
+        BattleFrameSeed(online.replay_recorded+1);
+        if(OnlineRt_Active())OnlineRt_Frame();
+        return 1;
+    }
+    if (OnlineRt_Active()&&!replica_running) OnlineRt_Frame();
     if (g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CANCEL]) private_auto_attack = 0;
     /* The last combat frame is authoritative. Native results (including
      * confirmation, EXP panels and field audio reload) run locally thereafter. */
     if (g_Battle.phase.mode == BATTLE_MODE_RESULT) {
+        if(rt_save_sequence)return WaitOnlineBattleFrame();
         if (replica_running && online.battle_end == 0 &&
             (!DrainRoundBoundary(1) || !replica_outcome))
             return WaitOnlineBattleFrame();
@@ -2970,6 +3205,7 @@ MOD_HELPER int Online_BattlePadBegin(BattleEffect* effects) {
     } else if (!replica_running && SharedBattle()) {
         if (resolved && EMI_IsReady()) { ResolvePrivateRound(); started = 1; }
         if (online.command_phase == BOF3_ONLINE_ROUND_RESOLVING) {
+            memset(&recorded_frame,0,sizeof(recorded_frame));
             recording_frame = 1;
             recorded_frame.pad = g_PadStates[0].held | ((u32)g_PadStates[0].pressed << 16);
             recorded_frame.flags = (EMI_IsReady() ? ONLINE_FRAME_EMI_READY : 0) |
@@ -2981,13 +3217,46 @@ MOD_HELPER int Online_BattlePadBegin(BattleEffect* effects) {
     return 1;
 }
 
+/* Absolute guest checkpoint, owned by the encounter host. Transmitted
+ * before the corresponding trace frames so a disconnected guest cannot
+ * observe a committed resource change that the server has never seen. */
+static MOD_HELPER void CaptureRealtimeGuestJournal(void){
+    const Character *c=&g_Game.members[1].chr;
+    const u8 *b;
+    u32 hash=2166136261u,status;
+    unsigned i;
+    if(replica_running||!rt_trace_running||!guest_spawned||!guest_joined)return;
+    status=c->status&(STATUS_KO|STATUS_LOW_HP|STATUS_POISONED|STATUS_CONFUSED);
+#define RT_JOURNAL_HASH(v) (hash=(hash^(u32)(v))*16777619u)
+    RT_JOURNAL_HASH(c->character_id);RT_JOURNAL_HASH(c->hp);RT_JOURNAL_HASH(c->ap);RT_JOURNAL_HASH(status);RT_JOURNAL_HASH(c->willpower);
+    b=(const u8*)guest_item_ids;for(i=0;i<sizeof(guest_item_ids);++i)RT_JOURNAL_HASH(b[i]);
+    b=(const u8*)guest_item_counts;for(i=0;i<sizeof(guest_item_counts);++i)RT_JOURNAL_HASH(b[i]);
+    b=(const u8*)&c->abilities;for(i=0;i<sizeof(c->abilities);++i)RT_JOURNAL_HASH(b[i]);
+    b=(const u8*)guest_learned;for(i=0;i<sizeof(guest_learned);++i)RT_JOURNAL_HASH(b[i]);
+    b=guest_stock;for(i=0;i<sizeof(guest_stock);++i)RT_JOURNAL_HASH(b[i]);
+#undef RT_JOURNAL_HASH
+    if(online.rt_guest_journal[0]==checkpoint.revision&&rt_journal_hash==hash)return;
+    rt_journal_hash=hash;
+    online.rt_guest_journal[0]=checkpoint.revision;online.rt_guest_journal[1]=(int32_t)OnlineRt_Tick();
+    online.rt_guest_journal[2]=c->character_id;online.rt_guest_journal[3]=c->hp;online.rt_guest_journal[4]=c->ap;
+    online.rt_guest_journal[5]=status;online.rt_guest_journal[6]=c->willpower;
+    memcpy(&online.rt_guest_journal[7],guest_item_ids,sizeof(guest_item_ids));
+    memcpy(&online.rt_guest_journal[7+sizeof(guest_item_ids)/4],guest_item_counts,sizeof(guest_item_counts));
+    memcpy(&online.rt_guest_journal[263],&c->abilities,sizeof(c->abilities));
+    memcpy(&online.rt_guest_journal[273],guest_learned,sizeof(guest_learned));
+    memcpy(&online.rt_guest_journal[281],guest_stock,sizeof(guest_stock));
+}
 MOD_HELPER void Online_BattlePadEnd(void) {
+    if(OnlineRt_Active()&&(!replica_running||replica_frame_active))PublishRealtimeCheckpoint();
+    if(recording_frame&&rt_trace_running)CaptureRealtimeGuestJournal();
     if (recording_frame) {
         TraceOnlineBattleState("end", online.replay_recorded + 1);
         if (g_Battle.phase.mode == BATTLE_MODE_COMMANDS && g_Battle.phase.step == 0)
             recorded_frame.flags |= ONLINE_FRAME_ROUND_END;
         else if (g_Battle.phase.mode == BATTLE_MODE_RESULT)
             recorded_frame.flags |= ONLINE_FRAME_RESULT;
+        if(recorded_frame.flags&ONLINE_FRAME_REALTIME)
+            recorded_frame.rt_hash=RealtimeFingerprint();
         if (recorded_frame.flags & (ONLINE_FRAME_ROUND_END | ONLINE_FRAME_RESULT))
             recorded_frame.flags |= BattleBoundaryFingerprint() << 8;
         online.replay_frames[online.replay_recorded % BOF3_ONLINE_REPLAY_WINDOW] = recorded_frame;
@@ -2995,6 +3264,10 @@ MOD_HELPER void Online_BattlePadEnd(void) {
         recording_frame = 0;
     }
     if (replica_frame_active) {
+        if((replica_frame_flags&ONLINE_FRAME_REALTIME)&&rt_expected_hash!=RealtimeFingerprint()){
+            printf("BOF3_RT_REPLAY_DIVERGENCE frame=%d expected=%08x actual=%08x\n",online.replay_consumed+1,rt_expected_hash,RealtimeFingerprint());
+            online.replay_failed=replica_abort=1;
+        }
         TraceOnlineBattleState("end", online.replay_consumed + 1);
         online.replay_consumed++;
         if (replica_frame_flags & (ONLINE_FRAME_ROUND_END | ONLINE_FRAME_RESULT))
@@ -3171,10 +3444,19 @@ MOD_HELPER int Online_BattleDispatch(BattleEffect* effects) {
             return 0;
         }
         if (replica_frame_active) return (replica_frame_flags & ONLINE_FRAME_DISPATCH) != 0;
+        if(checkpoint.realtime_mode)return 0;
         g_Battle.flags &= ~BATTLE_STATE_COMMAND_ARMED;
         return PrivateRoundDispatch();
     }
     if (g_Battle.phase.mode == BATTLE_MODE_ENTRANCE) return 1;
+    if (OnlineRt_Active() || OnlineRt_TryBegin(0)) {
+        online.battle_open=1;
+        PublishBattle(guest_admission_rejected?3:online.battle_waiting);
+        return 0;
+    }
+    if(rt_trace_running&&recording_frame){
+        recorded_frame.flags|=ONLINE_FRAME_DISPATCH;PublishBattle(0);return 1;
+    }
     online.battle_open = 1;
     command_start = g_Battle.phase.mode == BATTLE_MODE_COMMANDS &&
         (g_Battle.phase.step == 0 ||
@@ -3279,6 +3561,8 @@ static MOD_HELPER void MergeCombatSave(SaveData* data,int final) {
     if(replica_running) {
         memcpy(data->inventory_ids,guest_item_ids,sizeof(guest_item_ids));
         memcpy(data->inventory_counts,guest_item_counts,sizeof(guest_item_counts));
+        memcpy(data->learned_abilities,guest_learned,sizeof(guest_learned));
+        memcpy(data->ability_stock,guest_stock,sizeof(guest_stock));
     } else {
         memcpy(data->inventory_ids,g_SaveData.inventory_ids,sizeof(data->inventory_ids));
         memcpy(data->inventory_counts,g_SaveData.inventory_counts,sizeof(data->inventory_counts));
@@ -3294,6 +3578,35 @@ static MOD_HELPER void MergeCombatSave(SaveData* data,int final) {
     if(final && (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT)){
         data->area_id=AREA_ID_MCNEIL;data->entry_x=TO_COORD_HALF(21);data->entry_y=TO_COORD_HALF(19);data->entry_facing=FACING_DOWN_RIGHT;
     }
+}
+static MOD_HELPER void PublishRealtimeCheckpoint(void){
+    SaveData merged;
+    Character *character;
+    const unsigned char *bytes;
+    unsigned i,own=replica_running?1u:0u;
+    u32 hash=2166136261u,now=OnlineRt_Tick();
+    int shared=SharedBattle()||replica_running;
+    if(!battle_saved||!now||rt_save_sequence||save_wait_sequence||(replica_running&&!guest_spawned))return;
+    MergeCombatSave(&merged,0);
+    character=&merged.characters[g_CharSlot[merged.party.order[0][0]]];
+    if(!character->hp){character->hp=1;character->status&=~STATUS_KO;}
+#define RT_PERSIST(v) (hash=(hash^(u32)(v))*16777619u)
+    RT_PERSIST(character->hp);RT_PERSIST(character->ap);RT_PERSIST(character->status);RT_PERSIST(character->willpower);
+    bytes=(const unsigned char*)merged.inventory_ids;
+    for(i=0;i<sizeof(merged.inventory_ids);++i)RT_PERSIST(bytes[i]);
+    bytes=(const unsigned char*)merged.inventory_counts;
+    for(i=0;i<sizeof(merged.inventory_counts);++i)RT_PERSIST(bytes[i]);
+    bytes=(const u8*)&character->abilities;for(i=0;i<sizeof(character->abilities);++i)RT_PERSIST(bytes[i]);
+    bytes=(const u8*)merged.learned_abilities;for(i=0;i<sizeof(merged.learned_abilities);++i)RT_PERSIST(bytes[i]);
+    bytes=merged.ability_stock;for(i=0;i<sizeof(merged.ability_stock);++i)RT_PERSIST(bytes[i]);
+#undef RT_PERSIST
+    /* Semantic changes are journaled at the next available exchange; a
+     * periodic checkpoint also covers an otherwise quiet encounter. */
+    if(rt_last_save_tick&&hash==rt_save_hash&&now-rt_last_save_tick<150u)return;
+    rt_pending_save=merged;
+    EncodeOnlineSave(&merged,3,(int)now,shared);
+    rt_save_sequence=online.save_sequence;rt_save_hash=hash;rt_last_save_tick=now;
+    printf("BOF3_RT_PERSIST tick=%u guest=%d shared=%d seq=%d hp=%u ap=%u\n",now,replica_running,shared,rt_save_sequence,character->hp,character->ap);
 }
 static MOD_HELPER void PublishBattleSave(int final) {
     SaveData merged;
@@ -3322,6 +3635,8 @@ MOD_HELPER void Online_BattleRestoreSave(void) {
 }
 
 MOD_HELPER void Online_BattleReturn(void) {
+    OnlineRt_Reset();
+    rt_snapshot_pending=rt_trace_running=rt_save_sequence=0;rt_journal_hash=rt_save_hash=rt_last_save_tick=0;memset(online.rt_guest_journal,0,sizeof(online.rt_guest_journal));rt_sent_sequence=0;memset(rt_guest_command,0,sizeof(rt_guest_command));memset(online.rt_intent,0,sizeof(online.rt_intent));
     if (!battle_saved) return;
     if (battle_had_guest) {
         Game_SpawnParty(battle_origin.x, battle_origin.y, (u8)battle_origin.facing);
@@ -3440,4 +3755,16 @@ MOD_HELPER void Online_FieldFrame(void) {
     memcpy(online.field_profile + sizeof(Character) / sizeof(int32_t), &g_SaveData.found_genes, sizeof(u32));
     memcpy(online.field_profile+42,g_SaveData.inventory_ids,sizeof(guest_item_ids));
     memcpy(online.field_profile+42+sizeof(guest_item_ids)/4,g_SaveData.inventory_counts,sizeof(guest_item_counts));
+    memcpy(online.field_profile+298,g_SaveData.learned_abilities,sizeof(guest_learned));
+    memcpy(online.field_profile+298+ABILITY_FLAG_WORDS,g_SaveData.ability_stock,sizeof(guest_stock));
 }
+
+MOD_HELPER int OnlineRt_LegacyTurnsRequested(void){
+    const char* value=getenv("BOF3_ONLINE_LEGACY_TURNS");
+    Bof3RtShortcuts profile;
+    unsigned character=g_SaveData.party.order[PARTY_ORDER_FIELD][0];
+    if(value&&value[0]=='1'&&value[1]==0)return 1;
+    Bof3RtProfile_Load(character,&profile);
+    return profile.legacy_turns;
+}
+MOD_HELPER int OnlineRt_FieldMappingAllowed(void){return online.phase==BOF3_ONLINE_READY&&!battle_saved;}

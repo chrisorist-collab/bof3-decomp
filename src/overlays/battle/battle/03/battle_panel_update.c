@@ -1,6 +1,7 @@
 /* The battle panels: party, enemy, member, event and message panels. */
 #include "battle_03.h"
 #include "platform/seams.h"
+#include "hooks/online.h"
 
 #define BATTLE_BAR_SCALE_MAX 55
 
@@ -160,6 +161,27 @@ MATCH void Battle_DrawEventPanelMessage(void) {
     u8 count;
 
     index = g_UIPanelCurrent->v.gauge.slot;
+    /* ONLINE actions may queue a message after the native event update.
+     * The panel selector from the previous tick is then stale. Resolve the
+     * live queued message, not an unrelated (possibly uninitialized) slot. */
+#ifdef BOF3_GODOT_ONLINE
+    if (OnlineRt_Active()) {
+        unsigned i;
+        if (index >= ARRAY_COUNT(g_BattleEventSlots) ||
+            !g_BattleEventSlots[index].active ||
+            g_BattleEventSlots[index].event_type != 1 ||
+            !g_BattleEventSlots[index].payload) {
+            for (i = 0; i < ARRAY_COUNT(g_BattleEventSlots); ++i) {
+                if (g_BattleEventSlots[i].active &&
+                    g_BattleEventSlots[i].event_type == 1 &&
+                    g_BattleEventSlots[i].payload) break;
+            }
+            if (i == ARRAY_COUNT(g_BattleEventSlots)) return;
+            index = (u8)i;
+            g_UIPanelCurrent->v.gauge.slot = index;
+        }
+    }
+#endif
     count = Battle_CountMessageChars(g_BattleEventSlots[index].payload);
     Battle_DrawEventPanelFrame(g_UIPanelCurrent->pos.vx - 0x10, g_UIPanelCurrent->pos.vy);
     index = g_UIPanelCurrent->v.gauge.slot;

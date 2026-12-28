@@ -7,7 +7,7 @@ static func port() -> int:
 	var value:=int(override)
 	return value if value>=1024 and value<=65535 else PORT
 const IDs:=preload("res://area_identity.gd")
-const VERSION := 92
+const VERSION := 93
 const AREA_COUNT := IDs.NATIVE_COUNT
 const CUSTOM_STARTER:=IDs.CUSTOM_STARTER
 const AREA := 0
@@ -23,7 +23,7 @@ enum Message {
 	HELLO, ACCEPT, READY, JOIN, POSE, LEAVE, LEFT, PING, REJECT,
 	ACTIVITY, TRAVEL, WARP, TRAVEL_DENIED, OPEN_BATTLE, BATTLE_STATE,
 	JOIN_FIGHT, OFFER, SNAPSHOT, ACK, COMMIT, CLOSE, ROUND_CHOICE,
-	BATTLE_CHECKPOINT, BATTLE_TRACE, ROUND_OPEN, ROUND_TIMER, ROUND_RESOLVE, AREA_VISIT, AUTH_REQUEST, AUTH_REPLY, SAVE_UPDATE, SAVE_ACK,
+	BATTLE_CHECKPOINT, BATTLE_TRACE, ROUND_OPEN, ROUND_TIMER, ROUND_RESOLVE, AREA_VISIT, AUTH_REQUEST, AUTH_REPLY, SAVE_UPDATE, SAVE_ACK, RT_INTENT, RT_JOURNAL,
 }
 enum Rejection { VERSION, FULL, LOAD_TIMEOUT }
 enum Phase { OFFLINE, CONNECTING, LOADING, IN_FIELD, SPAWN_FAILED, MENU, RETURNING, SETUP, AUTH }
@@ -35,15 +35,18 @@ const SNAPSHOT_WORDS := 50
 enum RoundPhase { IDLE, SELECTING, LOCKED, RESOLVING }
 const GUEST_COMMAND_MS := 10000
 const CHOICE_WORDS := 8
-const PROFILE_WORDS := 298
-const CHECKPOINT_WORDS := 960
+const PROFILE_WORDS := 338
+const CHECKPOINT_WORDS := 8192
+const TRACE_WORDS := 19
+const RT_INTENT_WORDS := 7
+const RT_JOURNAL_WORDS := 313
 const TRACE_BATCH := 128
 const TRACE_LIMIT := 512
 const SYNC_TIMEOUT_MS := 10000
 const AREAS := {AREA: "McNeil", CEDAR_WOODS: "Cedar Woods before Nue", CUSTOM_STARTER: "Starter Meadow (custom)"}
 const WORD_COUNTS := [4, 3, 12, 12, 9, 1, 2, 1, 2, 3, 2, 3, 1, 2, 4,
 		9 + PROFILE_WORDS, 2 + PROFILE_WORDS, SNAPSHOT_WORDS + 2, 3, 3, 3, 3 + CHOICE_WORDS, CHECKPOINT_WORDS + 2, 0,
-		4, 4, 4 + CHOICE_WORDS * 2, 3, 53, 1244, 1202, 4]
+		4, 4, 4 + CHOICE_WORDS * 2, 3, 53, 1244, 1202, 4, 2 + RT_INTENT_WORDS, 2 + RT_JOURNAL_WORDS]
 
 
 static func send(peer: ENetPacketPeer, words: PackedInt32Array) -> void:
@@ -59,14 +62,14 @@ static func send(peer: ENetPacketPeer, words: PackedInt32Array) -> void:
 
 static func receive(peer: ENetPacketPeer, channel: int) -> PackedInt32Array:
 	var packet := peer.get_packet()
-	if packet.size() < 4 or packet.size() % 4 or packet.size() > AUTH_REPLY_WORDS * 4:
+	if packet.size() < 4 or packet.size() % 4 or packet.size() > (CHECKPOINT_WORDS+2) * 4:
 		return PackedInt32Array()
 	var kind := packet.decode_s32(0)
 	if kind < 0 or kind >= WORD_COUNTS.size():
 		return PackedInt32Array()
 	if kind == Message.BATTLE_TRACE:
 		var words := packet.size() >> 2
-		if words < 5 or words > 3 + TRACE_BATCH * 2 or (words - 3) % 2:
+		if words < 3 + TRACE_WORDS or words > 3 + TRACE_BATCH * TRACE_WORDS or (words - 3) % TRACE_WORDS:
 			return PackedInt32Array()
 	elif packet.size() != WORD_COUNTS[kind] * 4:
 		return PackedInt32Array()

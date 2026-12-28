@@ -145,11 +145,7 @@ func _input(event: InputEvent) -> void:
 			_toggle_debug()
 			get_viewport().set_input_as_handled()
 		return
-	var bit := -1
-	if event is InputEventKey:
-		bit = PAD_KEYS.find(event.physical_keycode)
-	elif event is InputEventJoypadButton:
-		bit = PAD_BUTTONS.find(event.button_index)
+	var bit := _event_pad_bit(event)
 	if debug_panel and debug_panel.visible and bit in [3, 4, 6, 12, 14]:
 		_handle_debug_input(bit)
 		return
@@ -161,6 +157,15 @@ func _input(event: InputEvent) -> void:
 		# asserted until the native clock has had time to sample it.
 		latched_buttons |= 1 << bit
 		release_at_vblank = 0
+
+
+# Shared by production input and the focused frontend routing qualification.
+func _event_pad_bit(event: InputEvent) -> int:
+	if event is InputEventKey:
+		return PAD_KEYS.find(event.physical_keycode)
+	if event is InputEventJoypadButton:
+		return PAD_BUTTONS.find(event.button_index)
+	return -1
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -348,6 +353,11 @@ func _private_battle_pad(pad: int) -> int:
 	if debug_panel and debug_panel.visible:
 		battle_input_ready = false
 		return 0
+	# Realtime uses independent native action clocks and must never pass
+	# through the old per-round selection/lock gate (especially on the guest).
+	var snapshot: PackedInt32Array = bridge.call("online_snapshot")
+	if snapshot.size()>85 and snapshot[85]:
+		return pad
 	if online.native_results:
 		# Results are native, not a private command selection or host replay.
 		return pad

@@ -409,3 +409,21 @@ MATCH void Battle_ApplyFormationStats(void) {
 
 /* Local weak bindings (same mechanism as symbols.c) so the diff link step
  * resolves these addresses; they do not affect compilation. */
+
+
+#ifdef BOF3_GODOT_ONLINE
+/* One independent account's native Examine roll. The caller scopes the
+ * learned bitset and skill stock to that player before invoking this seam. */
+MOD_HELPER int OnlineRt_NativeTryLearn(unsigned slot){
+    unsigned id;
+    if(slot>=3||!g_Battle.action)return 0;
+    id=g_Battle.action->ability_id;
+    if(id>=ABILITY_COUNT)return 0;
+    if(!(g_AbilityTraits[id].mask&0x200u))return Battle_RollCantLearn((u8)slot)?-1:0;
+    if(!Battle_RollLearn(slot))return 0;
+    Char_AbilityAdd(id,slot,0,1);
+    Char_AbilityAdd(id,g_Game.members[slot].character_index,0,0);
+    BIT_ARRAY_SET(g_LearnedAbilities,id);
+    return 1;
+}
+#endif
