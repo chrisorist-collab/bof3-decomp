@@ -37,7 +37,7 @@ static void Battle_DrawIcon(u8 clut_index, u16 x, u16 y, u16 width, u8 height, u
 /* func_801D750C */
 MATCH void Battle_DrawPartyPanel(s16 x, s16 y) {
 #ifdef BOF3_GODOT_ONLINE
-    if (OnlineRt_Active()) return;
+    if (OnlineRt_HideNativeHud()) return;
 #endif
     s16 column_x;
     s8  clut;
@@ -115,6 +115,9 @@ MATCH void Battle_DrawPanels(s16 x, s16 y) {
     u8  shade;
     u8* entrance_widths;
 
+#ifdef BOF3_GODOT_ONLINE
+    if (OnlineRt_HideNativeHud()) return;
+#endif
     shade = 0;
     for (panel_index = 0; panel_index < BATTLE_PANEL_SLOT_COUNT; panel_index++) {
         if (panel_index != g_Battle.panel_slot) {
@@ -231,7 +234,7 @@ MATCH void Battle_DrawCommandLabel(u32 panel_index) {
 /* func_801D8690 */
 MATCH void Battle_DrawEnemyPanel(s16 x, s16 y, s32 slot) {
 #ifdef BOF3_GODOT_ONLINE
-    if (OnlineRt_Active()) return;
+    if (OnlineRt_HideNativeHud()) return;
 #endif
     s16 color_r;
     s16 color_g;
@@ -274,7 +277,7 @@ MATCH void Battle_DrawEnemyPanel(s16 x, s16 y, s32 slot) {
 /* func_801D8AE4 */
 MATCH void Battle_DrawEnemyNamePanel(s32 x, s32 y, s32 slot) {
 #ifdef BOF3_GODOT_ONLINE
-    if (OnlineRt_Active()) return;
+    if (OnlineRt_HideNativeHud()) return;
 #endif
     u8  index;
     u16 color;
@@ -322,7 +325,7 @@ MATCH void Battle_DrawEnemyNamePanel(s32 x, s32 y, s32 slot) {
 /* func_801D8DF8 */
 MATCH void Battle_DrawMemberPanel(s16 x, s16 y, u8 index) {
 #ifdef BOF3_GODOT_ONLINE
-    if (OnlineRt_Active()) return;
+    if (OnlineRt_HideNativeHud()) return;
 #endif
     u16 color;
     s16 r;

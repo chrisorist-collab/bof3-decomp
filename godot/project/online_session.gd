@@ -135,10 +135,11 @@ func update() -> void:
 		if recents==null or (recents.key.is_empty() and not TLS.identity().is_empty()): recents=Recent.new(bridge)
 		_poll_auth(now)
 	if waiting_for_menu:
-		if phase == Phase.MENU or phase == Phase.SETUP:
+		if phase in [Phase.MENU, Phase.SETUP, Phase.AUTH]:
 			waiting_for_menu = false
 			status_until = now + 5000
-		return
+		else:
+			return
 	if host == null:
 		if now >= status_until or phase == Phase.OFFLINE:
 			status = ""
@@ -217,7 +218,11 @@ func update() -> void:
 		warp_waiting_native=false
 	if id and phase == Phase.IN_FIELD and not travel_pending and not warp_waiting_native:
 		if snapshot[7] != area:
-			if (ready or (Protocol.playtest_enabled() and revision>0 and snapshot[8]==Protocol.Activity.SCRIPT)) and not native_visit_pending:
+			# An in-flight field save belongs to the departing visit. Finish
+			# it before changing server area, or every retry will be rejected.
+			if save_pending:
+				_save_field(now)
+			elif (ready or (Protocol.playtest_enabled() and revision>0 and snapshot[8]==Protocol.Activity.SCRIPT)) and not native_visit_pending:
 				native_visit_pending = true
 				_clear_remote()
 				Protocol.send(server, PackedInt32Array([Message.AREA_VISIT, visit, snapshot[7]]))
@@ -697,6 +702,7 @@ func _clear_remote() -> void:
 
 
 func _fail(reason: String) -> void:
+	print("ONLINE_SESSION_FAILURE area=",area," visit=",visit," ready=",ready," recovery=",recovering," reason=",reason)
 	status = reason
 	if not authenticated:
 		bridge.call("online_auth_result",-1,reason,PackedByteArray())
@@ -729,7 +735,7 @@ func leave() -> void:
 		host.destroy()
 		host = null
 		server = null
-	authenticated=false;hello_sent=false;identity_account="";initial_saved=false;save_pending=false
+	authenticated=false;hello_sent=false;identity_account="";initial_saved=false;save_pending=false;save_failed=false;save_retry_at=0;next_save_position=0;pending_image.clear();pending_digest=""
 	world_preparing=false;playtest_travel_started=false;blank_start_available=false;blank_start_id=-1;custom_area_installed=false;auth_packet.clear();pending_save.clear();last_save_image.clear();last_save_digest="";revision=0;save_counter=0;persistence_fight=0;last_native_sequence=0
 	id = 0
 	sequence = 0
@@ -753,6 +759,8 @@ func leave() -> void:
 	recovering = false
 	fallback_loading = false
 	shared_fight = false
+	rt_preparing=false;rt_intent_sent=0;rt_journal_epoch=0;rt_journal_tick=0;rt_intent_queue.clear()
+	checkpoint_sent=0;checkpoint_ack=0;trace_sent=0;trace_received=0;trace_consumed=0
 	reconstructing = false
 	terminal_reason = 0
 	terminal_deadline = 0
@@ -766,7 +774,7 @@ func _poll_auth(now: int) -> void:
 	if request.size()!=170: return
 	var serial:=request.decode_s32(0)
 	var op:=request.decode_s32(4)
-	if serial<=auth_serial or not op: return
+	if serial==auth_serial or not op: return
 	auth_serial=serial
 	var name_bytes:=request.slice(8,41)
 	while not name_bytes.is_empty() and name_bytes[-1]==0: name_bytes.resize(name_bytes.size()-1)

@@ -590,6 +590,7 @@ static int field_pad_suppressed;
 static int battle_saved, battle_had_guest;
 static SaveData before_battle, last_complete_battle, pending_battle_save;
 static int save_wait_sequence, save_ack_sequence, last_saved_round, final_save_published, defeat_recovery;
+static int rt_intro_legacy;
 static u8 guest_item_ids[ITEM_STANDARD_CATEGORY_COUNT][INV_SLOTS_PER_CATEGORY];
 static u8 guest_item_counts[ITEM_STANDARD_CATEGORY_COUNT][INV_SLOTS_PER_CATEGORY];
 static u8 host_item_ids[ITEM_STANDARD_CATEGORY_COUNT][INV_SLOTS_PER_CATEGORY];
@@ -1098,6 +1099,9 @@ MOD_HELPER void Online_Frontend(void) {
         online.phase = BOF3_ONLINE_RETURNING;
     }
     reset_requested = 0;
+    OnlineRt_Reset();
+    defeat_recovery=0;save_wait_sequence=save_ack_sequence=0;resume_pending=resume_spawn=field_committed=0;
+    online.rt_active=0;online.auth_op=0;auth_pending=0;
     debug_travel_destination=debug_scene_entry=-1;
     memset(online_area_size,0,sizeof(online_area_size));memset(online_setup_counts,0,sizeof(online_setup_counts));memset(online_setup_sizes,0,sizeof(online_setup_sizes));Online_ClearExitEdits();
     online_area_failed=0;online_area_current=-1;online_area_applied=0;
@@ -1403,6 +1407,16 @@ static MOD_HELPER void StartTravel(int area) {
 MOD_HELPER void Online_DebugTravelBoundary(void) {
     int area=debug_travel_destination;
     int prior_scenario;
+    /* A defeat is an acknowledged durable McNeil checkpoint, not an
+     * ordinary walk out of the old field. Retire the defeated scene at
+     * the same scheduler boundary as explicit checkpoint recovery. */
+    if(defeat_recovery && !save_wait_sequence && !battle_saved &&
+       !replica_running && online.phase==BOF3_ONLINE_READY && g_GameMode==GAME_MODE_FIELD){
+        defeat_recovery=0;
+        debug_travel_save=pending_battle_save;
+        area=AREA_ID_MCNEIL;
+        printf("ONLINE_DEFEAT_RECOVERY area=%u checkpoint=%u\n",(unsigned)g_GameAreaId,(unsigned)debug_travel_save.area_id);
+    }
     if(area<0)return;
     debug_travel_destination=-1;
     if(online.phase!=BOF3_ONLINE_READY || battle_saved || replica_running) return;
@@ -1511,6 +1525,7 @@ MOD_HELPER void Online_FieldRequest(void) {
                 guest_spawned = 0;
                 memset(enemy_ids, -1, sizeof(enemy_ids));
                 battle_saved = 1;
+                rt_intro_legacy=OnlineRt_LegacyTurnsRequested();
                 battle_had_guest = 0;
                 online.activity = BOF3_ONLINE_BATTLE;
                 online.self.motion = 0;
@@ -1705,6 +1720,7 @@ static MOD_HELPER int FindSpawn(u32* x, u32* y, int after_setup) {
             }
         }
     }
+    fprintf(stderr,"ONLINE_SPAWN_SEARCH_FAILED destination=%d area=%u after_setup=%d map=%u,%u\n",destination,(unsigned)g_GameAreaId,after_setup,(unsigned)g_AreaMapBundle.width,(unsigned)g_AreaMapBundle.height);
     online.phase = BOF3_ONLINE_SPAWN_FAILED;
     return 0;
 }
@@ -1761,6 +1777,7 @@ MOD_HELPER int Online_SelectSpawn(u32* x, u32* y, u8* facing) {
             if(dx||dy){resume_x=TO_COORD_HALF(cx+dx);resume_y=TO_COORD_HALF(cy+dy);}
             spawn_x=resume_x;spawn_y=resume_y;*x=resume_x;*y=resume_y;return 1;
         }
+        fprintf(stderr,"ONLINE_RESUME_SPAWN_FAILED destination=%d x=%u y=%u\n",destination,(unsigned)resume_x,(unsigned)resume_y);
         online.phase=BOF3_ONLINE_SPAWN_FAILED;resume_spawn=0;return 0;
     }
     return FindSpawn(x, y, 0);
@@ -2143,7 +2160,6 @@ static MOD_HELPER void DrawBlankSign(void) {
 MOD_HELPER void Online_BeforeField(void) {
     u16 pressed, choices;
     if (online.phase != BOF3_ONLINE_READY) return;
-    if(defeat_recovery && !save_wait_sequence){defeat_recovery=0;StartTravel(AREA_ID_MCNEIL);return;}
     if(!field_committed || save_wait_sequence){g_PadStates[0].pressed=0;g_PadStates[0].held=0;return;}
     pressed = g_PadStates[0].pressed;
     choices = g_InputMasks[MENU_INPUT_CONFIRM] | g_InputMasks[MENU_INPUT_CANCEL] |
@@ -3638,7 +3654,7 @@ MOD_HELPER void Online_BattleReturn(void) {
     OnlineRt_Reset();
     rt_snapshot_pending=rt_trace_running=rt_save_sequence=0;rt_journal_hash=rt_save_hash=rt_last_save_tick=0;memset(online.rt_guest_journal,0,sizeof(online.rt_guest_journal));rt_sent_sequence=0;memset(rt_guest_command,0,sizeof(rt_guest_command));memset(online.rt_intent,0,sizeof(online.rt_intent));
     if (!battle_saved) return;
-    if (battle_had_guest) {
+    {
         Game_SpawnParty(battle_origin.x, battle_origin.y, (u8)battle_origin.facing);
         /* Game_PlaceParty applies a half-cell approach offset for a moving
          * member. This is a saved position, not an entrance anchor. */
@@ -3712,6 +3728,7 @@ MOD_HELPER void Online_FieldFrame(void) {
         if (travel_authorized && g_GameRequest == GAME_REQUEST_AREA_CHANGE) return;
         if (Online_LogicalCurrent() != destination ||
             !OpenCell(FIX_INT(leader->pos.x.fixed), FIX_INT(leader->pos.y.fixed))) {
+            fprintf(stderr,"ONLINE_FIELD_SPAWN_FAILED destination=%d actual_area=%d pose=%d,%d request=%u\n",destination,Online_LogicalCurrent(),leader->pos.x.fixed,leader->pos.y.fixed,(unsigned)g_GameRequest);
             online.phase = BOF3_ONLINE_SPAWN_FAILED;
             return;
         }
@@ -3728,6 +3745,10 @@ MOD_HELPER void Online_FieldFrame(void) {
         travel_authorized = 0;
     }
     if (online.area != Online_LogicalCurrent()) {
+        /* A naturally entered native area has a new server visit, too.
+         * Do not start another encounter before its field checkpoint is
+         * acknowledged. The transport publishes the actual new area first. */
+        field_committed=0;
         online.area = Online_LogicalCurrent();
         inbound.peer_id = remote_id = 0;
         online.prompt = 0;
@@ -3757,6 +3778,17 @@ MOD_HELPER void Online_FieldFrame(void) {
     memcpy(online.field_profile+42+sizeof(guest_item_ids)/4,g_SaveData.inventory_counts,sizeof(guest_item_counts));
     memcpy(online.field_profile+298,g_SaveData.learned_abilities,sizeof(guest_learned));
     memcpy(online.field_profile+298+ABILITY_FLAG_WORDS,g_SaveData.ability_stock,sizeof(guest_stock));
+}
+
+/* Intro panels must still update their native timers and gauge state, but
+ * the real-time encounter must never render the legacy command HUD. */
+MOD_HELPER int OnlineRt_HideNativeHud(void){
+    if(OnlineRt_Active())return 1;
+    if(!battle_saved || !BATTLE_IS_RANDOM() ||
+       (g_Battle.phase.mode!=BATTLE_MODE_ENTRANCE && g_Battle.phase.mode!=BATTLE_MODE_COMMANDS))return 0;
+    if(replica_running)return checkpoint.realtime_mode!=0;
+    return g_Battle.living_party_count==1 && !g_Battle.action_lock &&
+           !g_Battle.dragon_form && !rt_intro_legacy;
 }
 
 MOD_HELPER int OnlineRt_LegacyTurnsRequested(void){

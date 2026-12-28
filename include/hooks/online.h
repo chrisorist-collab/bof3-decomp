@@ -54,6 +54,7 @@ int Online_EncountersBlocked(void);
 struct BattleEffect;
 int Online_BattleDispatch(struct BattleEffect* effects);
 int OnlineRt_Active(void);
+int OnlineRt_HideNativeHud(void);
 int OnlineRt_TryBegin(int host_selected);
 int OnlineRt_LegacyTurnsRequested(void);
 int OnlineRt_CanSnapshot(void);

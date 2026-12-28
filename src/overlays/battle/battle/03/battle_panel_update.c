@@ -81,6 +81,9 @@ MATCH void Battle_DrawMenuPanels(void) {
         size = g_Battle.panel_widths[i];
         xoff = s_BattlePanelOffsets[i].x;
         yoff = s_BattlePanelOffsets[i].y;
+#ifdef BOF3_GODOT_ONLINE
+        if (!OnlineRt_HideNativeHud())
+#endif
         UI_IconDrawCell(i, (u16)((size >> 1) + (g_UIPanelCurrent->pos.vx + xoff)),
                         (u16)((size >> 1) + (g_UIPanelCurrent->pos.vy + yoff)), (u8)(16 - size), (u8)(16 - size),
                         GFX_COLOR_NEUTRAL);
@@ -138,6 +141,9 @@ MATCH void Battle_UpdateCommandLabelPanel(void) {
 
 /* func_801E949C */
 MATCH void Battle_DrawCommandLabelPanel(void) {
+#ifdef BOF3_GODOT_ONLINE
+    if (OnlineRt_HideNativeHud()) return;
+#endif
     if (g_BattlePanelOff == 0) {
         Battle_DrawCommandLabel(g_Battle.panel_slot);
     }
